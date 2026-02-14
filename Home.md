@@ -36,26 +36,26 @@
 28/02 Video
 02/03 Entrega de proyecto 
 
-#Arquitectura
+# Arquitectura
 
-##Percepcion
+## Percepcion
 
-###Sensores
+### Sensores
 - Temperatura
 - Humedad
 - Presión atmosferica
 - Gases contaminantes (NO2, CO2, etc.)
 - Material particulado
 
-###Actuadores
+### Actuadores
 LCD 16X2
 BUZZER
 LEDS
 
-##Computacion
+## Computacion
 PIC16F877A
 
-##Conectivad
+## Conectivad
 No aplica
 
 
