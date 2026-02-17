@@ -16,17 +16,20 @@
 - Actas de reunion
 
 # Elementos del documento
+## Etapa de diseño
 - Resumen general, motivación, justificación y estructura de la documentación. 
 - Solución propuesta:
 > * restricciones de diseño identificadas (técnicas, económicas, regulatorias, de espacio, escalabilidad, temporales, etc.), 
 > * arquitectura propuesta (i.e. diagrama de bloques (hardware y software)), 
+## Etapa de desarrollo
 > * desarrollo teórico modular:  
 > > * criterios de diseño establecidos, 
 > > * diagrama(s) de UML de la solución y de cada módulo software desarrollado,  
 > > * esquemático de hardware diseñados, 
 > > * estándares de diseño de ingeniería aplicadas.
- 
+## Etapa de implementación
 - Configuración  experimental, resultados y análisis. 
+## Etapa de validación del funcionamiento
 - Autoevaluación del protocolo de pruebas. 
 - Conclusiones, retos  presentados durante el desarrollo del proyecto, trabajo futuro y referencias. 
 - Anexos: código fuente completamente documentado, esquemáticos y material que complemente o extienda el contenido de la wiki.
