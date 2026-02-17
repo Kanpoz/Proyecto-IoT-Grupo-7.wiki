@@ -43,12 +43,12 @@
 - Dealer -> Brayan, Julian, Juanjo
 
 # Plazos
-14/02 - 19/02 Planeación y diseño
-20/02 - 21/02 Código
-22/02 - 23/02 Simulación
-24/02 - 27/02 Materiales + Montaje
-28/02 Video
-02/03 Entrega de proyecto 
+* 14/02 - 19/02 Planeación, diseño y desarrollo
+* 20/02 - 21/02 Código
+* 22/02 - 23/02 Simulación
+* 24/02 - 27/02 Materiales + Montaje
+* 28/02 Video
+* 02/03 Entrega de proyecto 
 
 # Arquitectura
 
