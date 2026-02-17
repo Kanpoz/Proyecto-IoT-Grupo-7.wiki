@@ -1,5 +1,16 @@
+# Preguntas
+## Pendientes
+* ¿A qué hace referencia con los estandares de diseño de ingeniería aplicadas?
+
+## Resueltas
+* ¿A qué hace referencia los criterios de diseño mencionados en el enunciado?
+> A las cosideraciones que tuvimos en cuenta para elegir y comprar los componentes de nuestra solución (tamaño de memoria, velocidad de procesamiento, GPIO, etc).
+* ¿Qué presentación se espera del prototipo?
+> Una presentación profesional y en adición una pequeña demostración del funcionamiento del dispositivo.
+
 # Entregables:
-- Prototipo funcional y completo
+* Prototipo funcional y completo
+> Un prototipo en el cual se puedan ver implementadas todas las funciones enunciadas en los requerimientos del challenges, así como su funcionamiento a través de una pequeña demostración en vivo de su funcionamiento.
 - Wiki (Documentación)
 - Video Explicativo
 - Actas de reunion
@@ -22,7 +33,7 @@
 
 # Roles
 - Líder -> Brayan
-- Investigadores -> Julian, Juanjo y Brayan
+- Diseñadores -> Julian, Juanjo y Brayan
 - Montador -> Brayan
 - Programador-> Julian
 - Simulador -> Juanjo
