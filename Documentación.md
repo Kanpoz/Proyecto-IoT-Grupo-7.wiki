@@ -66,19 +66,19 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 
 ---
 
-### 2.4. Criterios de diseño establecidos
+## 2.4. Criterios de diseño establecidos
 
 ---
 
-### 2.5. Diagramas UML de la solución
+## 2.5. Diagramas UML de la solución
 
 ---
 
-### 2.6. Esquemáticos de hardware diseñados
+## 2.6. Esquemáticos de hardware diseñados
 
 ---
 
-### 2.7. Estandares de diseño de ingenieria aplicados
+## 2.7. Estandares de diseño de ingenieria aplicados
 
 ---
 
