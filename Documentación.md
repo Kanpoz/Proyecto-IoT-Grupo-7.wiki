@@ -40,25 +40,43 @@ En la presente documentación se presentará tanta información como sea posible
 
 _**[TO DO: Determinar que gas y PM se va medir, ya que de estos depende la precisión de los sensores y los umbrales en los cuales realizar una alerta]**_
 
-_**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de aire definidas al nivel de Bogota https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ#0]**_
+_**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de aire definidas al nivel de Bogotá https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ#0]**_
 
-* El tiempo de actualización de los datos no debe superar los x minutos.
-* Se debe poder guardar en memoria hasta un registro de las últimas 27 horas, el cual es el tiempo mínimo para activar una alarma naranja.
-* Debe mantenerse funcionando x cantidad de tiempo antes de volver a cargarse.
-* Debe funcionar bajo x condiciones metereológicas.
-* El sensor de PM X debe tener una precisión mínima de +- x.x ug/m3
-* El sensor de temperatura debe tener una precisión mínima de...
-* El sensor de humedad
-* El sensor de presión atmosferíca
-* El sensor de gases 
-* El costo total del prototipo no debe superar los X...
-* El sistema debe funcionar correctamente en temperturas entre x y x.
-* El sistema debe operar con niveles de humedad relativa entre 20% y 80%.
+ ### 2.1.1 Restricciones técnicas:
+ * Sistema embebido obligatorio, no disponible Raspberry PI.
+ * Sin redes de comunicación, el procedimiento se debe de dar completamente local, in situ.
+ * Integración de sensores con diferentes protocolos:
+      -* PMS5003
+      -* BME280 
+      -* MQ-135
+ * Limitaciones de voltaje al haber elegido un ESP32, este tiene para su uso un 3.3V.
+ * Procesamiento en tiempo real.
+ * Interferencias térmicas, consumo de energía y precisión de los sensores.
 
 
+ ### 2.1.2 Restricciones Económicas
+ * Presupuesto limitado cercano a 120.000 pesos colombianos.
+ * Los sensores más sofisticados y específicos se salen les presupuesto identificado.
+ * Se priorizaron los sensores comerciales mas accesibles y que su prototipado sea en protoboard.
+ 
+
+ ### 2.1.3 Restricciones Temporales
+ * La fecha de entrega con diferentes elementos podría pasarse de la fecha limite fija del challenge.
+ 
+
+ ### 2.1.4 Restricciones de Espacio 
+ * Su diseño debe de ser compacto y funcional. 
+ * Se debe de proteger las fuentes, los sensores y los sistemas embebidos
 ---
 
 ## 2.2. Arquitectura propuesta
+
+ La arquitectura es dad de la siguiente maneras: el sistema embebido es aquel que recibirá toda la información y tomara decisiones, por lo que este es el sistema central de procesamiento. Por lo que se querrá hacer de la siguiente manera:
+ * 1. Capa de sensores.
+ * 2. Capa de envió.
+ * 3. Capa de procesamiento.
+ * 4. Capa de Decisión.
+ * 5. Capa de Actuaciones (Alertas).
 
 ---
 
@@ -67,6 +85,25 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 ---
 
 ## 2.4. Criterios de diseño establecidos
+
+ ### 2.4.1 Criterio Técnico
+
+   Se eligió el ESP32 porque:
+    -* Tiene mayor capacidad de procesamiento
+    -* Soporta diferentes protocolos simultáneamente.
+    -* A largo plazo se va a necesitar utilizar el modulo Wifi.
+   Se eligió PMS5003 porque:
+    -* Tiene una mayor precisión de polvo que otros sensores analizados.
+    -* Entra en el rango económico propuesto.
+   Se eligió MQ-135 porque:
+    -* Tiene un bajo costo.
+    -* Cumple con los requisitos de análisis de gases.
+   Se eligió BME280 porque:
+    -* Integra las tres variables a analizar en un solo modulo
+    -* Reduce la complejidad
+    -* Entra en el rango económico propuesto.
+
+Se puede decir que se priorizo el equilibrio entre el costo total, precisión y la disponibilidad en el mercado para satisfacer, en términos de tiempo limite de entrega, el utiliza miento de todos los sensores y herramientas seleccionadas.
 
 ---
 
@@ -78,7 +115,7 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 
 ---
 
-## 2.7. Estandares de diseño de ingenieria aplicados
+## 2.7. Estándares de diseño de ingeniería aplicados
 
 ---
 
@@ -86,7 +123,7 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 
 ---
 
-# 4. Autoevaluación del prótocolo de pruebas
+# 4. Autoevaluación del protocolo de pruebas
 
 ---
 
