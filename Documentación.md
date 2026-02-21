@@ -89,19 +89,23 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
  ### 2.4.1 Criterio Técnico
 
    Se eligió el ESP32 porque:
+
     * Tiene mayor capacidad de procesamiento
     * Soporta diferentes protocolos simultáneamente.
     * A largo plazo se va a necesitar utilizar el modulo Wifi.
 
    Se eligió PMS5003 porque:
+
     * Tiene una mayor precisión de polvo que otros sensores analizados.
     * Entra en el rango económico propuesto.
 
    Se eligió MQ-135 porque:
+
     * Tiene un bajo costo.
     * Cumple con los requisitos de análisis de gases.
 
    Se eligió BME280 porque:
+
     * Integra las tres variables a analizar en un solo modulo
     * Reduce la complejidad
     * Entra en el rango económico propuesto.
