@@ -72,11 +72,11 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 ## 2.2. Arquitectura propuesta
 
  La arquitectura es dad de la siguiente maneras: el sistema embebido es aquel que recibirá toda la información y tomara decisiones, por lo que este es el sistema central de procesamiento. Por lo que se querrá hacer de la siguiente manera:
-  -1. Capa de sensores.
-  -2. Capa de envió.
-  -3. Capa de procesamiento.
-  -4. Capa de Decisión.
-  -5. Capa de Actuaciones (Alertas).
+  -* Capa de sensores.
+  -* Capa de envió.
+  -* Capa de procesamiento.
+  -* Capa de Decisión.
+  -* Capa de Actuaciones (Alertas).
 
 ---
 
