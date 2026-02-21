@@ -90,9 +90,9 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 
    Se eligió el ESP32 porque:
 
-   1. Tiene mayor capacidad de procesamiento
-   2. Soporta diferentes protocolos simultáneamente.
-   3. A largo plazo se va a necesitar utilizar el modulo Wifi.
+   1.  Tiene mayor capacidad de procesamiento
+   2.  Soporta diferentes protocolos simultáneamente.
+   3.  A largo plazo se va a necesitar utilizar el modulo Wifi.
 
    Se eligió PMS5003 porque:
 
