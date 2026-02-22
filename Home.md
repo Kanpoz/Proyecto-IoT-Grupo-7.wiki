@@ -8,7 +8,8 @@
 * ¿Qué presentación se espera del prototipo?
 > Una presentación profesional y en adición una pequeña demostración del funcionamiento del dispositivo.
 * ¿Cúal es el valor real de alertar a las autoridades locales?
-> Tomar medidas para disminuir su escala e impacto como reducir las emisiones de transporte o industriales, prohibir quemas abiertas o prevenir a la población mas vulnerable, entre otras
+> Tomar medidas para disminuir su escala e impacto como reducir las emisiones de transporte o industriales, prohibir quemas abiertas o prevenir a la población mas vulnerable, entre otras.
+
 # 2. Entregables:
 * Prototipo funcional y completo
 > Un prototipo en el cual se puedan ver implementadas todas las funciones enunciadas en los requerimientos del challenges, así como su funcionamiento a través de una pequeña demostración en vivo de su funcionamiento.
