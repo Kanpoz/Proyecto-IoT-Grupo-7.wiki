@@ -22,8 +22,6 @@ _**[Mencionar datos, estadísticas y fuentes que sustenten esta información, se
 
 Este proyecto se hace necesario ya que ante la necesidad de realizar alertas de forma temprana en situ a las autoridades locales de manera efectiva, los dispositivos IoT se hacen presentes para realizar esta tarea, ya que nos permiten; obtener información de la zona en la que se encuentren en tiempo real, respecto a la calidad del aire como lo es la concentración de material particulado, gases contaminantes presentes y diferentes variables meteorológicas (temperatura, humedad y presión); validar con estos datos la calidad del aire en el lugar; y, cuando sea pertinente, alertar a las autoridades locales de manera efectiva.
 
-__**[¿Cúal es el valor real de alertar a las autoridades locales?]**__
-
 ---
 
 ## 1.4. Estructura del documento
