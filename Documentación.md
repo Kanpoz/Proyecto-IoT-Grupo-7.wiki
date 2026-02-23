@@ -44,9 +44,9 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
  * Sistema embebido obligatorio, no disponible Raspberry PI.
  * Sin redes de comunicación, el procedimiento se debe de dar completamente local, in situ.
  * Integración de sensores con diferentes protocolos:
-      -* PMS5003
-      -* BME280 
-      -* MQ-135
+      -* PMS5003 (Supply voltage 4.5V-5.5V) UART 0.8-2.7V
+      -* BME280 (Supply voltage 1.71V-3.6V) Digital Sensor I²C or SPI 0.66-2.64V
+      -* MQ-135 (Supply voltage 5.0+-0.1V) Digital output 0-5V
  * Limitaciones de voltaje al haber elegido un ESP32, este tiene para su uso un 3.3V.
  * Procesamiento en tiempo real.
  * Interferencias térmicas, consumo de energía y precisión de los sensores.
@@ -70,11 +70,11 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 ## 2.2. Arquitectura propuesta
 
  La arquitectura es dad de la siguiente maneras: el sistema embebido es aquel que recibirá toda la información y tomara decisiones, por lo que este es el sistema central de procesamiento. Por lo que se querrá hacer de la siguiente manera:
-  * Capa de sensores.
-  * Capa de envió.
-  * Capa de procesamiento.
-  * Capa de Decisión.
-  * Capa de Actuaciones (Alertas).
+* 1. Capa de sensores. En esta capa los sensores el PMS5003 mide el material particula del aire, el BM280 estará enfocado en la humedad y la temperatura, y el MQ-150 en la detección de X. Hará la toma de estos datos cada x cantidad de tiempo x veces para posterioremente enviarlos al microcontrolador.
+* Capa de envió. Aquí los datos serán trasmitidos de cada uno de los sensores a través de los protocolos x y x de este sensor y x y x de este otro.
+* Capa de procesamiento. 
+* Capa de Decisión.
+* Capa de Actuaciones (Alertas).
 
 ---
 
@@ -94,7 +94,7 @@ _**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de a
 
    Se eligió PMS5003 porque:
 
-   1. Tiene una mayor precisión de polvo que otros sensores analizados.
+   1. Tiene una mayor precisión de material particulado que otros sensores analizados.
    2. Entra en el rango económico propuesto.
 
    Se eligió MQ-135 porque:
