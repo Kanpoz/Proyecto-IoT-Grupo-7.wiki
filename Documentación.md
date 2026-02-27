@@ -136,6 +136,7 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 ---
 
 ## 2.5. Diagramas UML de la solución
+![UMLIoT drawio](https://github.com/user-attachments/assets/c179592f-c506-41e9-8fc7-bbbe7651a7e0)
 
 ---
 
