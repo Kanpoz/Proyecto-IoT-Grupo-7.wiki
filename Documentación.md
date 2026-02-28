@@ -6,8 +6,11 @@
 
 ## 1.1. Resumen
 
-...
+Este proyecto presenta el diseño y desarrollo de una prototipo funcional de bajo costo basado en IoT para el monitoria in situ de la calidad del aire en la región Sabana Centro y Bogotá D.C. El sistema fue diseñado para medir variables ambientales como material particulado, gases contaminantes y variables meteorológicas, integrando duchas señales mediante lógica de fusión para generar alertas tempranas.
 
+El prototipo implementa un microcontrolador como sistema embebido principal, encargado de solicitar, procesar y analizar los datos en tiempo real. Cuando se detecten niveles de toxicidad peligrosos según umbrales definidos, el sistema activa un alarma física y notificación visual local, cumpliendo con las restricciones técnicas planteadas en este reto.
+
+Durante el desarrollo se abordaron restricciones técnicas, económicas y de validación experimental, empleando simulación en Wokwi como etapa preliminar antes de la implementación física. Los resultados obtenidos demuestran la viabilidad de una solución IoT escalable y de bajo costo para la vigilancia ambiental.
 ---
 
 ## 1.2. Motivación
@@ -103,6 +106,7 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
 
 ## 2.3. Desarrollo teórico modular
 
+
 ---
 
 ## 2.4. Criterios de diseño establecidos
@@ -156,8 +160,36 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 
 ---
 
-# 5. Conclusiones, retos presentados durante el desarrollo del proyecto, trabajo futuro y referencias
+# 5. Conclusiones 
 
 ---
 
-# 6. Anexos
+# 6. Retos presentados durante el desarrollo
+
+## 6.1 Retos en la Simulación
+
+Uno de los restos mas importantes fue la limitación del simulador, no todos los sensores reales estaban disponibles en la Wokwi, por lo que fue necesario:
+
+- Simular las entradas como fue el sensor de gas y material particulado.
+- Emulación de valores críticos.
+- Ajustar parámetros.
+
+De todas formas, la simulación fue diseñada con éxito y utilizada para la preparación del código como, de la misma forma como preparación para el montaje. 
+
+## 6.2 Retos en la Codificación
+
+...
+
+## 6.3 Retos en el Montaje
+
+...
+
+---
+
+# 7. Trabajo futuro
+
+ 1. Para implementaciones futuras se quiere configurar por medio de batería de litio la automatización completa del proyecto.
+ 2. 
+---
+
+# 8. Anexos y referencias
