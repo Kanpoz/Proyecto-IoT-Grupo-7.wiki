@@ -70,7 +70,7 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
 
 
       -* PMS5003 (Supply voltage 4.5V-5.5V) UART 0.8-2.7V
-      -* BME280 (Supply voltage 1.71V-3.6V) Digital Sensor I²C or SPI 0.66-2.64V
+      -* BMP280 (Supply voltage 1.71V-3.6V) Digital Sensor I²C or SPI 0.66-2.64V
       -* MQ-135 (Supply voltage 5.0+-0.1V) Digital output 0-5V
 
 
@@ -131,11 +131,16 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
    1. Tiene un bajo costo.
    2. Cumple con los requisitos de análisis de gases.
 
-   Se eligió BME280 porque:
+   Se eligió BMP280 porque:
 
-   1. Integra las tres variables a analizar en un solo modulo
-   2. Reduce la complejidad
-   3. Entra en el rango económico propuesto.
+   1. Reduce la complejidad
+   2. Entra en el rango económico propuesto.
+   3. Detecta dos mediciones necesarias como lo son: temperatura y presión atmosférica.
+
+   Se eligió el DHT11 porque:
+
+   1. Coste reducido.
+   2. Detecta la medición faltante: humedad
 
 Se puede decir que se priorizo el equilibrio entre el costo total, precisión y la disponibilidad en el mercado para satisfacer, en términos de tiempo limite de entrega, el utiliza miento de todos los sensores y herramientas seleccionadas.
 
