@@ -197,8 +197,6 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 
 # 7. Trabajo futuro
 
- 1. Para implementaciones futuras se quiere configurar por medio de batería de litio la automatización completa del proyecto.
- 2. 
 ---
 
 # 8. Anexos y referencias
