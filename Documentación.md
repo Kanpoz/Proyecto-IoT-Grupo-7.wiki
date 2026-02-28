@@ -156,6 +156,15 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 
 # 3. Configuración experimental, resultados y análisis
 
+## 3.1 Validación en Simulación
+Una paso importante para este desarrollo fue por medio de la simulación propuesta, esta hizo el primera paso para el manejo del montaje como la estructuración del código, donde aquí, se probaron escenarios como la subida de datos dado por los sensores simulados y potenciómetros, comportamiento esperado del buzzer, led y LCD. Dado esto, la simulación visual seria:
+
+<img width="647" height="547" alt="Simulacion" src="https://github.com/user-attachments/assets/51b4285e-928a-494d-a10c-73e050a0c46d" />
+
+Se probaron los escenarios en donde se subía la temperatura y humedad, subidas por medio de potenciómetro de PM y gas; dado estas tendencias a subir se empezó a verificar y calibrar las rangos, umbrales y análisis de variables para implementar los sistemas de alarmas por medio del led y buzzer. Al mismo tiempo se implemento el uso del LCD para mostrar los datos entregados y una alarma visual.
+
+Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encontrados en este simulador, los resultados y modelamiento del código utilizado generaron una base solida para las siguientes validaciones del proyecto presentado.
+
 ---
 
 # 4. Autoevaluación del protocolo de pruebas
@@ -175,8 +184,6 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 - Simular las entradas como fue el sensor de gas y material particulado.
 - Emulación de valores críticos.
 - Ajustar parámetros.
-
-De todas formas, la simulación fue diseñada con éxito y utilizada para la preparación del código como, de la misma forma como preparación para el montaje. 
 
 ## 6.2 Retos en la Codificación
 
