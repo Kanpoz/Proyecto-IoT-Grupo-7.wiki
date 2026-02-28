@@ -66,12 +66,13 @@ Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes ti
 
 ¿Cómo lo puedo hacer?
 
-Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135 y para las variables meteorológicas el BME280. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente comprará que se cumplan las condiciones para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma.
+Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135, para las variables meteorológicas el BMP280 y el DHT11. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente comprará que se cumplan las condiciones para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma.
 
 
       -* PMS5003 (Supply voltage 4.5V-5.5V) UART 0.8-2.7V
       -* BMP280 (Supply voltage 1.71V-3.6V) Digital Sensor I²C or SPI 0.66-2.64V
       -* MQ-135 (Supply voltage 5.0+-0.1V) Digital output 0-5V
+      -* DHT11 (Supply voltage 3V-5.5V) Digital output 0-5V
 
 
  ### 2.1.1 Restricciones técnicas:
