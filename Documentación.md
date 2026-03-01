@@ -95,20 +95,126 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
  * El dispositivo debe tener un diseño que permita un fácil manejo e instalación
  * El dispositivo debe de proteger las fuentes, los sensores y los sistemas embebidos.
 ---
+## 2.2 Umbrales de Contaminación 
+### Marco Normativo de Referencia
 
-## 2.2. Arquitectura propuesta
+Los umbrales de alerta implementados en el sistema se fundamentan en dos instrumentos normativos complementarios: uno de alcance nacional y otro de alcance distrital, que en conjunto definen los límites legales y operativos para la gestión de la calidad del aire en Bogotá.
 
- La arquitectura es dad de la siguiente maneras: el sistema embebido es aquel que recibirá toda la información y tomara decisiones, por lo que este es el sistema central de procesamiento. Por lo que se querrá hacer de la siguiente manera:
-* 1. Capa de sensores. En esta capa los sensores el PMS5003 mide el material partícula del aire, el BM280 estará enfocado en la humedad y la temperatura, y el MQ-150 en la detección de X. Hará la toma de estos datos cada x cantidad de tiempo x veces para posteriormente enviarlos al microcontrolador.
-* Capa de envió. Aquí los datos serán trasmitidos de cada uno de los sensores a través de los protocolos x y x de este sensor y x y x de este otro.
-* Capa de procesamiento. 
-* Capa de Decisión.
-* Capa de Actuaciones (Alertas).
+La **Resolución 2254 de 2017** del Ministerio de Ambiente y Desarrollo Sostenible establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. Esta resolución fija los valores de referencia para PM2.5, PM10, SO₂, NO₂, O₃ y CO, y constituye el piso legal mínimo que cualquier sistema de monitoreo debe considerar.
+
+La **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá adopta el **Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA)**, un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana. A diferencia de la Resolución 2254, el IBOCA no solo define límites, sino que establece niveles de actuación y respuesta institucional ante eventos de contaminación, lo que lo convierte en la referencia operativa directa para el sistema de alerta desarrollado.
 
 ---
 
-## 2.3. Desarrollo teórico modular
+## Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA
 
+*Fuente: Resolución 02840 de 2023, Secretaría Distrital de Ambiente & Secretaría Distrital de Salud, Bogotá.*
+
+| Color | Nivel de Riesgo | Nivel de Actuación | IBOCA | PM2.5 NowCast (µg/m³) | PM10 (12h) (µg/m³) | O₃ (8h) (µg/m³) | NO₂ (1h) (µg/m³) | SO₂ (1h) (µg/m³) | CO (8h) (µg/m³) |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Verde | Bajo | Prevención | 0 – 50 | 0 – 12,0 | 0 – 27,2 | 0 – 72 | 0 – 28,5 | 0 – 9,6 | 0 – 2.549 |
+| 🟡 Amarillo | Moderado | Prevención | 51 – 100 | 12,1 – 35,4 | 27,3 – 63,8 | 73 – 107 | 28,6 – 84,1 | 9,7 – 38,5 | 2.550 – 5.022 |
+| 🟠 Naranja | Regular | Alerta Fase 1 | 101 – 150 | 35,5 – 55,4 | 63,9 – 95,5 | 108 – 137 | 84,2 – 132,2 | 38,6 – 63,5 | 5.023 – 7.165 |
+| 🔴 Rojo | Alto | Alerta Fase 2 | 151 – 200 | 55,5 – 151,2 | 95,6 – 246,7 | 138 – 281 | 132,3 – 361,9 | 63,6 – 182,7 | 7.166 – 17.384 |
+| 🟣 Morado | Peligroso | Emergencia | 201 – 500 | 151,3 – 500,4 | 246,8 – 800,4 | 282 – 809 | 362,0 – 1.202,6 | 182,8 – 619,2 | 17.385 – 54.802 |
+
+> **Nota:** Los valores de PM2.5 corresponden a la media móvil ponderada NowCast. Los valores de gases corresponden a medias móviles horarias según el período indicado para cada contaminante. Un IBOCA superior a 500 mantiene los atributos del nivel morado y se comunica exclusivamente en términos de concentración.
+
+---
+
+## Umbrales Seleccionados para el Sistema
+
+### PM2.5 — Umbral: 35,5 µg/m³
+
+El sistema activa la alarma cuando el promedio móvil de PM2.5 supera los **35,5 µg/m³**, valor que corresponde exactamente al límite inferior del nivel **Naranja / Alerta Fase 1** del IBOCA. Este es el primer nivel en el que el índice establece una respuesta activa por parte de las autoridades, y donde la literatura documenta efectos en salud para grupos vulnerables como niños, adultos mayores y personas con enfermedades cardiovasculares o respiratorias.
+
+Sin embargo, el valor de PM2.5 que llega al microcontrolador no se usa directamente: antes de compararlo con el umbral, se aplica la corrección de **Barkjohn et al. (2021)**, validada por la EPA de Estados Unidos. Esta ecuación compensa el **efecto higroscópico**, fenómeno por el cual las partículas absorben vapor de agua en condiciones de alta humedad y aparecen artificialmente más grandes ante el sensor láser del PMS5003, inflando la lectura hasta un 20% respecto al valor real. La ecuación integra simultáneamente la temperatura y la humedad relativa del BME280 para producir un valor corregido más cercano al que entregaría un instrumento de referencia:
+
+```
+PM2.5_corregido = 0.541 × PM2.5_raw − 0.0618 × HR + 0.00534 × T + 3.634
+```
+
+Esta fusión entre el sensor de partículas y el sensor meteorológico es lo que justifica la arquitectura multimodal del sistema: sin la corrección, el umbral de 35,5 µg/m³ podría activarse falsamente en días de alta humedad, o peor aún, subestimarse en días secos. La corrección garantiza que la comparación contra el umbral normativo sea técnicamente válida.
+
+### Gas (MQ-135) — Umbral: 2,0 V
+
+El sensor MQ-135 no entrega su salida en unidades de concentración (ppm), sino como una **señal de voltaje analógico** proporcional a la resistencia interna del elemento sensor, la cual varía en función de la presencia y concentración de gases como NH₃, CO₂, benceno, humo y otros compuestos orgánicos volátiles. El conversor ADC de 12 bits del ESP32 transforma esta señal al rango de 0 a 3,3 V.
+
+En condiciones de aire limpio, la resistencia del sensor es alta y el voltaje de salida se mantiene bajo, típicamente entre 0,1 V y 0,8 V. A medida que aumenta la concentración de gases contaminantes, la resistencia disminuye y el voltaje sube. El umbral de **2,0 V** fue definido como el punto a partir del cual la señal indica una presencia significativa de gases potencialmente tóxicos en el ambiente, equivalente a una degradación notable de la calidad del aire que justifica una alerta preventiva.
+
+Es importante aclarar que el MQ-135 no distingue entre tipos de gas ni entrega una concentración calibrada para un compuesto específico. Su uso en este sistema es como **indicador cualitativo de presencia de gases**, complementario al PM2.5 y no como variable de alerta principal.
+
+---
+
+## Por qué no se usa PM10 como variable de alerta
+
+Aunque el PMS5003 reporta valores de PM10 en el mismo paquete de datos que PM2.5, la literatura científica reciente demuestra que estas lecturas no son suficientemente confiables para activar una alarma. **Kaur & Kelly (2023)** evaluaron el desempeño del PMS5003 en un entorno vial real y encontraron que el sensor presenta baja linealidad y un sesgo significativo para PM10, con un coeficiente de determinación R² = 0,630 comparado contra un instrumento de referencia. Esto significa que más del 37% de la variabilidad en las lecturas de PM10 no está siendo capturada correctamente por el sensor.
+
+La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas individuales a través del punto focal del rayo láser de forma controlada. Para partículas finas como las de PM2.5, esto produce resultados aceptables, pero para partículas gruesas como las de PM10, la incertidumbre de medición crece de forma significativa. Como consecuencia, el sistema incluye PM10 únicamente como **dato informativo** en la pantalla LCD, sin asignarle ningún rol en la lógica de decisión de la alarma. Esta decisión está respaldada explícitamente por Kaur & Kelly (2023), quienes recomiendan que el uso del PMS5003 para PM10 se limite a fines educativos u orientativos.
+
+
+---
+## 2.3. Arquitectura propuesta
+
+### Arquitectura del Sistema
+
+El sistema de monitoreo de calidad del aire se estructura en tres módulos funcionales claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación** y el **Módulo de Actuadores**. Esta arquitectura se ilustra en la sección 2.5 (Diagrama de bloques). Cada módulo cumple un rol específico en el flujo de datos que va desde la captura de señales ambientales hasta la generación de alertas en tiempo real.
+
+---
+
+## Módulo de Percepción (Sensores)
+
+Este módulo es la interfaz física entre el entorno y el sistema. Está compuesto por tres sensores que operan de forma simultánea y continua, cada uno especializado en una dimensión distinta de la calidad del aire:
+
+El **PMS5003** es el encargado de medir la concentración de material particulado en el aire, entregando valores de PM2.5 y PM10 en µg/m³ mediante conteo láser de partículas en suspensión. Se comunica con el microcontrolador a través del protocolo **UART** (Universal Asynchronous Receiver-Transmitter), transmitiendo tramas de datos binarias a 9600 baudios cada vez que se le solicita una lectura.
+
+El **BME280** es el sensor meteorológico del sistema. Mide temperatura (°C), humedad relativa (%) y presión barométrica (hPa). Su relevancia va más allá del reporte climático: sus lecturas son insumo directo para la corrección de errores del PMS5003, dado que la humedad alta provoca el efecto higroscópico que infla artificialmente las lecturas de material particulado. Se comunica mediante el protocolo **I2C** (Inter-Integrated Circuit) a la dirección `0x76`.
+
+El **MQ-135** es un sensor electroquímico de gases que detecta la presencia de compuestos como NH₃, CO₂, benceno y otros gases tóxicos. A diferencia de los anteriores, su salida es una señal analógica de voltaje (0 a 3.3V), que es capturada a través del **conversor ADC** (Analog-to-Digital Converter) de 12 bits integrado en el ESP32 mediante el pin GPIO34.
+
+---
+
+## Módulo de Computación (ESP32)
+
+El ESP32 es el núcleo del sistema. Recibe las señales de los tres sensores y las transforma en información accionable a través de cuatro capas de procesamiento internas:
+
+### Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)
+
+Esta capa gestiona la comunicación física con cada sensor. Su función es coordinar los tres protocolos de comunicación de forma simultánea: **UART** para el PMS5003, **I2C** para el BME280 y **ADC** para el MQ-135. En cada ciclo de ejecución (cada 2 segundos), esta capa captura las señales crudas de todos los sensores y las pone a disposición de las capas superiores.
+
+### Lógica de Procesamiento — Fusión y Compensación 
+
+Los sensores de bajo costo presentan inestabilidad temporal: una lectura puntual puede estar contaminada por ruido eléctrico, vibraciones o condiciones transitorias del entorno. Para mitigar esto, esta capa implementa un **promedio móvil** (*Moving Average*) sobre una ventana de las últimas 10 lecturas, equivalente a 20 segundos de historial. El resultado es una señal suavizada que elimina picos espurios sin introducir retardo significativo en la detección de eventos reales. Además, esta capa sincroniza temporalmente las lecturas de los tres sensores, garantizando que los valores de PM, gases y clima correspondan al mismo intervalo de tiempo antes de ser procesados.
+
+Esta es la capa de mayor complejidad del sistema. Su función es aplicar la **fusión multimodal de sensores**: utilizar las lecturas meteorológicas del BME280 para corregir los errores físicos del PMS5003. Concretamente, se aplica la ecuación de corrección de **Barkjohn et al. (2021)**, validada por la EPA de Estados Unidos, que incorpora humedad relativa y temperatura como variables compensadoras:
+
+```
+PM2.5_corregido = 0.541 × PM2.5_raw − 0.0618 × HR + 0.00534 × T + 3.634
+```
+
+Esta corrección es especialmente relevante en Bogotá, donde la humedad relativa frecuentemente supera el 70%, condición en la que el efecto higroscópico puede inflar las lecturas de PM2.5 hasta en un 20% respecto al valor real.
+
+### Lógica de decisión — Decisión y Salida Local (Control de Actuadores)
+
+Con los datos ya filtrados y corregidos, esta capa evalúa la lógica de alerta definida con base en la **Resolución 2254 de 2017** y el **IBOCA (Resolución 2840 de 2023)**:
+
+```
+ALERTA si: promPM2.5 > 35.5 µg/m³  ||  promGas > 2.0 V
+```
+
+El umbral de 35.5 µg/m³ para PM2.5 corresponde al inicio del nivel **Regular / Alerta Amarilla** del IBOCA, primer nivel con efectos documentados en salud para grupos vulnerables. Cuando se activa la alerta, esta capa controla los tiempos de la alarma física (ciclos de 2 segundos de señal + 3 segundos de datos, repetidos dos veces) y gestiona las dos vistas del LCD 16x2 (5 segundos para datos climáticos y 5 segundos para contaminantes), todo ello sin dependencia de redes externas o infraestructura de conectividad.
+
+---
+
+## Módulo de Actuadores
+
+Este módulo materializa la respuesta del sistema ante las condiciones detectadas. Está compuesto por tres elementos de salida:
+
+El **LCD 16x2** es la interfaz de visualización local. Recibe las instrucciones del ESP32 mediante el protocolo **I2C** y presenta de forma alternada dos vistas de información: datos climáticos (temperatura, humedad, presión) y datos de contaminantes (PM2.5 corregido, PM10 referencial y voltaje de gas). En estado de alerta, el LCD muestra el mensaje de advertencia y los valores que activaron la alarma.
+
+El **LED** actúa como indicador visual de alerta. Es controlado mediante una señal digital desde el pin GPIO13 del ESP32. Permanece apagado en condiciones normales y se activa de forma intermitente durante los ciclos de alarma.
+
+El **Buzzer** proporciona la alerta sonora. Opera en conjunto con el LED bajo la misma señal digital, emitiendo señal acústica durante los ciclos de alerta para garantizar la notificación incluso cuando el operador no tiene línea de visión directa con el LCD.
 
 ---
 
@@ -167,7 +273,7 @@ El sistema IoT desarrollado integra estándares internacionales, normativas naci
 
 ---
 
-## 1. Estándares de Salud y Calidad del Aire (Umbrales de Alerta)
+## 2.8.1. Estándares de Salud y Calidad del Aire (Umbrales de Alerta)
 
 La lógica de alertas del sistema se fundamenta en estándares oficiales de calidad del aire utilizados por organismos ambientales internacionales y autoridades nacionales. Estos marcos permiten interpretar las mediciones obtenidas por los sensores bajo criterios reales de riesgo para la salud humana.
 
@@ -179,7 +285,7 @@ Siguiendo la metodología establecida por la EPA, el índice general de calidad 
 
 ---
 
-## 2. Estándares de Rendimiento de Sensores
+## 2.8.2. Estándares de Rendimiento de Sensores
 
 La selección y operación de los sensores responde a criterios de instrumentación ambiental reconocidos, garantizando que el sistema, aunque de bajo costo, mantenga coherencia con metodologías utilizadas en monitoreo indicativo profesional.
 
@@ -191,7 +297,7 @@ Para mitigar este comportamiento, el diseño incorpora sensores ambientales auxi
 
 ---
 
-## 3. Estándares de Arquitectura y Comunicación IoT
+## 2.8.3. Estándares de Arquitectura y Comunicación IoT
 
 El sistema adopta principios modernos de arquitectura IoT con el objetivo de asegurar modularidad, eficiencia operativa y facilidad de escalabilidad.
 
@@ -203,7 +309,7 @@ Además, el sistema implementa procesamiento **in situ** o *edge computing*, per
 
 ---
 
-## 4. Estándares de Ingeniería de Datos
+## 2.8.4. Estándares de Ingeniería de Datos
 
 Debido a la naturaleza fluctuante de las mediciones ambientales, el sistema incorpora técnicas de procesamiento de datos orientadas a mejorar la estabilidad y confiabilidad de las lecturas.
 
