@@ -151,17 +151,73 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 ---
 
 
-## 2.5. Diagramas UML de la solución
+## 2.6. Diagramas UML de la solución
 ![UMLIoT drawio](https://github.com/user-attachments/assets/c179592f-c506-41e9-8fc7-bbbe7651a7e0)
 
 ---
 
-## 2.6. Esquemáticos de hardware diseñados
+## 2.7. Esquemáticos de hardware diseñados
 
 ---
 
-## 2.7. Estándares de diseño de ingeniería aplicados
+## 2.8. Estándares de diseño de ingeniería aplicados
+# Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire
 
+El sistema IoT desarrollado integra estándares internacionales, normativas nacionales y principios de ingeniería reconocidos que respaldan la confiabilidad de las mediciones, la validez del procesamiento de datos y la correcta generación de alertas ambientales. Estos marcos conceptuales constituyen la base técnica que define la inteligencia operativa del sistema.
+
+---
+
+## 1. Estándares de Salud y Calidad del Aire (Umbrales de Alerta)
+
+La lógica de alertas del sistema se fundamenta en estándares oficiales de calidad del aire utilizados por organismos ambientales internacionales y autoridades nacionales. Estos marcos permiten interpretar las mediciones obtenidas por los sensores bajo criterios reales de riesgo para la salud humana.
+
+El sistema adopta el **Air Quality Index (AQI)** de la Agencia de Protección Ambiental de los Estados Unidos (EPA) como referencia principal para la evaluación del material particulado fino (PM2.5). En particular, se emplea el umbral de **35.5 µg/m³**, valor que marca la transición hacia la categoría *“No saludable para grupos sensibles”*. Este límite actúa como punto de activación de alertas preventivas dentro del sistema.
+
+Adicionalmente, el diseño considera la **Resolución 2254 de 2017 de Colombia**, normativa nacional que establece los niveles máximos permisibles de contaminantes atmosféricos. Esta regulación resulta especialmente relevante para el contexto geográfico del proyecto (región Sabana Centro), definiendo límites como **100 µg/m³ para PM10 en un periodo de 24 horas** y **5,000 µg/m³ para monóxido de carbono (CO) en 8 horas**. Dichos valores se incorporan como referencia legal de cumplimiento ambiental.
+
+Siguiendo la metodología establecida por la EPA, el índice general de calidad del aire se determina a partir del contaminante con mayor nivel de riesgo individual. Este principio se implementa en el sistema mediante lógica condicional, donde la superación del umbral en cualquiera de los contaminantes monitoreados activa la alerta global. De esta manera, el sistema prioriza siempre la condición ambiental más crítica.
+
+---
+
+## 2. Estándares de Rendimiento de Sensores
+
+La selección y operación de los sensores responde a criterios de instrumentación ambiental reconocidos, garantizando que el sistema, aunque de bajo costo, mantenga coherencia con metodologías utilizadas en monitoreo indicativo profesional.
+
+El sensor de material particulado **PMS5003**, basado en tecnología de dispersión láser, sigue principios alineados con los estándares **MCERTS Performance Standards** para monitores indicativos ambientales. Este enfoque valida el uso del conteo óptico de partículas como método confiable para evaluaciones preliminares de calidad del aire.
+
+Por otra parte, la ingeniería del sistema reconoce que los sensores ambientales pueden verse afectados por condiciones externas como temperatura y humedad relativa. En particular, sensores de gases como el MQ-135 y los sensores de partículas presentan variaciones debido al efecto higroscópico, fenómeno mediante el cual la humedad altera el tamaño aparente de las partículas suspendidas.
+
+Para mitigar este comportamiento, el diseño incorpora sensores ambientales auxiliares (BME280 o DHT11), permitiendo compensar las mediciones y reducir errores sistemáticos. Esta práctica sigue recomendaciones ampliamente documentadas en la literatura científica sobre sensores ambientales de bajo costo.
+
+---
+
+## 3. Estándares de Arquitectura y Comunicación IoT
+
+El sistema adopta principios modernos de arquitectura IoT con el objetivo de asegurar modularidad, eficiencia operativa y facilidad de escalabilidad.
+
+La solución se estructura bajo un modelo de **arquitectura modular de tres capas**, compuesto por la capa de percepción (sensores), la capa de computación (microcontrolador ESP32) y la capa de actuación (sistema de alertas). Esta separación funcional facilita el mantenimiento del sistema y permite futuras ampliaciones sin modificar la lógica central.
+
+En cuanto a la comunicación interna, se emplean protocolos ampliamente estandarizados en sistemas embebidos. El sensor ambiental BME280 utiliza el protocolo **I2C (Inter-Integrated Circuit)**, el cual permite comunicación síncrona eficiente mediante un bus compartido. Por su parte, el sensor PMS5003 transmite datos mediante **UART (Universal Asynchronous Receiver-Transmitter)**, protocolo adecuado para el envío continuo de tramas seriales desde sensores especializados.
+
+Además, el sistema implementa procesamiento **in situ** o *edge computing*, permitiendo que las decisiones críticas se ejecuten directamente en el microcontrolador sin dependencia de redes externas como Wi-Fi o Bluetooth. Esta característica garantiza la disponibilidad del sistema incluso en escenarios de conectividad limitada o fallas de red.
+
+---
+
+## 4. Estándares de Ingeniería de Datos
+
+Debido a la naturaleza fluctuante de las mediciones ambientales, el sistema incorpora técnicas de procesamiento de datos orientadas a mejorar la estabilidad y confiabilidad de las lecturas.
+
+Las mediciones de material particulado presentan variaciones temporales significativas causadas por turbulencias del aire y ruido electrónico. Para reducir estos efectos, se implementa un **filtrado temporal mediante promedio móvil de 20 segundos**, técnica comúnmente utilizada en sistemas de adquisición de datos ambientales. Este procedimiento suaviza las fluctuaciones instantáneas y disminuye la probabilidad de generar falsas alarmas.
+
+Asimismo, el procesamiento continuo en tiempo real permite evaluar constantemente las condiciones ambientales y reaccionar de forma inmediata ante niveles potencialmente peligrosos, alineándose con prácticas estándar en sistemas de monitoreo ambiental automatizado.
+
+---
+
+## ✅ Conclusión
+
+La integración de estándares internacionales, normativas nacionales y principios de ingeniería de datos permite que el sistema IoT trascienda un prototipo experimental, convirtiéndose en una plataforma técnicamente fundamentada para monitoreo indicativo de calidad del aire.  
+
+Este enfoque asegura que las alertas generadas no solo respondan a mediciones sensoras, sino también a criterios científicos y regulatorios reconocidos, fortaleciendo la validez académica y técnica del proyecto.
 ---
 
 # 3. Configuración experimental, resultados y análisis
@@ -210,3 +266,31 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 ---
 
 # 8. Anexos y referencias
+
++ Referencias Bibliográficas y Marco Normativo
+
+## 1. Marco Normativo Nacional (Calidad del Aire)
+
+- **Referencia:** Ministerio de Ambiente y Desarrollo Sostenible. (2017). *Resolución 2254 de 2017: Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras disposiciones*. Bogotá, Colombia. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=82634
+  - **Uso en el proyecto:** Define los niveles máximos permisibles de contaminantes criterio que el sistema monitorea para evaluar el cumplimiento legal.
+
+---
+
+## 2. Marco Normativo Distrital (Gestión del Riesgo - IBOCA)
+
+- **Referencia:** Secretaría Distrital de Ambiente & Secretaría Distrital de Salud. (2023). *Resolución 02840 de 2023: Por la cual se establece el Índice Bogotano de Calidad del Aire y Riesgo en Salud — IBOCA — para la gestión conjunta del riesgo en ambiente y salud en función del estado de la calidad del aire en el Distrito Capital*. Bogotá, Colombia. http://rmcab.ambientebogota.gov.co/Pagesfiles/Resoluci%c3%b3n%202840%20de%202023%20IBOCA.pdf
+  - **Uso en el proyecto:** Establece la metodología para comunicar el riesgo a la salud en tiempo real. Es la base para la modernización de los equipos de medición y la adopción de la metodología NowCast para advertir oportunamente a la población.
+
+---
+
+## 3. Corrección y Calibración de PM2.5 (Barkjohn et al., 2021)
+
+- **Referencia:** Barkjohn, K. K., Gantt, B., & Clements, A. L. (2021). Developing and applying an improved PM2.5 correction equation for PurpleAir sensors: out of the box and in the field. *Atmospheric Measurement Techniques, 14*(8), 4617–4637. https://doi.org/10.5194/amt-14-4617-2021
+  - **Justificación Técnica:** Esta es la fuente de los coeficientes aplicados en el código (`0.541`, `-0.0618`, `0.00534` y `3.634`). La ecuación permite que el sensor PMS5003 alcance una precisión comparable con instrumentos de referencia de la EPA, utilizando la temperatura y humedad del sensor meteorológico para compensar errores de lectura.
+
+---
+
+## 4. Evaluación de Desempeño de PM10 (Kaur & Kelly, 2023)
+
+- **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527
+  - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
