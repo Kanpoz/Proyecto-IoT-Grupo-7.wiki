@@ -156,13 +156,11 @@ La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas 
 ---
 ## 2.3. Arquitectura propuesta
 
-### Arquitectura del Sistema
-
 El sistema de monitoreo de calidad del aire se estructura en tres módulos funcionales claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación** y el **Módulo de Actuadores**. Esta arquitectura se ilustra en la sección 2.5 (Diagrama de bloques). Cada módulo cumple un rol específico en el flujo de datos que va desde la captura de señales ambientales hasta la generación de alertas en tiempo real.
 
 ---
 
-### Módulo de Percepción (Sensores)
+### 2.3.1 Módulo de Percepción (Sensores)
 
 Este módulo es la interfaz física entre el entorno y el sistema. Está compuesto por tres sensores que operan de forma simultánea y continua, cada uno especializado en una dimensión distinta de la calidad del aire:
 
@@ -174,15 +172,15 @@ El **MQ-135** es un sensor electroquímico de gases que detecta la presencia de 
 
 ---
 
-### Módulo de Computación (ESP32)
+### 2.3.2 Módulo de Computación (ESP32)
 
 El ESP32 es el núcleo del sistema. Recibe las señales de los tres sensores y las transforma en información accionable a través de cuatro capas de procesamiento internas:
 
-### Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)
+#### Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)
 
 Esta capa gestiona la comunicación física con cada sensor. Su función es coordinar los tres protocolos de comunicación de forma simultánea: **UART** para el PMS5003, **I2C** para el BME280 y **ADC** para el MQ-135. En cada ciclo de ejecución (cada 2 segundos), esta capa captura las señales crudas de todos los sensores y las pone a disposición de las capas superiores.
 
-### Lógica de Procesamiento — Fusión y Compensación 
+#### Lógica de Procesamiento — Fusión y Compensación 
 
 Los sensores de bajo costo presentan inestabilidad temporal: una lectura puntual puede estar contaminada por ruido eléctrico, vibraciones o condiciones transitorias del entorno. Para mitigar esto, esta capa implementa un **promedio móvil** (*Moving Average*) sobre una ventana de las últimas 10 lecturas, equivalente a 20 segundos de historial. El resultado es una señal suavizada que elimina picos espurios sin introducir retardo significativo en la detección de eventos reales. Además, esta capa sincroniza temporalmente las lecturas de los tres sensores, garantizando que los valores de PM, gases y clima correspondan al mismo intervalo de tiempo antes de ser procesados.
 
@@ -194,7 +192,7 @@ PM2.5_corregido = 0.541 × PM2.5_raw − 0.0618 × HR + 0.00534 × T + 3.634
 
 Esta corrección es especialmente relevante en Bogotá, donde la humedad relativa frecuentemente supera el 70%, condición en la que el efecto higroscópico puede inflar las lecturas de PM2.5 hasta en un 20% respecto al valor real.
 
-### Lógica de decisión — Decisión y Salida Local (Control de Actuadores)
+#### Lógica de decisión — Decisión y Salida Local (Control de Actuadores)
 
 Con los datos ya filtrados y corregidos, esta capa evalúa la lógica de alerta definida con base en la **Resolución 2254 de 2017** y el **IBOCA (Resolución 2840 de 2023)**:
 
@@ -206,7 +204,7 @@ El umbral de 35.5 µg/m³ para PM2.5 corresponde al inicio del nivel **Regular /
 
 ---
 
-### Módulo de Actuadores
+### 2.3.3 Módulo de Actuadores
 
 Este módulo materializa la respuesta del sistema ante las condiciones detectadas. Está compuesto por tres elementos de salida:
 
