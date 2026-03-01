@@ -162,7 +162,7 @@ El sistema de monitoreo de calidad del aire se estructura en tres módulos funci
 
 ---
 
-## Módulo de Percepción (Sensores)
+### Módulo de Percepción (Sensores)
 
 Este módulo es la interfaz física entre el entorno y el sistema. Está compuesto por tres sensores que operan de forma simultánea y continua, cada uno especializado en una dimensión distinta de la calidad del aire:
 
@@ -174,7 +174,7 @@ El **MQ-135** es un sensor electroquímico de gases que detecta la presencia de 
 
 ---
 
-## Módulo de Computación (ESP32)
+### Módulo de Computación (ESP32)
 
 El ESP32 es el núcleo del sistema. Recibe las señales de los tres sensores y las transforma en información accionable a través de cuatro capas de procesamiento internas:
 
@@ -206,7 +206,7 @@ El umbral de 35.5 µg/m³ para PM2.5 corresponde al inicio del nivel **Regular /
 
 ---
 
-## Módulo de Actuadores
+### Módulo de Actuadores
 
 Este módulo materializa la respuesta del sistema ante las condiciones detectadas. Está compuesto por tres elementos de salida:
 
