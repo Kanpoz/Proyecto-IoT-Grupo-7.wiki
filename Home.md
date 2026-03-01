@@ -69,7 +69,7 @@ BUZZER
 LEDS
 
 ## 6.2. Computacion
-PIC16F877A
+ESP 32
 
 ## 6.3. Conectivad
 No aplica
