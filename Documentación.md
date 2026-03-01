@@ -43,8 +43,6 @@ En la presente documentación se presentará tanta información como sea posible
 
 _**[TO DO: Determinar que gas y PM se va medir, ya que de estos depende la precisión de los sensores y los umbrales en los cuales realizar una alerta]**_
 
-_**[Enlace sobre los umbrales para realizar alertas referentes a la calidad de aire definidas al nivel de Bogotá https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ#0]**_
-
 
 ¿Qué necesita hacer el prototipo?
 Debe ser capaz de monitorear la calidad del aire en puntos críticos de la región Sabana Centro y alertar a la comunidad y autoridades locales ante niveles de toxicidad peligrosos.
