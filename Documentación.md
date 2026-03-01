@@ -96,7 +96,7 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
  * El dispositivo debe de proteger las fuentes, los sensores y los sistemas embebidos.
 ---
 ## 2.2 Umbrales de Contaminación 
-### Marco Normativo de Referencia
+### 2.2.1 Marco Normativo de Referencia
 
 Los umbrales de alerta implementados en el sistema se fundamentan en dos instrumentos normativos complementarios: uno de alcance nacional y otro de alcance distrital, que en conjunto definen los límites legales y operativos para la gestión de la calidad del aire en Bogotá.
 
@@ -106,7 +106,7 @@ La **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Se
 
 ---
 
-## Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA
+__Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA__
 
 *Fuente: Resolución 02840 de 2023, Secretaría Distrital de Ambiente & Secretaría Distrital de Salud, Bogotá.*
 
@@ -122,9 +122,9 @@ La **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Se
 
 ---
 
-## Umbrales Seleccionados para el Sistema
+##2.2.2 Umbrales Seleccionados para el Sistema
 
-### PM2.5 — Umbral: 35,5 µg/m³
+__PM2.5 — Umbral: 35,5 µg/m³:__
 
 El sistema activa la alarma cuando el promedio móvil de PM2.5 supera los **35,5 µg/m³**, valor que corresponde exactamente al límite inferior del nivel **Naranja / Alerta Fase 1** del IBOCA. Este es el primer nivel en el que el índice establece una respuesta activa por parte de las autoridades, y donde la literatura documenta efectos en salud para grupos vulnerables como niños, adultos mayores y personas con enfermedades cardiovasculares o respiratorias.
 
@@ -136,7 +136,7 @@ PM2.5_corregido = 0.541 × PM2.5_raw − 0.0618 × HR + 0.00534 × T + 3.634
 
 Esta fusión entre el sensor de partículas y el sensor meteorológico es lo que justifica la arquitectura multimodal del sistema: sin la corrección, el umbral de 35,5 µg/m³ podría activarse falsamente en días de alta humedad, o peor aún, subestimarse en días secos. La corrección garantiza que la comparación contra el umbral normativo sea técnicamente válida.
 
-### Gas (MQ-135) — Umbral: 2,0 V
+__Gas (MQ-135) — Umbral: 2,0 V:__
 
 El sensor MQ-135 no entrega su salida en unidades de concentración (ppm), sino como una **señal de voltaje analógico** proporcional a la resistencia interna del elemento sensor, la cual varía en función de la presencia y concentración de gases como NH₃, CO₂, benceno, humo y otros compuestos orgánicos volátiles. El conversor ADC de 12 bits del ESP32 transforma esta señal al rango de 0 a 3,3 V.
 
@@ -146,7 +146,7 @@ Es importante aclarar que el MQ-135 no distingue entre tipos de gas ni entrega u
 
 ---
 
-## Por qué no se usa PM10 como variable de alerta
+__Por qué no se usa PM10 como variable de alerta:__
 
 Aunque el PMS5003 reporta valores de PM10 en el mismo paquete de datos que PM2.5, la literatura científica reciente demuestra que estas lecturas no son suficientemente confiables para activar una alarma. **Kaur & Kelly (2023)** evaluaron el desempeño del PMS5003 en un entorno vial real y encontraron que el sensor presenta baja linealidad y un sesgo significativo para PM10, con un coeficiente de determinación R² = 0,630 comparado contra un instrumento de referencia. Esto significa que más del 37% de la variabilidad en las lecturas de PM10 no está siendo capturada correctamente por el sensor.
 
@@ -176,11 +176,11 @@ El **MQ-135** es un sensor electroquímico de gases que detecta la presencia de 
 
 El ESP32 es el núcleo del sistema. Recibe las señales de los tres sensores y las transforma en información accionable a través de cuatro capas de procesamiento internas:
 
-#### Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)
+__Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)__
 
 Esta capa gestiona la comunicación física con cada sensor. Su función es coordinar los tres protocolos de comunicación de forma simultánea: **UART** para el PMS5003, **I2C** para el BME280 y **ADC** para el MQ-135. En cada ciclo de ejecución (cada 2 segundos), esta capa captura las señales crudas de todos los sensores y las pone a disposición de las capas superiores.
 
-#### Lógica de Procesamiento — Fusión y Compensación 
+__Lógica de Procesamiento — Fusión y Compensación__
 
 Los sensores de bajo costo presentan inestabilidad temporal: una lectura puntual puede estar contaminada por ruido eléctrico, vibraciones o condiciones transitorias del entorno. Para mitigar esto, esta capa implementa un **promedio móvil** (*Moving Average*) sobre una ventana de las últimas 10 lecturas, equivalente a 20 segundos de historial. El resultado es una señal suavizada que elimina picos espurios sin introducir retardo significativo en la detección de eventos reales. Además, esta capa sincroniza temporalmente las lecturas de los tres sensores, garantizando que los valores de PM, gases y clima correspondan al mismo intervalo de tiempo antes de ser procesados.
 
@@ -192,7 +192,7 @@ PM2.5_corregido = 0.541 × PM2.5_raw − 0.0618 × HR + 0.00534 × T + 3.634
 
 Esta corrección es especialmente relevante en Bogotá, donde la humedad relativa frecuentemente supera el 70%, condición en la que el efecto higroscópico puede inflar las lecturas de PM2.5 hasta en un 20% respecto al valor real.
 
-#### Lógica de decisión — Decisión y Salida Local (Control de Actuadores)
+__Lógica de decisión — Decisión y Salida Local (Control de Actuadores)__
 
 Con los datos ya filtrados y corregidos, esta capa evalúa la lógica de alerta definida con base en la **Resolución 2254 de 2017** y el **IBOCA (Resolución 2840 de 2023)**:
 
@@ -265,7 +265,7 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 ---
 
 ## 2.8. Estándares de diseño de ingeniería aplicados
-### Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire
+__Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire:__
 
 El sistema IoT desarrollado integra estándares internacionales, normativas nacionales y principios de ingeniería reconocidos que respaldan la confiabilidad de las mediciones, la validez del procesamiento de datos y la correcta generación de alertas ambientales. Estos marcos conceptuales constituyen la base técnica que define la inteligencia operativa del sistema.
 
