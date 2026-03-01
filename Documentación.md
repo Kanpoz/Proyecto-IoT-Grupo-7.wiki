@@ -152,7 +152,7 @@ La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas 
 
 
 ---
-## 2.3. Arquitectura propuesta
+## 2.3. Arquitectura propuesta y desarrollo teórico modular
 
 El sistema de monitoreo de calidad del aire se estructura en tres módulos funcionales claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación** y el **Módulo de Actuadores**. Esta arquitectura se ilustra en la sección 2.5 (Diagrama de bloques). Cada módulo cumple un rol específico en el flujo de datos que va desde la captura de señales ambientales hasta la generación de alertas en tiempo real.
 
