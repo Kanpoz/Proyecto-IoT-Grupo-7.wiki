@@ -213,13 +213,6 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 
 ---
 
-## ✅ Conclusión
-
-La integración de estándares internacionales, normativas nacionales y principios de ingeniería de datos permite que el sistema IoT trascienda un prototipo experimental, convirtiéndose en una plataforma técnicamente fundamentada para monitoreo indicativo de calidad del aire.  
-
-Este enfoque asegura que las alertas generadas no solo respondan a mediciones sensoras, sino también a criterios científicos y regulatorios reconocidos, fortaleciendo la validez académica y técnica del proyecto.
----
-
 # 3. Configuración experimental, resultados y análisis
 
 ## 3.1 Validación en Simulación
@@ -267,7 +260,7 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 
 # 8. Anexos y referencias
 
-+ Referencias Bibliográficas y Marco Normativo
+> Referencias Bibliográficas y Marco Normativo
 
 ## 1. Marco Normativo Nacional (Calidad del Aire)
 
