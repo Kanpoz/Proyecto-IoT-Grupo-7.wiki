@@ -122,7 +122,7 @@ __Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA__
 
 ---
 
-##2.2.2 Umbrales Seleccionados para el Sistema
+## 2.2.2 Umbrales Seleccionados para el Sistema
 
 __PM2.5 — Umbral: 35,5 µg/m³:__
 
