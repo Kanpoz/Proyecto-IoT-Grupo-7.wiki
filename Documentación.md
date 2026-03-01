@@ -267,7 +267,7 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 ---
 
 ## 2.8. Estándares de diseño de ingeniería aplicados
-# Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire
+### Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire
 
 El sistema IoT desarrollado integra estándares internacionales, normativas nacionales y principios de ingeniería reconocidos que respaldan la confiabilidad de las mediciones, la validez del procesamiento de datos y la correcta generación de alertas ambientales. Estos marcos conceptuales constituyen la base técnica que define la inteligencia operativa del sistema.
 
