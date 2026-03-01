@@ -146,6 +146,10 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
 Se puede decir que se priorizo el equilibrio entre el costo total, precisión y la disponibilidad en el mercado para satisfacer, en términos de tiempo limite de entrega, el utiliza miento de todos los sensores y herramientas seleccionadas.
 
 ---
+## 2.5. Diagramas Diagrama de Bloques de la Arquitectura:
+![Diagrama de bloques drawio](https://github.com/user-attachments/assets/52b7b6b3-a4c8-4da3-852a-a3efcaa7d86e)
+---
+
 
 ## 2.5. Diagramas UML de la solución
 ![UMLIoT drawio](https://github.com/user-attachments/assets/c179592f-c506-41e9-8fc7-bbbe7651a7e0)
