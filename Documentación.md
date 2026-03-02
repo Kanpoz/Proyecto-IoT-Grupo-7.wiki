@@ -260,6 +260,7 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 ---
 
 ## 2.7. Esquemáticos de hardware diseñados
+![Esquematico](https://github.com/user-attachments/assets/472c76cc-60fb-4a9d-bab9-92deca192489)
 
 ---
 
