@@ -390,3 +390,16 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 
 - **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527
   - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
+
+# Apartado AI
+
+En esta sección están los enlaces a las conversaciones de Claud, Perplexity, Notebook lm y Chat GPT que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
+
+1. https://notebooklm.google.com/notebook/d502ae1f-3fd4-4bff-8b78-2b1cd0175db4
+    * 
+2. https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ
+   * 
+3. https://chatgpt.com/share/69a4f8e1-567c-8013-98e6-a9176aef6a70
+   *
+4. https://claude.ai/chat/8508bf4f-13dc-4fe0-aa3b-f0853ee24cc9
+   *
