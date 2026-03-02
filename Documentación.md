@@ -19,7 +19,9 @@ Durante el desarrollo se abordaron restricciones técnicas, económicas y de val
 
 Ante los estudios que demuestran el impacto que ha estado teniendo la calidad del aire en la salud de los habitantes en Colombia, en especial en la región de Sabana Centro-Bogotá se busca diseñar un dispositivo/sistema IoT que tenga un efecto positivo o contribuya a solucionar esta problemática presente en nuestra comunidad, haciendo uso de los conocimientos y saberes adquiridos referentes al internet de las cosas.
 
-_**[Mencionar datos, estadísticas y fuentes que sustenten esta información, se podría indagar en las fuentes propuestas por el profesor en el enunciado del challenge]**_
+La necesidad de este proyecto de IoT surge de la crisis ambiental que enfrenta Colombia, un fenómeno que ha empezado a convertirse en una emergencia de salud pública. Según datos del Instituto Nacional de Salud (INS) reportados en 2025, la contaminación del aire es responsable de aproximadamente 18,000 muertes anuales en el país, lo que equivale al 8% del total de defunciones anuales. A pesar de los esfuerzos por reducir el impacto, centros urbanos densamente poblados como Bogotá, Medellín y Cali operan bajo niveles de material particulado que superan hasta en seis veces los límites de seguridad establecidos por la Organización Mundial de la Salud (OMS).
+
+Más allá del material particulado común, la motivación de este desarrollo se fundamenta en la aparición de amenazas invisibles pero letales. Recientes investigaciones en la Sabana de Bogotá han detectado concentraciones de metales pesados como arsénico, cobalto y cromo hexavalente, los cuales superan los umbrales de riesgo para la población (Revista Cambio, 2025). Por esto, la implementación de un sistema IoT de monitoreo se vuelve necesario para visibilizar estos contaminantes en tiempo real permitiendo una respuesta inmediata y una toma de decisiones que mejore la vida de los ciudadanos frente a esta problemática que sigue creciendo constantemente.
 
 ---
 
