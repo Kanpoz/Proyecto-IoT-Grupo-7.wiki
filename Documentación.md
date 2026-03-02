@@ -39,40 +39,24 @@ En la presente documentación se presentará tanta información como sea posible
 
 # 2. Solución propuesta
 
-> _**[Solución propuesta: restricciones de diseño identificadas (técnicas, económicas, regulatorias, de espacio, escalabilidad, temporales, etc.), arquitectura propuesta (i.e. diagrama de bloques (hardware y software)), desarrollo teórico modular: criterios de diseño establecidos, diagrama(s) de UML de la solución y de cada módulo software desarrollado, esquemático de hardware diseñados, estándares de diseño de ingeniería aplicadas.]**_
-
 ## 2.1. Restricciones de diseño
 
-_**[TO DO: Determinar que gas y PM se va medir, ya que de estos depende la precisión de los sensores y los umbrales en los cuales realizar una alerta]**_
-
-
-¿Qué necesita hacer el prototipo?
+**¿Qué necesita hacer el prototipo?**
 Debe ser capaz de monitorear la calidad del aire en puntos críticos de la región Sabana Centro y alertar a la comunidad y autoridades locales ante niveles de toxicidad peligrosos.
 
-- Definir que son niveles de toxicidad peligrosos en base al material particulado, gases contaminantes y variables meteorológicas
+**¿Cuáles son la condiciones para su implementación?**
 
+* **Lugar**: La altura del muestre debe ser de 3-10m (o incluso más alta); Debe haber una separación de 10m de edificios/arboles; sin barreras que alteren el flujo de aire evitando fuentes puntuales no representativas como chimeneas; en un suelo estable.
 
+* **Tiempo**: Debido a que su uso esta enfocado en las autoridades y población de comunidades locales el tiempo que deberá estar en funcionamiento antes de necesitar una recarga debe ser de por lo menos 27 horas en adición al tiempo que se necesita para levantar una alerta naranja.
 
-¿Cuáles son la condiciones para su implementación?
-
-Lugar: La altura del muestre debe ser de 3-10m (o incluso más alta); Debe haber una separación de 10m de edificios/arboles; sin barreras que alteren el flujo de aire evitando fuentes puntuales no representativas como chimeneas; en un suelo estable.
-
-Tiempo: Debido a que su uso esta enfocado en las autoridades y población de comunidades locales el tiempo que deberá estar en funcionamiento antes de necesitar una recarga debe ser de por lo menos 27 horas en adición al tiempo que se necesita para levantar una alerta naranja.
-
-¿Qué se plantea para lograrlo?
+**¿Qué se plantea para lograrlo?**
 
 Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes tipo de material particulado, un gas contaminante y variables meteorológicas (temperatura ambiente, humedad relativa y presión atmosférica) para medir la calidad del aire en tiempo real (una vez por hora, por temas de autonomía) buscando detectar niveles altos de toxicidad (nivel naranja o superior) y si este nivel se mantiene durante el tiempo mínimo (27 horas) para realizar una alerta valida in situ (por medio de un buzzer y un LCD 16x2 que muestre la información pertinente a la alerta).
 
-¿Cómo lo puedo hacer?
+**¿Cómo lo puedo hacer?**
 
 Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135, para las variables meteorológicas el BMP280 y el DHT11. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente comprará que se cumplan las condiciones para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma.
-
-
-      -* PMS5003 (Supply voltage 4.5V-5.5V) UART 0.8-2.7V
-      -* BMP280 (Supply voltage 1.71V-3.6V) Digital Sensor I²C or SPI 0.66-2.64V
-      -* MQ-135 (Supply voltage 5.0+-0.1V) Digital output 0-5V
-      -* DHT11 (Supply voltage 3V-5.5V) Digital output 0-5V
-
 
  ### 2.1.1 Restricciones técnicas:
  * El sistema de integrar la medición de material particulado (PM2.5, PM10 o similar), gases contaminantes (NO2 o similar) y variables meteorológicas (temperatura, humedad y temperatura).
