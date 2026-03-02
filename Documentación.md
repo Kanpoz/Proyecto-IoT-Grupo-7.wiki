@@ -49,7 +49,6 @@ Debe ser capaz de monitorear la calidad del aire en puntos críticos de la regi�
 
 - Definir que son niveles de toxicidad peligrosos en base al material particulado, gases contaminantes y variables meteorológicas
 
-![Umbrales de contaminación de materiales particulares y gases](https://github.com/user-attachments/assets/ac481136-2595-45cd-9b66-10d6e0518dc5)
 
 
 ¿Cuáles son la condiciones para su implementación?
