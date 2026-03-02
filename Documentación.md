@@ -436,27 +436,27 @@ En esta sección están los enlaces a las conversaciones de Claud, Perplexity, N
 
 # 10 Rol, actividades y contribuciones de cada uno de los miembros del equipo
 __Brayan Presiga:__
-- Realización de las actas de reunion
-- Encargado de cablear la solución propuesta
-- Construcción de maqueta
-- Diagrama de esquemático
-- Documentación en general
-- Comprobación del prototipo mediante pruebas
-- Lider del equipo
+- Realización de las actas de reunión.
+- Encargado de cablear la solución propuesta.
+- Construcción de maqueta.
+- Diagrama de esquemático.
+- Documentación en general.
+- Comprobación del prototipo mediante pruebas.
+- Líder del equipo.
 
 __Juan José Campos:__
-- investigación sobre sensores y costos del prototipo
-- encargado de conseguir los materiales básicos del prototipo
-- guion del video 
-- hacer simulación en wokwi
-- Diagrama UML
-- Documentación en general
+- Investigación sobre sensores y costos del prototipo.
+- Encargado de conseguir los materiales básicos del prototipo.
+- Guion del video .
+- Hacer simulación en wokwi.
+- Diagrama UML.
+- Documentación en general.
 
 __Julián Aguirre:__
-- Realización del Código 
-- Edición del video
-- Investigación sobre los umbrales según resoluciones del gobierno 
-- investigación sobre el tratamiento de datos del PMS 5003
-- Diagrama de bloques
-- Documentación en general
+- Realización del Código .
+- Edición del video.
+- Investigación sobre los umbrales según resoluciones del gobierno .
+- Investigación sobre el tratamiento de datos del PMS 5003.
+- Diagrama de bloques.
+- Documentación en general.
 
