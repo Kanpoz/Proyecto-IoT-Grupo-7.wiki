@@ -321,8 +321,6 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 ## 3.1 Validación en Simulación
 Una paso importante para este desarrollo fue por medio de la simulación propuesta, esta hizo el primera paso para el manejo del montaje como la estructuración del código, donde aquí, se probaron escenarios como la subida de datos dado por los sensores simulados y potenciómetros, comportamiento esperado del buzzer, led y LCD. Dado esto, la simulación visual seria:
 
-<img width="647" height="547" alt="Simulacion" src="https://github.com/user-attachments/assets/51b4285e-928a-494d-a10c-73e050a0c46d" />
-
 Se probaron los escenarios en donde se subía la temperatura y humedad, subidas por medio de potenciómetro de PM y gas; dado estas tendencias a subir se empezó a verificar y calibrar las rangos, umbrales y análisis de variables para implementar los sistemas de alarmas por medio del led y buzzer. Al mismo tiempo se implemento el uso del LCD para mostrar los datos entregados y una alarma visual.
 
 Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encontrados en este simulador, los resultados y modelamiento del código utilizado generaron una base solida para las siguientes validaciones del proyecto presentado.
