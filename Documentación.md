@@ -331,9 +331,20 @@ Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encont
 
 # 4. Autoevaluación del protocolo de pruebas
 
+El protocolo de pruebas implementado permitió validar el funcionamiento sistema IoT y comprobar que los componentes principales operan correctamente de manera integrada. Sin embargo, el alcance de las pruebas fue limitado y estuvo enfocado principalmente en verificar funcionalidad.
+
+El proyecto demuestra comprensión de arquitectura IoT, integración de sensores y lógica de procesamiento, de todas formas, es necesario la implementación de mejoras para seguir desarrollando una estructura real y robusta en el tiempo.
+
+
 ---
 
 # 5. Conclusiones 
+
+1. El desarrollo del sistema demostró que es posible construir una solución de bajo costo que mida variables ambientales (material particulado, presencia de gases y condiciones meteorológicas) con el uso de sensores accesibles y un microcontrolador para el procesamiento en tiempo real.
+
+2. La solución combina datos de sensores de material particulado, gas contaminante y variables meteorológicas, lo que permite una evaluación más robusta del estado ambienta.
+
+3. El sistema cumple con la generación de alertas físicas e información visual in situ cuando se detectan niveles considerados peligrosos según los umbrales definidos, lo que constituye un avance relevante para la vigilancia ambiental.
 
 ---
 
@@ -361,6 +372,12 @@ los retos de la conexión fueron:
 ---
 
 # 7. Trabajo futuro
+
+1. Integrar comunicación en tiempo real por medio de modulo Wifi para almacenar datos, visualizar tendencias y habilitar notificaciones remotas.
+
+2. Integrar un sistema de consumo totalmente independiente, en este caso, por medio de baterías de litio.
+
+3. Crear aplicaciones web que permitan visualizar los datos en tiempo real, recibir alertas personalizadas y consultar datos.
 
 ---
 
@@ -393,6 +410,16 @@ los retos de la conexión fueron:
 
 - **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527
   - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
+
+## 5. Referencias de Contexto y Motivación (Impacto en Salud y Ambiente)
+- **Referencia:** Mazo González, D. (24 de junio de 2025). Crisis ambiental con consecuencias mortales: la contaminación del aire ya cobra miles de vidas en Colombia. Infobae. https://www.infobae.com/colombia/2025/06/25/crisis-ambiental-con-consecuencias-mortales-la-contaminacion-del-aire-ya-cobra-miles-de-vidas-en-colombia/
+  - **Justificación Técnica:** Proporciona la base estadística sobre la mortalidad anual en Colombia (18,000 decesos) y el impacto específico en enfermedades que justifican la urgencia de un sistema de monitoreo preventivo.
+
+- **Referencia:** Cardozo, M. (27 de octubre de 2025). Detectan metales peligrosos en el aire de la sabana de Bogotá: cromo hexavalente, arsénico y cobalto superan los umbrales mínimos de riesgo carcinogénico. Cambio Colombia. https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/
+  - **Justificación Técnica:**  Sustenta la necesidad técnica de monitorear no solo material particulado y otros agentes químicos de la actividad industrial en la Sabana de Bogotá.
+
+- **Referencia:** •	Referencia: Greenpeace Colombia. (12 de marzo de 2025). La calidad del aire en Colombia sigue siendo una amenaza para la salud pública. https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/
+  - **Justificación Técnica:** Establece el marco comparativo frente a los estándares de la OMS, evidenciando que las ciudades colombianas superan hasta en seis veces los límites permitidos, lo que motiva la democratización de datos en tiempo real.
 
 # 9. Apartado AI
 
