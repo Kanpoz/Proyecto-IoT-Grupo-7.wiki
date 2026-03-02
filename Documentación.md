@@ -447,15 +447,15 @@ __Brayan Presiga:__
 __Juan José Campos:__
 - Investigación sobre sensores y costos del prototipo.
 - Encargado de conseguir los materiales básicos del prototipo.
-- Guion del video .
+- Guion del video.
 - Hacer simulación en wokwi.
 - Diagrama UML.
 - Documentación en general.
 
 __Julián Aguirre:__
-- Realización del Código .
+- Realización del Código.
 - Edición del video.
-- Investigación sobre los umbrales según resoluciones del gobierno .
+- Investigación sobre los umbrales según resoluciones del gobierno.
 - Investigación sobre el tratamiento de datos del PMS 5003.
 - Diagrama de bloques.
 - Documentación en general.
