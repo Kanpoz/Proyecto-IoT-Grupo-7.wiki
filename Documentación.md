@@ -348,12 +348,15 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 - Ajustar parámetros.
 
 ## 6.2 Retos en la Codificación
-
-...
+los retos sobre la realización y la ejecución del código fueron:
+- hacer la correcta conexión del computador al microcontrolador ESP 32 (problema de lectura solucionado mediante el botón BOOT).
+- lectura con el sensor PMS5003 (No leía bien el uart por tiempos muy largos de envió, se solucionó pidiéndole al sensor los datos mediante pms.requestRead()).
 
 ## 6.3 Retos en el Montaje
+los retos de la conexión fueron:
+- entender cómo manejaba os voltajes del ESP 32 debido a que este usar 3.3V y veníamos usando microcontroladores de 5V (solución: investigar uso de todos los pines).
+- interferencias mediante la conexión I2C (se solucionó mirando la documentación y poniendo las dos resistencias correspondientes).
 
-...
 
 ---
 
@@ -391,15 +394,42 @@ Uno de los restos mas importantes fue la limitación del simulador, no todos los
 - **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527
   - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
 
-# Apartado AI
+# 9. Apartado AI
 
 En esta sección están los enlaces a las conversaciones de Claud, Perplexity, Notebook lm y Chat GPT que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
 
 1. https://notebooklm.google.com/notebook/d502ae1f-3fd4-4bff-8b78-2b1cd0175db4
-    * 
+    * información sobre los sensores, los datos se comprobaron con los datasheets. 
 2. https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ
-   * 
+   * investigación sobre los umbrales y fuentes asociadas a estos, se comprobó mediante documentos de IBOCA (Índice Bogotano de Calidad del Aire y Riesgo en Salud).
 3. https://chatgpt.com/share/69a4f8e1-567c-8013-98e6-a9176aef6a70
-   *
+   * Primera investigación sobre que sensores usar, se comprobó su funcionalidad mediate sus respectivos datasheets.
 4. https://claude.ai/chat/8508bf4f-13dc-4fe0-aa3b-f0853ee24cc9
-   *
+   * Con este chat se hizo todo lo relacionado al código, se pulió y se arreglaron algunos bugs, se hicieron versiones sin y con I2C, y sobre la información sobre las referencias 3 y 4 sobre el material particulado 2.5 y 10. se verificó todo consultado las librerías y leyendo los documentos de las referencias. 
+
+# 10 Rol, actividades y contribuciones de cada uno de los miembros del equipo
+__Brayan Presiga:__
+- Realización de las actas de reunion
+- Encargado de cablear la solución propuesta
+- Construcción de maqueta
+- Diagrama de esquemático
+- Documentación en general
+- Comprobación del prototipo mediante pruebas
+- Lider del equipo
+
+__Juan José Campos:__
+- investigación sobre sensores y costos del prototipo
+- encargado de conseguir los materiales básicos del prototipo
+- guion del video 
+- hacer simulación en wokwi
+- Diagrama UML
+- Documentación en general
+
+__Julián Aguirre:__
+- Realización del Código 
+- Edición del video
+- Investigación sobre los umbrales según resoluciones del gobierno 
+- investigación sobre el tratamiento de datos del PMS 5003
+- Diagrama de bloques
+- Documentación en general
+
