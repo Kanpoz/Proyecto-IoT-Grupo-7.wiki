@@ -236,15 +236,23 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 #### 1) Diagrama de Bloques de la Arquitectura:
 ![Diagrama de bloques drawio](https://github.com/user-attachments/assets/52b7b6b3-a4c8-4da3-852a-a3efcaa7d86e)
 
+En este diagrama podemos observar los tres módulos explicados con anterioridad en la estructura el proyecto, en este caso, primero tenemos el modulo de percepción, es decir, tenemos los tres sensores los cuales nos van a proporcionar los datos de la medidas ambientales deseadas y necesitabas, esta luego serán enviada por medio de UART, I2C y ADC al modulo de computación.
+
+En el modulo de computación se encuentra todo el proceso de análisis, procesamiento y conversión de los datos entregados para, luego de esto, ser mandados por medio de I2C al LCD donde va a ser este quien nos va a mostrar de manera visual las medidas temadas por medio de los sensores. Llegado cierto punto y teniendo en cuenta los umbrales, al pasar este umbral se activara el led y el buzzer los cuales reciben señales digitales de ESP32.
+
 ---
 
 #### 2) Diagramas UML de la solución
 ![UMLIoT drawio](https://github.com/user-attachments/assets/c179592f-c506-41e9-8fc7-bbbe7651a7e0)
 
+En este diagrama se explica la forma en la cual se hace el proceso de: obtención de datos, análisis y conversión de medidas, alerta, vuelta al estado normal, su inicio y apagado. Donde, al iniciar y conectar el dispositivo lo primero que se va verificar la conexión del ESP32 con los sensores, en caso de no hacerlo se enviare un error al LCD para verificación de conexión o de error determinado, una ver contactado, se va  a hacer será tomar diez (10) muestras para hacer una calibración de estas, luego inicia el hiper loop para verificar los umbrales, una vez este pase hara la alerta in situ. 
+
 ---
 
 #### 3) Esquemáticos de hardware diseñados
 ![Esquematico](https://github.com/user-attachments/assets/472c76cc-60fb-4a9d-bab9-92deca192489)
+
+En este ultimo, podemos ver la conexión de hardware utilizada, en este caso tenemos los sensores: MQ135, un DHT11, un PMS5006 y un BMP280 cada uno con su medida de material indicada anteriormente, de la misma forma se encuentra una cantidad de tres resistencias de 10 Homs y otras dos de 220 Homs para un total de 5 resistencias, como actuadores tenemos la luz led, el LCD y el buzzer esperando, mostrando e visualizando las acciones vistas, por ultimo pero no menos importante, tenemos el microcontrolador ESP32 que será el modulo de computación para las acciones y procesamiento de datos.
 
 ---
 
