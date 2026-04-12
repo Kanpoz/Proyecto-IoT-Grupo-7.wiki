@@ -1,1 +1,1 @@
-1. Resumen general, motivación, justificación y estructura del documento
+# 1. Resumen general, motivación, justificación y estructura del documento
