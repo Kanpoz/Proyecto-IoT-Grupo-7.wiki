@@ -252,5 +252,209 @@ Se puede decir que se priorizo el equilibrio entre el costo total, precisión y 
 
 __Estándares Aplicados en el Sistema IoT de Monitoreo de Calidad del Aire:__
 
+El sistema IoT desarrollado integra estándares internacionales, normativas nacionales y principios de ingeniería reconocidos que respaldan la confiabilidad de las mediciones, la validez del procesamiento de datos y la correcta generación de alertas ambientales. Estos marcos conceptuales constituyen la base técnica que define la inteligencia operativa del sistema.
 
+---
 
+#### 1) Estándares de Salud y Calidad del Aire (Umbrales de Alerta)
+
+La lógica de alertas del sistema se fundamenta en estándares oficiales de calidad del aire utilizados por organismos ambientales internacionales y autoridades nacionales. Estos marcos permiten interpretar las mediciones obtenidas por los sensores bajo criterios reales de riesgo para la salud humana.
+
+El sistema adopta el **Air Quality Index (AQI)** de la Agencia de Protección Ambiental de los Estados Unidos (EPA) como referencia principal para la evaluación del material particulado fino (PM2.5). En particular, se emplea el umbral de **35.5 µg/m³**, valor que marca la transición hacia la categoría *“No saludable para grupos sensibles”*. Este límite actúa como punto de activación de alertas preventivas dentro del sistema.
+
+Adicionalmente, el diseño considera la **Resolución 2254 de 2017 de Colombia**, normativa nacional que establece los niveles máximos permisibles de contaminantes atmosféricos. Esta regulación resulta especialmente relevante para el contexto geográfico del proyecto (región Sabana Centro), definiendo límites como **100 µg/m³ para PM10 en un periodo de 24 horas** y **5,000 µg/m³ para monóxido de carbono (CO) en 8 horas**. Dichos valores se incorporan como referencia legal de cumplimiento ambiental.
+
+Siguiendo la metodología establecida por la EPA, el índice general de calidad del aire se determina a partir del contaminante con mayor nivel de riesgo individual. Este principio se implementa en el sistema mediante lógica condicional, donde la superación del umbral en cualquiera de los contaminantes monitoreados activa la alerta global. De esta manera, el sistema prioriza siempre la condición ambiental más crítica.
+
+---
+
+#### 2) Estándares de Rendimiento de Sensores
+
+La selección y operación de los sensores responde a criterios de instrumentación ambiental reconocidos, garantizando que el sistema, aunque de bajo costo, mantenga coherencia con metodologías utilizadas en monitoreo indicativo profesional.
+
+El sensor de material particulado **PMS5003**, basado en tecnología de dispersión láser, sigue principios alineados con los estándares **MCERTS Performance Standards** para monitores indicativos ambientales. Este enfoque valida el uso del conteo óptico de partículas como método confiable para evaluaciones preliminares de calidad del aire.
+
+Por otra parte, la ingeniería del sistema reconoce que los sensores ambientales pueden verse afectados por condiciones externas como temperatura y humedad relativa. En particular, sensores de gases como el MQ-135 y los sensores de partículas presentan variaciones debido al efecto higroscópico, fenómeno mediante el cual la humedad altera el tamaño aparente de las partículas suspendidas.
+
+Para mitigar este comportamiento, el diseño incorpora sensores ambientales auxiliares (BME280 o DHT11), permitiendo compensar las mediciones y reducir errores sistemáticos. Esta práctica sigue recomendaciones ampliamente documentadas en la literatura científica sobre sensores ambientales de bajo costo.
+
+---
+
+#### 3) Estándares de Arquitectura y Comunicación IoT
+
+El sistema adopta principios modernos de arquitectura IoT con el objetivo de asegurar modularidad, eficiencia operativa y facilidad de escalabilidad.
+
+La solución se estructura bajo un modelo de **arquitectura modular de tres capas**, compuesto por la capa de percepción (sensores), la capa de computación (microcontrolador ESP32) y la capa de actuación (sistema de alertas). Esta separación funcional facilita el mantenimiento del sistema y permite futuras ampliaciones sin modificar la lógica central.
+
+En cuanto a la comunicación interna, se emplean protocolos ampliamente estandarizados en sistemas embebidos. El sensor ambiental BME280 utiliza el protocolo **I2C (Inter-Integrated Circuit)**, el cual permite comunicación síncrona eficiente mediante un bus compartido. Por su parte, el sensor PMS5003 transmite datos mediante **UART (Universal Asynchronous Receiver-Transmitter)**, protocolo adecuado para el envío continuo de tramas seriales desde sensores especializados.
+
+Además, el sistema implementa procesamiento **in situ** o *edge computing*, permitiendo que las decisiones críticas se ejecuten directamente en el microcontrolador sin dependencia de redes externas como Wi-Fi o Bluetooth. Esta característica garantiza la disponibilidad del sistema incluso en escenarios de conectividad limitada o fallas de red.
+
+---
+
+#### 4) Estándares de Ingeniería de Datos
+
+Debido a la naturaleza fluctuante de las mediciones ambientales, el sistema incorpora técnicas de procesamiento de datos orientadas a mejorar la estabilidad y confiabilidad de las lecturas.
+
+Las mediciones de material particulado presentan variaciones temporales significativas causadas por turbulencias del aire y ruido electrónico. Para reducir estos efectos, se implementa un **filtrado temporal mediante promedio móvil de 20 segundos**, técnica comúnmente utilizada en sistemas de adquisición de datos ambientales. Este procedimiento suaviza las fluctuaciones instantáneas y disminuye la probabilidad de generar falsas alarmas.
+
+Asimismo, el procesamiento continuo en tiempo real permite evaluar constantemente las condiciones ambientales y reaccionar de forma inmediata ante niveles potencialmente peligrosos, alineándose con prácticas estándar en sistemas de monitoreo ambiental automatizado.
+
+## III. Configuración experimental, resultados y análisis
+
+### A. Validación en Simulación
+
+Una paso importante para este desarrollo fue por medio de la simulación propuesta, esta hizo el primera paso para el manejo del montaje como la estructuración del código, donde aquí, se probaron escenarios como la subida de datos dado por los sensores simulados y potenciómetros, comportamiento esperado del buzzer, led y LCD. Dado esto, la simulación visual seria:
+
+Se probaron los escenarios en donde se subía la temperatura y humedad, subidas por medio de potenciómetro de PM y gas; dado estas tendencias a subir se empezó a verificar y calibrar las rangos, umbrales y análisis de variables para implementar los sistemas de alarmas por medio del led y buzzer. Al mismo tiempo se implemento el uso del LCD para mostrar los datos entregados y una alarma visual.
+
+Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encontrados en este simulador, los resultados y modelamiento del código utilizado generaron una base solida para las siguientes validaciones del proyecto presentado.
+
+---
+
+## IV. Autoevaluación del protocolo de pruebas
+
+El protocolo de pruebas implementado permitió validar el funcionamiento sistema IoT y comprobar que los componentes principales operan correctamente de manera integrada. Sin embargo, el alcance de las pruebas fue limitado y estuvo enfocado principalmente en verificar funcionalidad.
+
+El proyecto demuestra comprensión de arquitectura IoT, integración de sensores y lógica de procesamiento, de todas formas, es necesario la implementación de mejoras para seguir desarrollando una estructura real y robusta en el tiempo.
+
+---
+
+## V. Conclusiones 
+
+1. El desarrollo del sistema demostró que es posible construir una solución de bajo costo que mida variables ambientales (material particulado, presencia de gases y condiciones meteorológicas) con el uso de sensores accesibles y un microcontrolador para el procesamiento en tiempo real.
+
+2. La solución combina datos de sensores de material particulado, gas contaminante y variables meteorológicas, lo que permite una evaluación más robusta del estado ambienta.
+
+3. El sistema cumple con la generación de alertas físicas e información visual in situ cuando se detectan niveles considerados peligrosos según los umbrales definidos, lo que constituye un avance relevante para la vigilancia ambiental.
+
+---
+
+## VI. Retos presentados durante el desarrollo
+
+### A. Retos en la Simulación
+
+Uno de los restos mas importantes fue la limitación del simulador, no todos los sensores reales estaban disponibles en la Wokwi, por lo que fue necesario:
+
+- Simular las entradas como fue el sensor de gas y material particulado.
+- Emulación de valores críticos.
+- Ajustar parámetros.
+
+### B. Retos en la Codificación
+
+los retos sobre la realización y la ejecución del código fueron:
+
+- hacer la correcta conexión del computador al microcontrolador ESP 32 (problema de lectura solucionado mediante el botón BOOT).
+- lectura con el sensor PMS5003 (No leía bien el uart por tiempos muy largos de envió, se solucionó pidiéndole al sensor los datos mediante pms.requestRead()).
+
+### C. Retos en el Montaje
+
+los retos de la conexión fueron:
+
+- entender cómo manejaba os voltajes del ESP 32 debido a que este usar 3.3V y veníamos usando microcontroladores de 5V (solución: investigar uso de todos los pines).
+- interferencias mediante la conexión I2C (se solucionó mirando la documentación y poniendo las dos resistencias correspondientes).
+
+---
+
+## VII. Trabajo futuro
+
+1. Integrar comunicación en tiempo real por medio de modulo Wifi para almacenar datos, visualizar tendencias y habilitar notificaciones remotas.
+
+2. Integrar un sistema de consumo totalmente independiente, en este caso, por medio de baterías de litio.
+
+3. Crear aplicaciones web que permitan visualizar los datos en tiempo real, recibir alertas personalizadas y consultar datos.
+
+---
+
+## VIII. Anexos y referencias
+
+> Referencias Bibliográficas y Marco Normativo
+
+### A. Marco Normativo Nacional (Calidad del Aire)
+
+- **Referencia:** Ministerio de Ambiente y Desarrollo Sostenible. (2017). *Resolución 2254 de 2017: Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras disposiciones*. Bogotá, Colombia. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=82634  
+  - **Uso en el proyecto:** Define los niveles máximos permisibles de contaminantes criterio que el sistema monitorea para evaluar el cumplimiento legal.
+
+---
+
+### B. Marco Normativo Distrital (Gestión del Riesgo - IBOCA)
+
+- **Referencia:** Secretaría Distrital de Ambiente & Secretaría Distrital de Salud. (2023). *Resolución 02840 de 2023: Por la cual se establece el Índice Bogotano de Calidad del Aire y Riesgo en Salud — IBOCA — para la gestión conjunta del riesgo en ambiente y salud en función del estado de la calidad del aire en el Distrito Capital*. Bogotá, Colombia. http://rmcab.ambientebogota.gov.co/Pagesfiles/Resoluci%c3%b3n%202840%20de%202023%20IBOCA.pdf  
+  - **Uso en el proyecto:** Establece la metodología para comunicar el riesgo a la salud en tiempo real. Es la base para la modernización de los equipos de medición y la adopción de la metodología NowCast para advertir oportunamente a la población.
+
+---
+
+### C. Corrección y Calibración de PM2.5 (Barkjohn et al., 2021)
+
+- **Referencia:** Barkjohn, K. K., Gantt, B., & Clements, A. L. (2021). Developing and applying an improved PM2.5 correction equation for PurpleAir sensors: out of the box and in the field. *Atmospheric Measurement Techniques, 14*(8), 4617–4637. https://doi.org/10.5194/amt-14-4617-2021  
+  - **Justificación Técnica:** Esta es la fuente de los coeficientes aplicados en el código (`0.541`, `-0.0618`, `0.00534` y `3.634`). La ecuación permite que el sensor PMS5003 alcance una precisión comparable con instrumentos de referencia de la EPA, utilizando la temperatura y humedad del sensor meteorológico para compensar errores de lectura.
+
+---
+
+### D. Evaluación de Desempeño de PM10 (Kaur & Kelly, 2023)
+
+- **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527  
+  - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
+
+---
+
+### E. Referencias de Contexto y Motivación (Impacto en Salud y Ambiente)
+
+- **Referencia:** Mazo González, D. (24 de junio de 2025). Crisis ambiental con consecuencias mortales: la contaminación del aire ya cobra miles de vidas en Colombia. Infobae. https://www.infobae.com/colombia/2025/06/25/crisis-ambiental-con-consecuencias-mortales-la-contaminacion-del-aire-ya-cobra-miles-de-vidas-en-colombia/  
+  - **Justificación Técnica:** Proporciona la base estadística sobre la mortalidad anual en Colombia (18,000 decesos) y el impacto específico en enfermedades que justifican la urgencia de un sistema de monitoreo preventivo.
+
+- **Referencia:** Cardozo, M. (27 de octubre de 2025). Detectan metales peligrosos en el aire de la sabana de Bogotá: cromo hexavalente, arsénico y cobalto superan los umbrales mínimos de riesgo carcinogénico. Cambio Colombia. https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/  
+  - **Justificación Técnica:** Sustenta la necesidad técnica de monitorear no solo material particulado y otros agentes químicos de la actividad industrial en la Sabana de Bogotá.
+
+- **Referencia:** Greenpeace Colombia. (12 de marzo de 2025). La calidad del aire en Colombia sigue siendo una amenaza para la salud pública. https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/  
+  - **Justificación Técnica:** Establece el marco comparativo frente a los estándares de la OMS, evidenciando que las ciudades colombianas superan hasta en seis veces los límites permitidos, lo que motiva la democratización de datos en tiempo real.
+
+---
+
+## IX. Apartado AI
+
+En esta sección están los enlaces a las conversaciones de Claud, Perplexity, Notebook lm y Chat GPT que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
+
+1. https://notebooklm.google.com/notebook/d502ae1f-3fd4-4bff-8b78-2b1cd0175db4  
+   * información sobre los sensores, los datos se comprobaron con los datasheets. 
+
+2. https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ  
+   * investigación sobre los umbrales y fuentes asociadas a estos, se comprobó mediante documentos de IBOCA (Índice Bogotano de Calidad del Aire y Riesgo en Salud).
+
+3. https://chatgpt.com/share/69a4f8e1-567c-8013-98e6-a9176aef6a70  
+   * Primera investigación sobre que sensores usar, se comprobó su funcionalidad mediate sus respectivos datasheets.
+
+4. https://claude.ai/chat/8508bf4f-13dc-4fe0-aa3b-f0853ee24cc9  
+   * Con este chat se hizo todo lo relacionado al código, se pulió y se arreglaron algunos bugs, se hicieron versiones sin y con I2C, y sobre la información sobre las referencias 3 y 4 sobre el material particulado 2.5 y 10. se verificó todo consultado las librerías y leyendo los documentos de las referencias. 
+
+---
+
+## X. Rol, actividades y contribuciones de cada uno de los miembros del equipo
+
+__Brayan Presiga:__
+
+- Realización de las actas de reunión.
+- Encargado de cablear la solución propuesta.
+- Construcción de maqueta.
+- Diagrama de esquemático.
+- Documentación en general.
+- Comprobación del prototipo mediante pruebas.
+- Líder del equipo.
+
+__Juan José Campos:__
+
+- Investigación sobre sensores y costos del prototipo.
+- Encargado de conseguir los materiales básicos del prototipo.
+- Guion del video.
+- Hacer simulación en wokwi.
+- Diagrama UML.
+- Documentación en general.
+
+__Julián Aguirre:__
+
+- Realización del Código.
+- Edición del video.
+- Investigación sobre los umbrales según resoluciones del gobierno.
+- Investigación sobre el tratamiento de datos del PMS 5003.
+- Diagrama de bloques.
+- Documentación en general.
