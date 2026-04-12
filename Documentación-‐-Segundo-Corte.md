@@ -4,17 +4,12 @@
 
 ## I. Resumen general, motivación, justificación y estructura del documento
 
-**Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 o PM  10 o similar), gases contaminantes (NO₂ o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales críticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas in situ a las autoridades locales de manera efectiva, sin el uso de redes de comunicación? 
+**Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 o PM  10 o similar), gases contaminantes (NO₂ o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales críticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas "in situ" y en un "tablero de control" local a las autoridades locales de manera efectiva? 
 
 ---
 
 ### A. Resumen
 
-Este proyecto presenta el diseño y desarrollo de una prototipo funcional de bajo costo basado en IoT para el monitoria in situ de la calidad del aire en la región Sabana Centro y Bogotá D.C. El sistema fue diseñado para medir variables ambientales como material particulado, gases contaminantes y variables meteorológicas, integrando duchas señales mediante lógica de fusión para generar alertas tempranas.
-
-El prototipo implementa un microcontrolador como sistema embebido principal, encargado de solicitar, procesar y analizar los datos en tiempo real. Cuando se detecten niveles de toxicidad peligrosos según umbrales definidos, el sistema activa un alarma física y notificación visual local, cumpliendo con las restricciones técnicas planteadas en este reto.
-
-Durante el desarrollo se abordaron restricciones técnicas, económicas y de validación experimental, empleando simulación en Wokwi como etapa preliminar antes de la implementación física. Los resultados obtenidos demuestran la viabilidad de una solución IoT escalable y de bajo costo para la vigilancia ambiental.
 
 ---
 
@@ -30,7 +25,7 @@ Más allá del material particulado común, la motivación de este desarrollo se
 
 ### C. Justificación
 
-Este proyecto se hace necesario ya que ante la necesidad de realizar alertas de forma temprana en situ a las autoridades locales de manera efectiva, los dispositivos IoT se hacen presentes para realizar esta tarea, ya que nos permiten; obtener información de la zona en la que se encuentren en tiempo real, respecto a la calidad del aire como lo es la concentración de material particulado, gases contaminantes presentes y diferentes variables meteorológicas (temperatura, humedad y presión); validar con estos datos la calidad del aire en el lugar; y, cuando sea pertinente, alertar a las autoridades locales de manera efectiva.
+
 
 ---
 
@@ -44,37 +39,23 @@ En la presente documentación se presentará tanta información como sea posible
 
 ### A. Restricciones de diseño
 
-**¿Qué necesita hacer el prototipo?**
-Debe ser capaz de monitorear la calidad del aire en puntos críticos de la región Sabana Centro y alertar a la comunidad y autoridades locales ante niveles de toxicidad peligrosos.
-
 **¿Cuáles son la condiciones para su implementación?**
 
-* **Lugar**: La altura del muestre debe ser de 3-10m (o incluso más alta); Debe haber una separación de 10m de edificios/arboles; sin barreras que alteren el flujo de aire evitando fuentes puntuales no representativas como chimeneas; en un suelo estable.
-
-* **Tiempo**: Debido a que su uso esta enfocado en las autoridades y población de comunidades locales el tiempo que deberá estar en funcionamiento antes de necesitar una recarga debe ser de por lo menos 27 horas en adición al tiempo que se necesita para levantar una alerta naranja.
 
 **¿Qué se plantea para lograrlo?**
 
-Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes tipo de material particulado, un gas contaminante y variables meteorológicas (temperatura ambiente, humedad relativa y presión atmosférica) para medir la calidad del aire en tiempo real (una vez por hora, por temas de autonomía) buscando detectar niveles altos de toxicidad (nivel naranja o superior) y si este nivel se mantiene durante el tiempo mínimo (27 horas) para realizar una alerta valida in situ (por medio de un buzzer y un LCD 16x2 que muestre la información pertinente a la alerta).
 
 **¿Cómo lo puedo hacer?**
 
-Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135, para las variables meteorológicas el BMP280 y el DHT11. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente comprará que se cumplan las condiciones para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma.
 
 #### 1) Restricciones técnicas:
-* El sistema de integrar la medición de material particulado (PM2.5, PM10 o similar), gases contaminantes (NO2 o similar) y variables meteorológicas (temperatura, humedad y temperatura).
-* El dispositivo debe emplear un microcontrolador para el procesamiento computacional.
-* Las notificaciones realizadas tienen que realizar en el sitio donde se encuentre el dispositivo y deberá tener una alarma física.
-* El dispositivo debe mostrar en tiempo real los valores de las lecturas hechas por los sensores.
-* El dispositivo debe utilizar una batería recargable como fuente de alimentación y ofrecer una autonomía de por lo menos 1 mes antes de volver a cargarlo.
 
-* Interferencias térmicas, consumo de energía y precisión de los sensores.
 
 #### 2) Restricciones Económicas
-* El valor del prototipo no debe superar los 150.000 pesos colombianos.
+
 
 #### 3) Restricciones Temporales
-* El prototipo debe ser completamente funcional para el 2 de marzo.
+* El prototipo debe ser completamente funcional para el 20 de abril.
 * El prototipo debe utilizar componentes que se encuentran en el mercado local o los tiempos de entrega sean menores a una semana.
 
 #### 4) Restricciones de Espacio 
@@ -83,7 +64,7 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
 
 ---
 
-### B. Umbrales de Contaminación
+### B. Arquitectura del Sistema
 
 ### 1) Marco Normativo de Referencia
 
@@ -142,111 +123,33 @@ La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas 
 
 ### C. Arquitectura propuesta y desarrollo teórico modular
 
-El sistema de monitoreo de calidad del aire se estructura en tres módulos funcionales claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación** y el **Módulo de Actuadores**. Esta arquitectura se ilustra en la sección 2.5 (Diagrama de bloques). Cada módulo cumple un rol específico en el flujo de datos que va desde la captura de señales ambientales hasta la generación de alertas en tiempo real.
+
+### A. Arquitectura Servidor Embebido
+
 
 ---
 
-#### 1) Módulo de Percepción (Sensores)
-
-Este módulo es la interfaz física entre el entorno y el sistema. Está compuesto por tres sensores que operan de forma simultánea y continua, cada uno especializado en una dimensión distinta de la calidad del aire:
-
-El **PMS5003** es el encargado de medir la concentración de material particulado en el aire, entregando valores de PM2.5 y PM10 en µg/m³ mediante conteo láser de partículas en suspensión. Se comunica con el microcontrolador a través del protocolo **UART** (Universal Asynchronous Receiver-Transmitter), transmitiendo tramas de datos binarias a 9600 baudios cada vez que se le solicita una lectura.
-
-El **BME280** es el sensor meteorológico del sistema. Mide temperatura (°C), humedad relativa (%) y presión barométrica (hPa). Su relevancia va más allá del reporte climático: sus lecturas son insumo directo para la corrección de errores del PMS5003, dado que la humedad alta provoca el efecto higroscópico que infla artificialmente las lecturas de material particulado. Se comunica mediante el protocolo **I2C** (Inter-Integrated Circuit) a la dirección `0x76`.
-
-El **MQ-135** es un sensor electroquímico de gases que detecta la presencia de compuestos como NH₃, CO₂, benceno y otros gases tóxicos. A diferencia de los anteriores, su salida es una señal analógica de voltaje (0 a 3.3V), que es capturada a través del **conversor ADC** (Analog-to-Digital Converter) de 12 bits integrado en el ESP32 mediante el pin GPIO34.
-
----
-
-#### 2) Módulo de Computación (ESP32)
-
-El ESP32 es el núcleo del sistema. Recibe las señales de los tres sensores y las transforma en información accionable a través de cuatro capas de procesamiento internas:
-
-__Lógica de sensores — Adquisición y Drivers (Interfaz de Hardware)__
-
-Esta capa gestiona la comunicación física con cada sensor. Su función es coordinar los tres protocolos de comunicación de forma simultánea: **UART** para el PMS5003, **I2C** para el BME280 y **ADC** para el MQ-135. En cada ciclo de ejecución (cada 2 segundos), esta capa captura las señales crudas de todos los sensores y las pone a disposición de las capas superiores.
-
-__Lógica de Procesamiento — Fusión y Compensación__
-
-Los sensores de bajo costo presentan inestabilidad temporal: una lectura puntual puede estar contaminada por ruido eléctrico, vibraciones o condiciones transitorias del entorno. Para mitigar esto, esta capa implementa un **promedio móvil** (*Moving Average*) sobre una ventana de las últimas 10 lecturas, equivalente a 20 segundos de historial. El resultado es una señal suavizada que elimina picos espurios sin introducir retardo significativo en la detección de eventos reales. Además, esta capa sincroniza temporalmente las lecturas de los tres sensores, garantizando que los valores de PM, gases y clima correspondan al mismo intervalo de tiempo antes de ser procesados.
-
-Esta es la capa de mayor complejidad del sistema. Su función es aplicar la **fusión multimodal de sensores**: utilizar las lecturas meteorológicas del BME280 para corregir los errores físicos del PMS5003. Concretamente, se aplica la ecuación de corrección de **Barkjohn et al. (2021)**, validada por la EPA de Estados Unidos, que incorpora humedad relativa y temperatura como variables compensadoras:
-
-
-Esta corrección es especialmente relevante en Bogotá, donde la humedad relativa frecuentemente supera el 70%, condición en la que el efecto higroscópico puede inflar las lecturas de PM2.5 hasta en un 20% respecto al valor real.
-
-__Lógica de decisión — Decisión y Salida Local (Control de Actuadores)__
-
-Con los datos ya filtrados y corregidos, esta capa evalúa la lógica de alerta definida con base en la **Resolución 2254 de 2017** y el **IBOCA (Resolución 2840 de 2023)**:
-
-
-El umbral de 35.5 µg/m³ para PM2.5 corresponde al inicio del nivel **Regular / Alerta Amarilla** del IBOCA, primer nivel con efectos documentados en salud para grupos vulnerables. Cuando se activa la alerta, esta capa controla los tiempos de la alarma física (ciclos de 2 segundos de señal + 3 segundos de datos, repetidos dos veces) y gestiona las dos vistas del LCD 16x2 (5 segundos para datos climáticos y 5 segundos para contaminantes), todo ello sin dependencia de redes externas o infraestructura de conectividad.
-
----
-
-#### 3) Módulo de Actuadores
-
-Este módulo materializa la respuesta del sistema ante las condiciones detectadas. Está compuesto por tres elementos de salida:
-
-El **LCD 16x2** es la interfaz de visualización local. Recibe las instrucciones del ESP32 mediante el protocolo **I2C** y presenta de forma alternada dos vistas de información: datos climáticos (temperatura, humedad, presión) y datos de contaminantes (PM2.5 corregido, PM10 referencial y voltaje de gas). En estado de alerta, el LCD muestra el mensaje de advertencia y los valores que activaron la alarma.
-
-El **LED** actúa como indicador visual de alerta. Es controlado mediante una señal digital desde el pin GPIO13 del ESP32. Permanece apagado en condiciones normales y se activa de forma intermitente durante los ciclos de alarma.
-
-El **Buzzer** proporciona la alerta sonora. Opera en conjunto con el LED bajo la misma señal digital, emitiendo señal acústica durante los ciclos de alerta para garantizar la notificación incluso cuando el operador no tiene línea de visión directa con el LCD.
-
----
-
-### D. Criterios de diseño establecidos
+### B. Criterios de diseño establecidos
 
 #### 1) Criterio Técnico
 
-Se eligió el ESP32 porque:
-
-1. Tiene mayor capacidad de procesamiento  
-2. Soporta diferentes protocolos simultáneamente.  
-3. A largo plazo se va a necesitar utilizar el modulo Wifi.  
-
-Se eligió PMS5003 porque:
-
-1. Tiene una mayor precisión de material particulado que otros sensores analizados.  
-2. Entra en el rango económico propuesto.  
-
-Se eligió MQ-135 porque:
-
-1. Tiene un bajo costo.  
-2. Cumple con los requisitos de análisis de gases.  
-
-Se eligió BMP280 porque:
-
-1. Reduce la complejidad  
-2. Entra en el rango económico propuesto.  
-3. Detecta dos mediciones necesarias como lo son: temperatura y presión atmosférica.  
-
-Se eligió el DHT11 porque:
-
-1. Coste reducido.  
-2. Detecta la medición faltante: humedad  
-
-Se puede decir que se priorizo el equilibrio entre el costo total, precisión y la disponibilidad en el mercado para satisfacer, en términos de tiempo limite de entrega, el utiliza miento de todos los sensores y herramientas seleccionadas.
 
 ---
 
 ### E. Diagramas
 
-#### 1) Diagrama de Bloques de la Arquitectura:
-![Diagrama de bloques drawio](https://github.com/user-attachments/assets/52b7b6b3-a4c8-4da3-852a-a3efcaa7d86e)
+#### 1) Diagrama del Modulo de Software Desarrollado
 
 ---
 
 #### 2) Diagramas UML de la solución
-![UMLIoT drawio](https://github.com/user-attachments/assets/c179592f-c506-41e9-8fc7-bbbe7651a7e0)
 
 ---
 
 #### 3) Esquemáticos de hardware diseñados
-![Esquematico](https://github.com/user-attachments/assets/472c76cc-60fb-4a9d-bab9-92deca192489)
 
 ---
+
 
 ### F. Estándares de diseño de ingeniería aplicados
 
@@ -256,39 +159,8 @@ El sistema IoT desarrollado integra estándares internacionales, normativas naci
 
 ---
 
-#### 1) Estándares de Salud y Calidad del Aire (Umbrales de Alerta)
+#### 1) Estándares de Arquitectura y Comunicación IoT
 
-La lógica de alertas del sistema se fundamenta en estándares oficiales de calidad del aire utilizados por organismos ambientales internacionales y autoridades nacionales. Estos marcos permiten interpretar las mediciones obtenidas por los sensores bajo criterios reales de riesgo para la salud humana.
-
-El sistema adopta el **Air Quality Index (AQI)** de la Agencia de Protección Ambiental de los Estados Unidos (EPA) como referencia principal para la evaluación del material particulado fino (PM2.5). En particular, se emplea el umbral de **35.5 µg/m³**, valor que marca la transición hacia la categoría *“No saludable para grupos sensibles”*. Este límite actúa como punto de activación de alertas preventivas dentro del sistema.
-
-Adicionalmente, el diseño considera la **Resolución 2254 de 2017 de Colombia**, normativa nacional que establece los niveles máximos permisibles de contaminantes atmosféricos. Esta regulación resulta especialmente relevante para el contexto geográfico del proyecto (región Sabana Centro), definiendo límites como **100 µg/m³ para PM10 en un periodo de 24 horas** y **5,000 µg/m³ para monóxido de carbono (CO) en 8 horas**. Dichos valores se incorporan como referencia legal de cumplimiento ambiental.
-
-Siguiendo la metodología establecida por la EPA, el índice general de calidad del aire se determina a partir del contaminante con mayor nivel de riesgo individual. Este principio se implementa en el sistema mediante lógica condicional, donde la superación del umbral en cualquiera de los contaminantes monitoreados activa la alerta global. De esta manera, el sistema prioriza siempre la condición ambiental más crítica.
-
----
-
-#### 2) Estándares de Rendimiento de Sensores
-
-La selección y operación de los sensores responde a criterios de instrumentación ambiental reconocidos, garantizando que el sistema, aunque de bajo costo, mantenga coherencia con metodologías utilizadas en monitoreo indicativo profesional.
-
-El sensor de material particulado **PMS5003**, basado en tecnología de dispersión láser, sigue principios alineados con los estándares **MCERTS Performance Standards** para monitores indicativos ambientales. Este enfoque valida el uso del conteo óptico de partículas como método confiable para evaluaciones preliminares de calidad del aire.
-
-Por otra parte, la ingeniería del sistema reconoce que los sensores ambientales pueden verse afectados por condiciones externas como temperatura y humedad relativa. En particular, sensores de gases como el MQ-135 y los sensores de partículas presentan variaciones debido al efecto higroscópico, fenómeno mediante el cual la humedad altera el tamaño aparente de las partículas suspendidas.
-
-Para mitigar este comportamiento, el diseño incorpora sensores ambientales auxiliares (BME280 o DHT11), permitiendo compensar las mediciones y reducir errores sistemáticos. Esta práctica sigue recomendaciones ampliamente documentadas en la literatura científica sobre sensores ambientales de bajo costo.
-
----
-
-#### 3) Estándares de Arquitectura y Comunicación IoT
-
-El sistema adopta principios modernos de arquitectura IoT con el objetivo de asegurar modularidad, eficiencia operativa y facilidad de escalabilidad.
-
-La solución se estructura bajo un modelo de **arquitectura modular de tres capas**, compuesto por la capa de percepción (sensores), la capa de computación (microcontrolador ESP32) y la capa de actuación (sistema de alertas). Esta separación funcional facilita el mantenimiento del sistema y permite futuras ampliaciones sin modificar la lógica central.
-
-En cuanto a la comunicación interna, se emplean protocolos ampliamente estandarizados en sistemas embebidos. El sensor ambiental BME280 utiliza el protocolo **I2C (Inter-Integrated Circuit)**, el cual permite comunicación síncrona eficiente mediante un bus compartido. Por su parte, el sensor PMS5003 transmite datos mediante **UART (Universal Asynchronous Receiver-Transmitter)**, protocolo adecuado para el envío continuo de tramas seriales desde sensores especializados.
-
-Además, el sistema implementa procesamiento **in situ** o *edge computing*, permitiendo que las decisiones críticas se ejecuten directamente en el microcontrolador sin dependencia de redes externas como Wi-Fi o Bluetooth. Esta característica garantiza la disponibilidad del sistema incluso en escenarios de conectividad limitada o fallas de red.
 
 ---
 
@@ -302,67 +174,29 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 
 ## III. Configuración experimental, resultados y análisis
 
-### A. Validación en Simulación
-
-Una paso importante para este desarrollo fue por medio de la simulación propuesta, esta hizo el primera paso para el manejo del montaje como la estructuración del código, donde aquí, se probaron escenarios como la subida de datos dado por los sensores simulados y potenciómetros, comportamiento esperado del buzzer, led y LCD. Dado esto, la simulación visual seria:
-
-Se probaron los escenarios en donde se subía la temperatura y humedad, subidas por medio de potenciómetro de PM y gas; dado estas tendencias a subir se empezó a verificar y calibrar las rangos, umbrales y análisis de variables para implementar los sistemas de alarmas por medio del led y buzzer. Al mismo tiempo se implemento el uso del LCD para mostrar los datos entregados y una alarma visual.
-
-Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encontrados en este simulador, los resultados y modelamiento del código utilizado generaron una base solida para las siguientes validaciones del proyecto presentado.
+### A. Validaciones
 
 ---
 
 ## IV. Autoevaluación del protocolo de pruebas
 
-El protocolo de pruebas implementado permitió validar el funcionamiento sistema IoT y comprobar que los componentes principales operan correctamente de manera integrada. Sin embargo, el alcance de las pruebas fue limitado y estuvo enfocado principalmente en verificar funcionalidad.
 
-El proyecto demuestra comprensión de arquitectura IoT, integración de sensores y lógica de procesamiento, de todas formas, es necesario la implementación de mejoras para seguir desarrollando una estructura real y robusta en el tiempo.
 
 ---
 
 ## V. Conclusiones 
 
-1. El desarrollo del sistema demostró que es posible construir una solución de bajo costo que mida variables ambientales (material particulado, presencia de gases y condiciones meteorológicas) con el uso de sensores accesibles y un microcontrolador para el procesamiento en tiempo real.
 
-2. La solución combina datos de sensores de material particulado, gas contaminante y variables meteorológicas, lo que permite una evaluación más robusta del estado ambienta.
-
-3. El sistema cumple con la generación de alertas físicas e información visual in situ cuando se detectan niveles considerados peligrosos según los umbrales definidos, lo que constituye un avance relevante para la vigilancia ambiental.
 
 ---
 
 ## VI. Retos presentados durante el desarrollo
 
-### A. Retos en la Simulación
-
-Uno de los restos mas importantes fue la limitación del simulador, no todos los sensores reales estaban disponibles en la Wokwi, por lo que fue necesario:
-
-- Simular las entradas como fue el sensor de gas y material particulado.
-- Emulación de valores críticos.
-- Ajustar parámetros.
-
-### B. Retos en la Codificación
-
-los retos sobre la realización y la ejecución del código fueron:
-
-- hacer la correcta conexión del computador al microcontrolador ESP 32 (problema de lectura solucionado mediante el botón BOOT).
-- lectura con el sensor PMS5003 (No leía bien el uart por tiempos muy largos de envió, se solucionó pidiéndole al sensor los datos mediante pms.requestRead()).
-
-### C. Retos en el Montaje
-
-los retos de la conexión fueron:
-
-- entender cómo manejaba os voltajes del ESP 32 debido a que este usar 3.3V y veníamos usando microcontroladores de 5V (solución: investigar uso de todos los pines).
-- interferencias mediante la conexión I2C (se solucionó mirando la documentación y poniendo las dos resistencias correspondientes).
 
 ---
 
 ## VII. Trabajo futuro
 
-1. Integrar comunicación en tiempo real por medio de modulo Wifi para almacenar datos, visualizar tendencias y habilitar notificaciones remotas.
-
-2. Integrar un sistema de consumo totalmente independiente, en este caso, por medio de baterías de litio.
-
-3. Crear aplicaciones web que permitan visualizar los datos en tiempo real, recibir alertas personalizadas y consultar datos.
 
 ---
 
@@ -413,19 +247,9 @@ los retos de la conexión fueron:
 
 ## IX. Apartado AI
 
-En esta sección están los enlaces a las conversaciones de Claud, Perplexity, Notebook lm y Chat GPT que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
+En esta sección están los enlaces a las conversaciones de ... que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
 
-1. https://notebooklm.google.com/notebook/d502ae1f-3fd4-4bff-8b78-2b1cd0175db4  
-   * información sobre los sensores, los datos se comprobaron con los datasheets. 
 
-2. https://www.perplexity.ai/search/en-cuanto-tiempo-una-alerta-se-C64f0uksSpixJyZbG4eSkQ  
-   * investigación sobre los umbrales y fuentes asociadas a estos, se comprobó mediante documentos de IBOCA (Índice Bogotano de Calidad del Aire y Riesgo en Salud).
-
-3. https://chatgpt.com/share/69a4f8e1-567c-8013-98e6-a9176aef6a70  
-   * Primera investigación sobre que sensores usar, se comprobó su funcionalidad mediate sus respectivos datasheets.
-
-4. https://claude.ai/chat/8508bf4f-13dc-4fe0-aa3b-f0853ee24cc9  
-   * Con este chat se hizo todo lo relacionado al código, se pulió y se arreglaron algunos bugs, se hicieron versiones sin y con I2C, y sobre la información sobre las referencias 3 y 4 sobre el material particulado 2.5 y 10. se verificó todo consultado las librerías y leyendo los documentos de las referencias. 
 
 ---
 
@@ -434,27 +258,12 @@ En esta sección están los enlaces a las conversaciones de Claud, Perplexity, N
 __Brayan Presiga:__
 
 - Realización de las actas de reunión.
-- Encargado de cablear la solución propuesta.
-- Construcción de maqueta.
-- Diagrama de esquemático.
-- Documentación en general.
-- Comprobación del prototipo mediante pruebas.
-- Líder del equipo.
+
 
 __Juan José Campos:__
 
-- Investigación sobre sensores y costos del prototipo.
 - Encargado de conseguir los materiales básicos del prototipo.
-- Guion del video.
-- Hacer simulación en wokwi.
-- Diagrama UML.
-- Documentación en general.
 
 __Julián Aguirre:__
 
-- Realización del Código.
-- Edición del video.
-- Investigación sobre los umbrales según resoluciones del gobierno.
-- Investigación sobre el tratamiento de datos del PMS 5003.
-- Diagrama de bloques.
-- Documentación en general.
+- Actualización del Código.
