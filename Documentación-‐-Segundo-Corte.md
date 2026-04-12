@@ -41,12 +41,20 @@ En la presente documentación se presentará tanta información como sea posible
 
 **¿Cuáles son la condiciones para su implementación?**
 
+ - Lugar: El servicio para la visualización de los datos debe de estar en tiempo real en el dispositivo.
+
+ - Autorización: Los dispositivos que puedan ver los datos estar previamente seleccionados, es decir, no se puede tener directamente expuesto al publico para su visualización, deben de haber dispositivos preseleccionados o con credenciales que se lo permita.
+
+ - Tiempo: Debido a que su uso esta enfocado en las autoridades y población de comunidades locales el tiempo que deberá estar en funcionamiento antes de necesitar una recarga debe ser de por lo menos 27 horas en adición al tiempo que se necesita para levantar una alerta naranja.
 
 
 **¿Qué se plantea para lograrlo?**
 
 
+
 **¿Cómo lo puedo hacer?**
+
+
 
 
 #### 1) Restricciones técnicas:
