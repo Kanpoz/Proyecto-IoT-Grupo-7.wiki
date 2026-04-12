@@ -164,7 +164,7 @@ El sistema IoT desarrollado integra estándares internacionales, normativas naci
 
 ---
 
-#### 4) Estándares de Ingeniería de Datos
+#### 2) Estándares de Ingeniería de Datos
 
 Debido a la naturaleza fluctuante de las mediciones ambientales, el sistema incorpora técnicas de procesamiento de datos orientadas a mejorar la estabilidad y confiabilidad de las lecturas.
 
