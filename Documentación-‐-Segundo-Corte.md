@@ -42,6 +42,7 @@ En la presente documentación se presentará tanta información como sea posible
 **¿Cuáles son la condiciones para su implementación?**
 
 
+
 **¿Qué se plantea para lograrlo?**
 
 
@@ -50,9 +51,15 @@ En la presente documentación se presentará tanta información como sea posible
 
 #### 1) Restricciones técnicas:
 
+ - No se puede utilizar RaperryPI.
+ - La medición se debe de ejecutar desde una rutina de servicio de interrupción (ISR) o hilo diferente al principal de ejecución.
+ - La "notificación de control" local se debe alojar en tiempo real al dispositivo IoT.
+ - La conexión de la notificación de control es restringido a dispositivos autorizados y conectados a la WLAN.
+ - No esta disponible el uso de MQTT.
 
 #### 2) Restricciones Económicas
 
+ - La compra de dispositivos, actualizaciones y procesos no puede superar los 170.000 pesos colombianos.
 
 #### 3) Restricciones Temporales
 * El prototipo debe ser completamente funcional para el 20 de abril.
