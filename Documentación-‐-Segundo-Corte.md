@@ -1,1 +1,1 @@
-# Introducción
+1. Resumen general, motivación, justificación y estructura del documento
