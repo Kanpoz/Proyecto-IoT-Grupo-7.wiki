@@ -2,9 +2,9 @@
 
 ---
 
-**Abstract -**
+**Abstract - This project presents the design and implementation of a low-cost IoT system for real-time air quality monitoring in the Sabana Centro region (Cundinamarca). The proposed solution uses an ESP32 microcontroller to measure and analyze environmental variables, including particulate matter and pollutant gases. The system provides both on-site alerts through physical devices and a local web-based dashboard accessible via WLAN, enabling real-time data visualization and alert management. The development includes design, implementation, and experimental validation stages, ensuring system reliability. This solution aims to support community environmental monitoring and improve decision-making for public health protection.**
 
-**Keywords -**
+**Keywords - Accesos, Servidor embebido, información histórica, tiempo real y Manejo de Alarmas**
 
 ---
 ## I. Resumen general, motivación, justificación y estructura del documento
@@ -15,8 +15,11 @@
 
 ### A. Resumen
 
+El presente proyecto tiene como objetivo el diseño e implementación de un sistema IoT de bajo costo para el monitoreo en tiempo real de la calidad del aire en la región de Sabana Centro (Cundinamarca). Esta iniciativa surge como respuesta a la problemática de contaminación atmosférica en Colombia, la cual representa un riesgo significativo para la salud pública debido a la exposición a material particulado (PM2.5 y PM10) y gases contaminantes como NO₂ y O₃, asociados a enfermedades respiratorias y cardiovasculares.
 
----
+La solución propuesta consiste en un prototipo funcional basado en un microcontrolador ESP32, capaz de adquirir, procesar y analizar variables ambientales críticas, incluyendo diferentes agentes contaminantes. El prototipo incorpora dos mecanismos de notificación: (1) una alerta “in situ” mediante dispositivos físicos (alarma y visualización en tiempo real), y (2) un tablero de control accesible desde dispositivos conectados a una red WLAN local, alojado en un servidor web embebido en el microcontrolador. Este tablero permite la visualización de datos actuales e históricos, así como la gestión de alertas por parte de las autoridades locales.
+
+El desarrollo del proyecto abarca las etapas de diseño, implementación, validación y análisis de resultados, considerando restricciones técnicas, económicas y de conectividad. Asimismo, se evalúa el desempeño del sistema mediante pruebas experimentales, con el fin de garantizar su funcionalidad y confiabilidad. Así, en conclusión, este proyecto busca contribuir a la vigilancia ambiental comunitaria mediante una solución tecnológica accesible, escalable y orientada a la prevención, facilitando la toma de decisiones informadas para la protección de la salud pública.
 
 ### B. Motivación
 
@@ -29,7 +32,7 @@ Dado todo lo anterior la implementación de un sistema IoT de monitoreo se vuelv
 
 ### C. Justificación
 
-
+Este proyecto se hace necesario ya que ante la necesidad de realizar alertas de forma temprana en situ y una contextualización de los datos reales e históricos para la toma de decisión ayuda a las autoridades locales de manera efectiva, por lo tanto los dispositivos IoT se hacen presentes para realizar esta tarea, ya que nos permiten; obtener información de la zona en la que se encuentren en tiempo real, respecto a la calidad del aire como lo es la concentración de material particulado, gases contaminantes presentes y diferentes variables meteorológicas (temperatura, humedad y presión); validar con estos datos la calidad del aire en el lugar; mostrar de manera amigable información importante y acciones permitentes teniendo en cuenta la información presentada; y, cuando sea pertinente, alertar a las autoridades locales de manera efectiva.
 
 ---
 
