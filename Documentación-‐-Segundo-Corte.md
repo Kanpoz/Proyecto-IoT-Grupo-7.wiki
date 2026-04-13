@@ -64,7 +64,7 @@ Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes ti
 
 **¿Cómo lo puedo hacer?**
 
-
+Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135, para las variables meteorológicas el BMP280 y el DHT11. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente se cumplirá las condiciones "in situ" para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma. De la misma manera, se implementara un "tablero de control" que permitirá realizar acciones y una visualización de los datos presentado "in situ" e históricamente.
 
 
 #### 1) Restricciones técnicas:
@@ -95,9 +95,9 @@ Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes ti
 
 Los umbrales de alerta implementados en el sistema se fundamentan en dos instrumentos normativos complementarios: uno de alcance nacional y otro de alcance distrital, que en conjunto definen los límites legales y operativos para la gestión de la calidad del aire en Bogotá.
 
-La **Resolución 2254 de 2017** del Ministerio de Ambiente y Desarrollo Sostenible establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. Esta resolución fija los valores de referencia para PM2.5, PM10, SO₂, NO₂, O₃ y CO, y constituye el piso legal mínimo que cualquier sistema de monitoreo debe considerar.
+Utilizando la **Resolución 2254 de 2017** del Ministerio de Ambiente y Desarrollo Sostenible donde establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. Una segunda resolución utilizada y vista para este marco es la **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá donde adopta el **Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA)**, un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana.
 
-La **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá adopta el **Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA)**, un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana. A diferencia de la Resolución 2254, el IBOCA no solo define límites, sino que establece niveles de actuación y respuesta institucional ante eventos de contaminación, lo que lo convierte en la referencia operativa directa para el sistema de alerta desarrollado.
+De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link:
 
 ---
 
