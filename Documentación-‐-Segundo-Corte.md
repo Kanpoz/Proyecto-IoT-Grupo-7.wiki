@@ -60,7 +60,7 @@ En la presente documentación se presentará tanta información como sea posible
 
 **¿Qué se plantea para lograrlo?**
 
-
+Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes tipo de material particulado, un gas contaminante y variables meteorológicas (temperatura ambiente, humedad relativa y presión atmosférica) para medir la calidad del aire en tiempo real (una vez por hora, por temas de autonomía) buscando detectar niveles altos de toxicidad (nivel naranja o superior) y si este nivel se mantiene durante el tiempo mínimo (27 horas) para realizar una alerta valida in situ (por medio de un buzzer y un LCD 16x2 que muestre la información pertinente a la alerta), al mismo tiempo, con el acceso autorizado de información en tiempo real (Con el uso de un Dashboard) e información histórica, donde, de la misma forma podrán manipular de manera pertinente diferentes medidas y acciones.
 
 **¿Cómo lo puedo hacer?**
 
