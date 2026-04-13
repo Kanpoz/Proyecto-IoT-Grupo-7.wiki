@@ -2,6 +2,12 @@
 
 ---
 
+**Abstract - This project presents the design and development of a low-cost, IoT-based functional prototype for on-site air quality monitoring in the Sabana Centro region and Bogotá, D.C. The system was designed to measure environmental variables such as particulate matter, air pollutants, and meteorological variables, integrating these signals through fusion logic to generate early warnings. The prototype uses a microcontroller as the main embedded system, responsible for acquiring, processing, and analyzing data in real time. When hazardous toxicity levels are detected based on defined thresholds, the system triggers a physical alarm and a local visual notification, meeting the technical requirements of this challenge. During development, technical, economic, and experimental validation constraints were addressed, using simulation in Wokwi as a preliminary stage prior to the physical implementation. The results obtained demonstrate the viability of a scalable, low-cost IoT solution for environmental monitoring. The development, technical, economic, and experimental validation constraints were addressed, using simulation in Wokwi as a preliminary stage prior to the physical implementation. The results obtained demonstrate the viability of a scalable, low-cost IoT solution for environmental monitoring.**
+
+**Keywords - Restricciones, IoT, Sensores y Umbrales.**
+
+---
+
 ## I. Resumen general, motivación, justificación y estructura del documento
 
 **Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 o PM  10 o similar), gases contaminantes (NO₂ o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales críticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas in situ a las autoridades locales de manera efectiva, sin el uso de redes de comunicación? 
