@@ -21,6 +21,8 @@ La solución propuesta consiste en un prototipo funcional basado en un microcont
 
 El desarrollo del proyecto abarca las etapas de diseño, implementación, validación y análisis de resultados, considerando restricciones técnicas, económicas y de conectividad. Asimismo, se evalúa el desempeño del sistema mediante pruebas experimentales, con el fin de garantizar su funcionalidad y confiabilidad. Así, en conclusión, este proyecto busca contribuir a la vigilancia ambiental comunitaria mediante una solución tecnológica accesible, escalable y orientada a la prevención, facilitando la toma de decisiones informadas para la protección de la salud pública.
 
+---
+
 ### B. Motivación
 
 Ante los estudios que demuestran el impacto que ha estado teniendo la calidad del aire en la salud de los habitantes en Colombia, en especial en la región de Sabana Centro-Bogotá se busca diseñar un dispositivo/sistema IoT que tenga un efecto positivo o contribuya a solucionar esta problemática presente en nuestra comunidad, haciendo uso de los conocimientos y saberes adquiridos referentes al internet de las cosas.
@@ -147,12 +149,12 @@ La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas 
 ### C. Arquitectura propuesta y desarrollo teórico modular
 
 
-### A. Arquitectura Servidor Embebido
+### 1) Arquitectura Servidor Embebido
 
 
 ---
 
-### B. Criterios de diseño establecidos
+### D. Criterios de diseño establecidos
 
 #### 1) Criterio Técnico
 
