@@ -318,11 +318,16 @@ Dada las pruebas de esta simulación, y, aunque sensores reales no fueron encont
 
 ---
 
-## IV. Autoevaluación del protocolo de pruebas
+## IV. Protocolo de Autoevaluación
 
-El protocolo de pruebas implementado permitió validar el funcionamiento sistema IoT y comprobar que los componentes principales operan correctamente de manera integrada. Sin embargo, el alcance de las pruebas fue limitado y estuvo enfocado principalmente en verificar funcionalidad.
+Para el correcto funcionamiento del proyecto se debe de tener en cuenta la siguiente información:
 
-El proyecto demuestra comprensión de arquitectura IoT, integración de sensores y lógica de procesamiento, de todas formas, es necesario la implementación de mejoras para seguir desarrollando una estructura real y robusta en el tiempo.
+* El dispositivo IoT ya viene totalmente conectado y con el código implementado para el funcionamiento de los sensores y actuadores; no debería de tocar o cambiar nada de su programación ni en la organización de los sensores allí proporcionados
+* Debe de tener una conexión con cable tipo C para poder darle alimentación al dispositivo IoT, esta alimentación debe de ser preferiblemente de cinco volteos (5v), al no seguir esta recomendación puede dañar y/o quemar el dispositivo que alimenta y procesa todo.
+* EL mismo dispositivo regula las cargas de alimentación tanto a los sensores como los actuadores, no se cambie las conexiones pues quede generar errores o incluso un falla total en el equipo
+* Para verificar la conexión y funcionamiento del dispositivo mire la pantalla del LCD, este le mostrara un mensaje de cargando muestras (con un total de 10), una vez acabo este proceso le mostrara los datos ya analizados y finales.
+
+Como autoevaluación sobre este protocolo y proceso del dispositivo, se logro demostrar que este no necesita intervención inmediata una vez conectado a la fuente de poder para el inicio del proceso del dispositivo, la personas no van a interactuar directamente con: la programación que encontrada, direccionamiento de sensores, manejo de cargas o acciones de actuadores. Una de las grandes desventajas se sitia en la conexión inicial del dispositivo, una conexión con una carga muy elevada pasando los 5 volteos o muy baja hará que el dispositivo quede inutilizable.
 
 ---
 
