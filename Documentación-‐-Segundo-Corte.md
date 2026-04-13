@@ -22,10 +22,9 @@
 
 Ante los estudios que demuestran el impacto que ha estado teniendo la calidad del aire en la salud de los habitantes en Colombia, en especial en la región de Sabana Centro-Bogotá se busca diseñar un dispositivo/sistema IoT que tenga un efecto positivo o contribuya a solucionar esta problemática presente en nuestra comunidad, haciendo uso de los conocimientos y saberes adquiridos referentes al internet de las cosas.
 
-La necesidad de este proyecto de IoT surge de la crisis ambiental que enfrenta Colombia, un fenómeno que ha empezado a convertirse en una emergencia de salud pública. Según datos del Instituto Nacional de Salud (INS) reportados en 2025, la contaminación del aire es responsable de aproximadamente 18,000 muertes anuales en el país, lo que equivale al 8% del total de defunciones anuales. A pesar de los esfuerzos por reducir el impacto, centros urbanos densamente poblados como Bogotá, Medellín y Cali operan bajo niveles de material particulado que superan hasta en seis veces los límites de seguridad establecidos por la Organización Mundial de la Salud (OMS).
+La necesidad de este proyecto de IoT surge de la crisis ambiental que enfrenta Colombia, un fenómeno que ha empezado a convertirse en una emergencia de salud pública, estas amenazas invisibles pero de todas formas letales hacen que en recientes investigaciones en la Sabana de Bogotá hallan detectado concentraciones de metales pesados como arsénico, cobalto y cromo hexavalente, los cuales superan los umbrales de riesgo para la población (Revista Cambio, 2025). 
 
-Más allá del material particulado común, la motivación de este desarrollo se fundamenta en la aparición de amenazas invisibles pero letales. Recientes investigaciones en la Sabana de Bogotá han detectado concentraciones de metales pesados como arsénico, cobalto y cromo hexavalente, los cuales superan los umbrales de riesgo para la población (Revista Cambio, 2025). Por esto, la implementación de un sistema IoT de monitoreo se vuelve necesario para visibilizar estos contaminantes en tiempo real permitiendo una respuesta inmediata y una toma de decisiones que mejore la vida de los ciudadanos frente a esta problemática que sigue creciendo constantemente.
-
+Dado todo lo anterior la implementación de un sistema IoT de monitoreo se vuelve necesario para visibilizar estos contaminantes en tiempo real con un sistema de visualización en tiempo real e histórico, donde el acceso de información restringido ayudara a las autoridades competentes en la respuesta inmediata y una toma de decisiones que mejore la vida de los ciudadanos frente a esta problemática que sigue creciendo constantemente.
 ---
 
 ### C. Justificación
@@ -36,7 +35,7 @@ Más allá del material particulado común, la motivación de este desarrollo se
 
 ### D. Estructura del documento
 
-En la presente documentación se presentará tanta información como sea posible que se considere relevante para responder a este reto. En este orden de ideas se hablará: primero, de la solución que se ha propuesto junto con las restricciones que hemos identificado, la arquitectura propuesta y el desarrollo teórico modular; después, de la configuración hecha durante la implementación, los resultados obtenidos y el análisis posterior; luego, de la autoevaluación del prototipo de pruebas; y, finalmente, de las conclusiones obtenidas, los retos presentados durante el desarrollo del proyecto, el trabajo futuro y las referencias que utilizamos.
+En la presente documentación se presentará tanta información como sea posible que se considere relevante para responder a este reto. En este orden de ideas se hablará: primero, de la solución que se ha propuesto junto con las restricciones que hemos identificado, la arquitectura propuesta y el desarrollo teórico modular; después, de la configuración hecha durante la implementación, los resultados obtenidos y el análisis posterior; luego, de la autoevaluación del prototipo; y, finalmente, de las conclusiones obtenidas, los retos presentados durante el desarrollo del proyecto, el trabajo futuro y las referencias que utilizamos.
 
 ---
 
