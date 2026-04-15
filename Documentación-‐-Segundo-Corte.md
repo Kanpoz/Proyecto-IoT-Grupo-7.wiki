@@ -97,23 +97,7 @@ Los umbrales de alerta implementados en el sistema se fundamentan en dos instrum
 
 Utilizando la **Resolución 2254 de 2017** del Ministerio de Ambiente y Desarrollo Sostenible donde establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. Una segunda resolución utilizada y vista para este marco es la **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá donde adopta el **Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA)**, un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana.
 
-De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link:
-
----
-
-__Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA__
-
-*Fuente: Resolución 02840 de 2023, Secretaría Distrital de Ambiente & Secretaría Distrital de Salud, Bogotá.*
-
-| Color | Nivel de Riesgo | Nivel de Actuación | IBOCA | PM2.5 NowCast (µg/m³) | PM10 (12h) (µg/m³) | O₃ (8h) (µg/m³) | NO₂ (1h) (µg/m³) | SO₂ (1h) (µg/m³) | CO (8h) (µg/m³) |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Verde | Bajo | Prevención | 0 – 50 | 0 – 12,0 | 0 – 27,2 | 0 – 72 | 0 – 28,5 | 0 – 9,6 | 0 – 2.549 |
-| 🟡 Amarillo | Moderado | Prevención | 51 – 100 | 12,1 – 35,4 | 27,3 – 63,8 | 73 – 107 | 28,6 – 84,1 | 9,7 – 38,5 | 2.550 – 5.022 |
-| 🟠 Naranja | Regular | Alerta Fase 1 | 101 – 150 | 35,5 – 55,4 | 63,9 – 95,5 | 108 – 137 | 84,2 – 132,2 | 38,6 – 63,5 | 5.023 – 7.165 |
-| 🔴 Rojo | Alto | Alerta Fase 2 | 151 – 200 | 55,5 – 151,2 | 95,6 – 246,7 | 138 – 281 | 132,3 – 361,9 | 63,6 – 182,7 | 7.166 – 17.384 |
-| 🟣 Morado | Peligroso | Emergencia | 201 – 500 | 151,3 – 500,4 | 246,8 – 800,4 | 282 – 809 | 362,0 – 1.202,6 | 182,8 – 619,2 | 17.385 – 54.802 |
-
-> **Nota:** Los valores de PM2.5 corresponden a la media móvil ponderada NowCast. Los valores de gases corresponden a medias móviles horarias según el período indicado para cada contaminante. Un IBOCA superior a 500 mantiene los atributos del nivel morado y se comunica exclusivamente en términos de concentración.
+De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link: https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación#1-marco-normativo-de-referencia
 
 ---
 
@@ -121,29 +105,26 @@ __Tabla 1. Atributos Cualitativos y Cuantitativos del IBOCA__
 
 __PM2.5 — Umbral: 35,5 µg/m³:__
 
-El sistema activa la alarma cuando el promedio móvil de PM2.5 supera los **35,5 µg/m³**, valor que corresponde exactamente al límite inferior del nivel **Naranja / Alerta Fase 1** del IBOCA. Este es el primer nivel en el que el índice establece una respuesta activa por parte de las autoridades, y donde la literatura documenta efectos en salud para grupos vulnerables como niños, adultos mayores y personas con enfermedades cardiovasculares o respiratorias.
+El sistema activa una alarma cuando el promedio móvil de PM2.5 supera los **35,5 µg/m³**, umbral correspondiente al nivel **Naranja o Alerta Fase 1** del IBOCA, que indica el inicio de acciones por parte de las autoridades debido a riesgos para la salud, especialmente en poblaciones vulnerables.
 
-Sin embargo, el valor de PM2.5 que llega al microcontrolador no se usa directamente: antes de compararlo con el umbral, se aplica la corrección de **Barkjohn et al. (2021)**, validada por la EPA de Estados Unidos. Esta ecuación compensa el **efecto higroscópico**, fenómeno por el cual las partículas absorben vapor de agua en condiciones de alta humedad y aparecen artificialmente más grandes ante el sensor láser del PMS5003, inflando la lectura hasta un 20% respecto al valor real. La ecuación integra simultáneamente la temperatura y la humedad relativa del BME280 para producir un valor corregido más cercano al que entregaría un instrumento de referencia
+Antes de comparar este valor con el umbral, se aplica una corrección basada en **Barkjohn et al. (2021)**, validada por la EPA, que ajusta las mediciones del sensor PMS5003. Esta corrección compensa el **efecto higroscópico**, el cual puede inflar las lecturas hasta en un 20% en condiciones de alta humedad. Para ello, se utilizan datos de temperatura y humedad del sensor BME280, obteniendo así un valor más preciso.
 
-
-Esta fusión entre el sensor de partículas y el sensor meteorológico es lo que justifica la arquitectura multimodal del sistema: sin la corrección, el umbral de 35,5 µg/m³ podría activarse falsamente en días de alta humedad, o peor aún, subestimarse en días secos. La corrección garantiza que la comparación contra el umbral normativo sea técnicamente válida.
 
 __Gas (MQ-135) — Umbral: 2,0 V:__
 
-El sensor MQ-135 no entrega su salida en unidades de concentración (ppm), sino como una **señal de voltaje analógico** proporcional a la resistencia interna del elemento sensor, la cual varía en función de la presencia y concentración de gases como NH₃, CO₂, benceno, humo y otros compuestos orgánicos volátiles. El conversor ADC de 12 bits del ESP32 transforma esta señal al rango de 0 a 3,3 V.
+El sensor MQ-135 no mide concentraciones en ppm, sino que genera una **señal de voltaje analógico** proporcional a la presencia de gases contaminantes. Esta señal es convertida por el ADC de 12 bits del ESP32 en un rango de 0 a 3,3 V.
 
-En condiciones de aire limpio, la resistencia del sensor es alta y el voltaje de salida se mantiene bajo, típicamente entre 0,1 V y 0,8 V. A medida que aumenta la concentración de gases contaminantes, la resistencia disminuye y el voltaje sube. El umbral de **2,0 V** fue definido como el punto a partir del cual la señal indica una presencia significativa de gases potencialmente tóxicos en el ambiente, equivalente a una degradación notable de la calidad del aire que justifica una alerta preventiva.
+En aire limpio, el voltaje es bajo (entre 0,1 V y 0,8 V), pero aumenta a medida que crece la concentración de gases debido a la disminución de la resistencia interna del sensor. Se establece un umbral de **2,0 V** como indicador de una presencia significativa de gases potencialmente tóxicos, lo que justifica una alerta preventiva.
 
-Es importante aclarar que el MQ-135 no distingue entre tipos de gas ni entrega una concentración calibrada para un compuesto específico. Su uso en este sistema es como **indicador cualitativo de presencia de gases**, complementario al PM2.5 y no como variable de alerta principal.
+Dado que el MQ-135 no distingue tipos de gas ni proporciona mediciones calibradas, su función en el sistema es servir como **indicador cualitativo de contaminación gaseosa**, complementando la medición de PM2.5 en lugar de ser la variable principal de alerta.
 
 ---
 
 __Por qué no se usa PM10 como variable de alerta:__
 
-Aunque el PMS5003 reporta valores de PM10 en el mismo paquete de datos que PM2.5, la literatura científica reciente demuestra que estas lecturas no son suficientemente confiables para activar una alarma. **Kaur & Kelly (2023)** evaluaron el desempeño del PMS5003 en un entorno vial real y encontraron que el sensor presenta baja linealidad y un sesgo significativo para PM10, con un coeficiente de determinación R² = 0,630 comparado contra un instrumento de referencia. Esto significa que más del 37% de la variabilidad en las lecturas de PM10 no está siendo capturada correctamente por el sensor.
+Aunque el PMS5003 mide PM10 junto con PM2.5, estudios recientes evidencian que sus lecturas de PM10 no son lo suficientemente confiables para activar alarmas. Según **Kaur & Kelly (2023)**, el sensor presenta baja linealidad y un sesgo considerable, con un coeficiente de determinación R² = 0,630 frente a instrumentos de referencia, lo que implica una alta variabilidad no capturada.
 
-La causa raíz es física: el diseño óptico del PMS5003 no fuerza partículas individuales a través del punto focal del rayo láser de forma controlada. Para partículas finas como las de PM2.5, esto produce resultados aceptables, pero para partículas gruesas como las de PM10, la incertidumbre de medición crece de forma significativa. Como consecuencia, el sistema incluye PM10 únicamente como **dato informativo** en la pantalla LCD, sin asignarle ningún rol en la lógica de decisión de la alarma. Esta decisión está respaldada explícitamente por Kaur & Kelly (2023), quienes recomiendan que el uso del PMS5003 para PM10 se limite a fines educativos u orientativos.
-
+Esta limitación se debe al diseño óptico del sensor, que no controla adecuadamente el paso de partículas grandes (PM10) por el láser, aumentando la incertidumbre en su medición. Por ello, el sistema utiliza PM10 únicamente como **dato informativo** en la pantalla LCD, sin incluirlo en la lógica de activación de alarmas, siguiendo las recomendaciones de la literatura científica.
 ---
 
 ### C. Arquitectura propuesta y desarrollo teórico modular
@@ -288,6 +269,7 @@ __Brayan Presiga:__
 __Juan José Campos:__
 
 - Encargado de conseguir los materiales básicos del prototipo.
+- Encargado de realizar Wiki
 
 __Julián Aguirre:__
 
