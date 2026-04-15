@@ -125,6 +125,7 @@ __Por qué no se usa PM10 como variable de alerta:__
 Aunque el PMS5003 mide PM10 junto con PM2.5, estudios recientes evidencian que sus lecturas de PM10 no son lo suficientemente confiables para activar alarmas. Según **Kaur & Kelly (2023)**, el sensor presenta baja linealidad y un sesgo considerable, con un coeficiente de determinación R² = 0,630 frente a instrumentos de referencia, lo que implica una alta variabilidad no capturada.
 
 Esta limitación se debe al diseño óptico del sensor, que no controla adecuadamente el paso de partículas grandes (PM10) por el láser, aumentando la incertidumbre en su medición. Por ello, el sistema utiliza PM10 únicamente como **dato informativo** en la pantalla LCD, sin incluirlo en la lógica de activación de alarmas, siguiendo las recomendaciones de la literatura científica.
+
 ---
 
 ### C. Arquitectura propuesta y desarrollo teórico modular
