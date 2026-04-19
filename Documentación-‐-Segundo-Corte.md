@@ -320,6 +320,23 @@ dentro del área de cobertura de la red local.
 #### 1) Criterio Técnico
 <img width="1231" height="823" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
 
+**Figura X.** Diagrama de bloques del sistema de monitoreo de calidad del aire.
+
+El sistema se organiza en cuatro módulos interconectados. El **Módulo de Percepción**
+captura señales ambientales mediante cuatro sensores (PMS5003 vía UART, BMP280 vía I2C,
+DHT11 y MQ-135 vía ADC). Estas señales son procesadas por el **Módulo de Computación**
+(ESP32 con FreeRTOS), que ejecuta dos hilos concurrentes: el **Hilo 1** gestiona la
+adquisición, la corrección Barkjohn, el promedio móvil y la lógica de alerta; el
+**Hilo 2** corre el servidor web embebido para el tablero de control local. Ambos hilos
+comparten datos de forma segura mediante un **Mutex**. Ante una alerta, el **Módulo de
+Actuadores** (LCD 16x2, LED y Buzzer) responde de forma inmediata y autónoma, sin
+depender de la red. Paralelamente, el **Módulo de Dispositivos Finales** permite a
+cualquier dispositivo conectado a la WLAN local visualizar el estado del sistema en
+tiempo real a través del Dashboard web.
+
+Para una descripción detallada de cada módulo, sus protocolos de comunicación, la
+lógica de sincronización entre hilos y los criterios de diseño aplicados, consultar la
+**Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
 
 ---
 
