@@ -93,38 +93,86 @@ Para la medición del material particulado se utilizara un sensor PMS5003, para 
 
 ### 1) Marco Normativo de Referencia
 
+**Corte 1 — Normativa de calidad del aire (PM2.5 y gases criterio)**
+
 Los umbrales de alerta implementados en el sistema se fundamentan en dos instrumentos normativos complementarios: uno de alcance nacional y otro de alcance distrital, que en conjunto definen los límites legales y operativos para la gestión de la calidad del aire en Bogotá.
 
-Utilizando la **Resolución 2254 de 2017** del Ministerio de Ambiente y Desarrollo Sostenible donde establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. Una segunda resolución utilizada y vista para este marco es la **Resolución 02840 de 2023** de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá donde adopta el **Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA)**, un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana.
+La Resolución 2254 de 2017 [1] del Ministerio de Ambiente y Desarrollo Sostenible establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. La Resolución 02840 de 2023 [2] de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá adopta el Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA), un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana.
 
 De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link: https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación#1-marco-normativo-de-referencia
+
+### Corte 2 — Normativa extendida para variables meteorológicas y gas (nuevo)
+
+Para este corte se incorporaron al sistema tres variables adicionales con umbrales cuantitativos documentados: temperatura, humedad relativa y presión atmosférica. Dado que estas variables no constituyen contaminantes criterio en el sentido estricto del IBOCA ni de la Resolución 2254, sus rangos de referencia provienen de normativa técnica laboral internacional y de datos climatológicos locales, que se describen a continuación.
+
+**Temperatura y Humedad Relativa — RD 486/1997 y NTP 501 (España)**
+
+Los rangos de temperatura (17–27 °C) y humedad relativa (30–70 %) se basan en el Real Decreto 486/1997 [3] de España, que establece disposiciones mínimas de seguridad y salud en lugares de trabajo. Este decreto, analizado en detalle en la Nota Técnica de Prevención NTP 501 [3] del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), define en su Anexo III las condiciones ambientales aceptables para trabajo sedentario. Estos mismos estándares son referenciados por el Ministerio de Trabajo y Seguridad Social de Uruguay en su tabla de referencia de temperatura y humedad relativa [4], lo que confirma su uso como referencia técnica de aplicación latinoamericana.
+
+Es importante aclarar que estas normas son de origen español y no tienen aplicación vinculante en Colombia. Se usan en este proyecto como referencia técnica internacional consolidada, en ausencia de una norma colombiana que fije umbrales numéricos equivalentes para ambientes exteriores de monitoreo.
+
+**Presión Atmosférica — Datos climatológicos UNAL/IDEAM (Bogotá)**
+
+El rango de presión (748–756 hPa) se deriva de los registros históricos de la Sabana de Bogotá documentados por la Oficina de Gestión Ambiental de la Universidad Nacional de Colombia (OGA-UNAL) [5], que reporta un promedio de 751,9 hPa en el campus Bogotá, con un rango histórico mensual entre 751,1 hPa (diciembre) y 752,1 hPa (agosto) según datos del IDEAM. Los límites 748–756 hPa añaden un margen de seguridad de aproximadamente ±3–4 hPa sobre ese rango, suficiente para detectar eventos atmosféricos extremos o fallos de calibración del BMP280, sin generar falsas alarmas por variaciones normales.
+
+**Gas — NIOSH Pocket Guide to Chemical Hazards (CDC, EE.UU.)**
+
+El umbral de 200 ppm para el gas detectado por el MQ-135 se basa en el NIOSH Pocket Guide to Chemical Hazards [6] del Centro para el Control y Prevención de Enfermedades (CDC) de los Estados Unidos, que establece para el n-Propanol (1-Propanol, CAS 71-23-8) un Límite de Exposición Recomendado (REL) de TWA: 200 ppm durante una jornada de 10 horas, con un STEL de 250 ppm y un valor IDLH de 800 ppm. El n-Propanol es el compuesto de referencia de la curva "Alcohol" del datasheet del MQ-135, lo que hace este umbral técnicamente coherente con la calibración del sensor.
 
 ---
 
 ### 2) Umbrales Seleccionados para el Sistema
 
+**Corte 1 — PM2.5 y gas (voltaje)**
+
 __PM2.5 — Umbral: 35,5 µg/m³:__
 
-El sistema activa una alarma cuando el promedio móvil de PM2.5 supera los **35,5 µg/m³**, umbral correspondiente al nivel **Naranja o Alerta Fase 1** del IBOCA, que indica el inicio de acciones por parte de las autoridades debido a riesgos para la salud, especialmente en poblaciones vulnerables.
+El sistema activa una alarma cuando el promedio móvil de PM2.5 supera los 35,5 µg/m³, umbral correspondiente al nivel Naranja o Alerta Fase 1 del IBOCA [2], que indica el inicio de acciones institucionales activas debido a riesgos documentados para la salud, especialmente en poblaciones vulnerables como niños, adultos mayores y personas con enfermedades respiratorias o cardiovasculares.
+Antes de comparar este valor con el umbral, se aplica la corrección de Barkjohn et al. (2021) [7], validada por la EPA de EE.UU., que ajusta las mediciones del PMS5003 compensando el efecto higroscópico: en condiciones de humedad alta, las partículas absorben vapor de agua y el sensor sobreestima la concentración hasta en un 20%. Para ello se incorporan datos de temperatura y humedad del BME280/DHT11:
 
-Antes de comparar este valor con el umbral, se aplica una corrección basada en **Barkjohn et al. (2021)**, validada por la EPA, que ajusta las mediciones del sensor PMS5003. Esta corrección compensa el **efecto higroscópico**, el cual puede inflar las lecturas hasta en un 20% en condiciones de alta humedad. Para ello, se utilizan datos de temperatura y humedad del sensor BME280, obteniendo así un valor más preciso.
-
+`PM2.5_corr = 0,541 × PM2.5_raw − 0,0618 × HR + 0,00534 × T + 3,634`
 
 __Gas (MQ-135) — Umbral: 2,0 V:__
 
-El sensor MQ-135 no mide concentraciones en ppm, sino que genera una **señal de voltaje analógico** proporcional a la presencia de gases contaminantes. Esta señal es convertida por el ADC de 12 bits del ESP32 en un rango de 0 a 3,3 V.
+En la primera entrega, el sensor MQ-135 operaba como indicador cualitativo de presencia de gases a través de su señal analógica de voltaje (0–3,3 V). En aire limpio el voltaje típico es entre 0,1 V y 0,8 V; un valor superior a 2,0 V indicaba presencia significativa de gases potencialmente tóxicos. Dado que el MQ-135 no distingue tipos de gas ni entrega concentración calibrada, su función era complementar la medición de PM2.5 como indicador de degradación del aire.
 
-En aire limpio, el voltaje es bajo (entre 0,1 V y 0,8 V), pero aumenta a medida que crece la concentración de gases debido a la disminución de la resistencia interna del sensor. Se establece un umbral de **2,0 V** como indicador de una presencia significativa de gases potencialmente tóxicos, lo que justifica una alerta preventiva.
+**PM10 — Solo informativo**
 
-Dado que el MQ-135 no distingue tipos de gas ni proporciona mediciones calibradas, su función en el sistema es servir como **indicador cualitativo de contaminación gaseosa**, complementando la medición de PM2.5 en lugar de ser la variable principal de alerta.
+Aunque el PMS5003 reporta PM10, no se usa como variable de alerta. Kaur & Kelly (2023) [8] evaluaron el desempeño del sensor en entorno vial real y encontraron baja linealidad y sesgo significativo (R² = 0,630) frente a instrumentos de referencia. Esto se debe al diseño óptico del sensor, que no controla adecuadamente el paso de partículas gruesas por el rayo láser. Por ello, PM10 se reporta únicamente como dato informativo en la pantalla LCD y en el tablero de control web.
 
----
+**Corte 2 — Umbrales extendidos y gas en ppm (nuevo)**
 
-__Por qué no se usa PM10 como variable de alerta:__
+En esta entrega se incorporaron tres nuevas variables a la lógica de alerta y se actualizó la medición del gas de voltaje a concentración real en ppm. La tabla a continuación resume todos los umbrales activos del sistema:
 
-Aunque el PMS5003 mide PM10 junto con PM2.5, estudios recientes evidencian que sus lecturas de PM10 no son lo suficientemente confiables para activar alarmas. Según **Kaur & Kelly (2023)**, el sensor presenta baja linealidad y un sesgo considerable, con un coeficiente de determinación R² = 0,630 frente a instrumentos de referencia, lo que implica una alta variabilidad no capturada.
+Variable | Umbral | Fuente
+-- | -- | --
+PM2.5 corregido | $> 35,5$ µg/m³ | IBOCA — Res. 02840/2023 [2]
+Gas (n-Propanol) | $> 200$ ppm | NIOSH REL TWA — CDC [6]
+Temperatura | $< 17$ °C o $> 27$ °C | RD 486/1997 / NTP 501 [3]
+Humedad relativa | $< 30$ % o $> 70$ % | RD 486/1997 / NTP 501 [3]
+Presión atmosférica | $< 748$ hPa o $> 756$ hPa | OGA-UNAL / IDEAM [5]
+PM10 | Solo informativo | Kaur & Kelly (2023) [8]
 
-Esta limitación se debe al diseño óptico del sensor, que no controla adecuadamente el paso de partículas grandes (PM10) por el láser, aumentando la incertidumbre en su medición. Por ello, el sistema utiliza PM10 únicamente como **dato informativo** en la pantalla LCD, sin incluirlo en la lógica de activación de alarmas, siguiendo las recomendaciones de la literatura científica.
+**Gas (MQ-135) — Corte 2: umbral en ppm de n-Propanol (200 ppm)**
+
+La principal mejora respecto al corte 1 es la conversión de la señal analógica del MQ-135 a una concentración real en ppm de n-Propanol (CAS 71-23-8), usando la curva de sensibilidad del datasheet mediante regresión potencial [9]:
+
+`Rs  = RL × (Vcc − Vout) / Vout
+ppm = 102,2 × (Rs_corr / Ro)^(−2,473)`
+
+Donde Rs_corr es la resistencia corregida por temperatura y humedad según Akhtar et al. (2018) [10], y Ro es la resistencia en aire limpio obtenida por calibración. El umbral de 200 ppm corresponde al NIOSH REL TWA para n-Propanol [6]: el límite de exposición recomendado para una jornada de 10 horas, a partir del cual se documentan efectos sobre el sistema respiratorio, ocular y nervioso central.
+
+**Temperatura — Umbral: 17–27 °C**
+
+Basado en el RD 486/1997 [3], Anexo III, que establece que la temperatura en locales de trabajo sedentario debe estar entre 17 °C y 27 °C. Este rango es coherente con las condiciones habituales de la Sabana de Bogotá (7–19 °C promedio), donde temperaturas por encima de 25–27 °C son inusuales y pueden correlacionarse con condiciones de inversión térmica que agravan la dispersión de contaminantes. Se usa como referencia técnica internacional dado que no existe norma colombiana equivalente con valores numéricos específicos para ambientes exteriores de monitoreo.
+
+**Humedad Relativa — Umbral: 30–70 %**
+
+También derivado del RD 486/1997 [3] vía NTP 501. Por debajo del 30 %, el aire seco favorece la acumulación de cargas electrostáticas que pueden dañar los componentes del sistema (riesgo ESD) y resecar las mucosas. Por encima del 70 %, se potencia el efecto higroscópico del PMS5003 (error de hasta 20 % en PM2.5 sin corrección), aumenta el riesgo de corrosión en la electrónica y favorece el crecimiento de moho en el entorno.
+
+Presión Atmosférica — Umbral: 748–756 hPa
+
+La Sabana de Bogotá registra una presión promedio de 751,9 hPa con variación anual entre 751,1 hPa (diciembre) y 752,1 hPa (agosto), según datos de la OGA-UNAL [5]. El rango 748–756 hPa añade un margen de ±3 a ±4 hPa sobre ese rango histórico. Valores fuera de este intervalo en periodos cortos sugieren eventos atmosféricos extremos (tormentas, frentes fríos) o fallos de calibración del BMP280, en cuyo caso el dato de presión podría contaminar el cálculo de otras variables contextuales.
 
 ---
 
@@ -211,44 +259,60 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 
 > Referencias Bibliográficas y Marco Normativo
 
-### A. Marco Normativo Nacional (Calidad del Aire)
+[1] Ministerio de Ambiente y Desarrollo Sostenible de Colombia, "Resolución 2254 de 2017:
+    Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras
+    disposiciones," Bogotá, Colombia, 2017. [En línea]. Disponible en:
+    https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=82634
 
-- **Referencia:** Ministerio de Ambiente y Desarrollo Sostenible. (2017). *Resolución 2254 de 2017: Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras disposiciones*. Bogotá, Colombia. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=82634  
-  - **Uso en el proyecto:** Define los niveles máximos permisibles de contaminantes criterio que el sistema monitorea para evaluar el cumplimiento legal.
+[2] Secretaría Distrital de Ambiente y Secretaría Distrital de Salud de Bogotá,
+    "Resolución 02840 de 2023: Por la cual se establece el Índice Bogotano de Calidad
+    del Aire y Riesgo en Salud — IBOCA," Bogotá, Colombia, 2023. [En línea]. Disponible
+    en: http://rmcab.ambientebogota.gov.co/Pagesfiles/Resolución 2840 de 2023 IBOCA.pdf
 
----
+[3] Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), "NTP 501: Ambiente
+    térmico: inconfort térmico local," Centro Nacional de Condiciones de Trabajo, España,
+    1998. [En línea]. Disponible en: https://www.insst.es/documentacion/colecciones-tecnicas/
+    ntp-notas-tecnicas-de-prevencion/14-serie-ntp-numeros-471-a-505-ano-1999/
+    ntp-501-ambiente-termico-inconfort-termico-local
 
-### B. Marco Normativo Distrital (Gestión del Riesgo - IBOCA)
+[4] Ministerio de Trabajo y Seguridad Social de Uruguay, "Tabla de referencia de
+    temperatura y humedad relativa aplicable a locales cerrados o ambientes interiores
+    de trabajo," Montevideo, Uruguay, 2025. [En línea]. Disponible en:
+    https://www.gub.uy/ministerio-trabajo-seguridad-social/sites/ministerio-trabajo-
+    seguridad-social/files/documentos/publicaciones/TABLA DE REFERENCIA DE TEMPERATURA
+    Y HUMEDAD RELATIVA APLICABLE A LOCALES CERRADOS O AMBIENTES INTERIORES DE TRABAJO
+    v071125.pdf
 
-- **Referencia:** Secretaría Distrital de Ambiente & Secretaría Distrital de Salud. (2023). *Resolución 02840 de 2023: Por la cual se establece el Índice Bogotano de Calidad del Aire y Riesgo en Salud — IBOCA — para la gestión conjunta del riesgo en ambiente y salud en función del estado de la calidad del aire en el Distrito Capital*. Bogotá, Colombia. http://rmcab.ambientebogota.gov.co/Pagesfiles/Resoluci%c3%b3n%202840%20de%202023%20IBOCA.pdf  
-  - **Uso en el proyecto:** Establece la metodología para comunicar el riesgo a la salud en tiempo real. Es la base para la modernización de los equipos de medición y la adopción de la metodología NowCast para advertir oportunamente a la población.
+[5] Oficina de Gestión Ambiental, Universidad Nacional de Colombia, "Reporte Atmosférico
+    del mes de enero — Campus Bogotá," Bogotá, Colombia, 2024. [En línea]. Disponible en:
+    https://ogabogota.unal.edu.co/wp-content/uploads/2024/04/
+    Reporte_Atmosferico-del-mes-de-enero.pdf
 
----
+[6] National Institute for Occupational Safety and Health (NIOSH), "n-Propyl alcohol,"
+    NIOSH Pocket Guide to Chemical Hazards, Centers for Disease Control and Prevention
+    (CDC), Atlanta, EE.UU., 2019. [En línea]. Disponible en:
+    https://www.cdc.gov/niosh/npg/npgd0533.html
 
-### C. Corrección y Calibración de PM2.5 (Barkjohn et al., 2021)
+[7] K. K. Barkjohn, B. Gantt, y A. L. Clements, "Developing and applying an improved
+    PM2.5 correction equation for PurpleAir sensors: out of the box and in the field,"
+    Atmospheric Measurement Techniques, vol. 14, no. 8, pp. 4617–4637, 2021.
+    https://doi.org/10.5194/amt-14-4617-2021
 
-- **Referencia:** Barkjohn, K. K., Gantt, B., & Clements, A. L. (2021). Developing and applying an improved PM2.5 correction equation for PurpleAir sensors: out of the box and in the field. *Atmospheric Measurement Techniques, 14*(8), 4617–4637. https://doi.org/10.5194/amt-14-4617-2021  
-  - **Justificación Técnica:** Esta es la fuente de los coeficientes aplicados en el código (`0.541`, `-0.0618`, `0.00534` y `3.634`). La ecuación permite que el sensor PMS5003 alcance una precisión comparable con instrumentos de referencia de la EPA, utilizando la temperatura y humedad del sensor meteorológico para compensar errores de lectura.
+[8] K. Kaur y F. J. Kelly, "Performance evaluation of the PMS5003 sensor for PM2.5
+    and PM10 in a roadside environment," Atmospheric Environment, vol. 295, p. 119527,
+    2023. https://doi.org/10.1016/j.atmosenv.2022.119527
 
----
+[9] D. Gironi, "Cheap CO2 meter using the MQ135 sensor with AVR ATmega,"
+    Davide Gironi Blog, ene. 25, 2014. [En línea]. Disponible en:
+    https://davidegironi.blogspot.com/2014/01/cheap-co2-meter-using-mq135-sensor-with.html
 
-### D. Evaluación de Desempeño de PM10 (Kaur & Kelly, 2023)
+[10] M. S. Akhtar et al., "Influence of Temperature and Humidity on the Output Resistance
+     Ratio of the MQ-135 Sensor," International Journal of Advanced Research in Computer
+     Science and Software Engineering, vol. 6, no. 4, 2016. [En línea]. Disponible en:
+     https://www.researchgate.net/publication/328875972
 
-- **Referencia:** Kaur, K., & Kelly, F. J. (2023). Performance evaluation of the PMS5003 sensor for PM2.5 and PM10 in a roadside environment. *Atmospheric Environment, 295*, 119527. https://doi.org/10.1016/j.atmosenv.2022.119527  
-  - **Justificación Técnica:** Este estudio fundamenta por qué en la lógica de alerta el PM10 se mantiene como "solo informativo". El sensor PMS5003 muestra una baja linealidad (R² = 0.630) y un sesgo significativo al medir partículas de este tamaño en condiciones reales, por lo que su uso debe ser meramente orientativo y no determinante para activar la alarma.
+[11] M. Cardozo, "Detectan metales peligrosos en el aire de la sabana de Bogotá: cromo hexavalente, arsénico y cobalto superan los umbrales mínimos de riesgo carcinogénico," Cambio Colombia, 27 de octubre de 2025. [En línea]. Disponible en: https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/
 
----
-
-### E. Referencias de Contexto y Motivación (Impacto en Salud y Ambiente)
-
-- **Referencia:** Mazo González, D. (24 de junio de 2025). Crisis ambiental con consecuencias mortales: la contaminación del aire ya cobra miles de vidas en Colombia. Infobae. https://www.infobae.com/colombia/2025/06/25/crisis-ambiental-con-consecuencias-mortales-la-contaminacion-del-aire-ya-cobra-miles-de-vidas-en-colombia/  
-  - **Justificación Técnica:** Proporciona la base estadística sobre la mortalidad anual en Colombia (18,000 decesos) y el impacto específico en enfermedades que justifican la urgencia de un sistema de monitoreo preventivo.
-
-- **Referencia:** Cardozo, M. (27 de octubre de 2025). Detectan metales peligrosos en el aire de la sabana de Bogotá: cromo hexavalente, arsénico y cobalto superan los umbrales mínimos de riesgo carcinogénico. Cambio Colombia. https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/  
-  - **Justificación Técnica:** Sustenta la necesidad técnica de monitorear no solo material particulado y otros agentes químicos de la actividad industrial en la Sabana de Bogotá.
-
-- **Referencia:** Greenpeace Colombia. (12 de marzo de 2025). La calidad del aire en Colombia sigue siendo una amenaza para la salud pública. https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/  
-  - **Justificación Técnica:** Establece el marco comparativo frente a los estándares de la OMS, evidenciando que las ciudades colombianas superan hasta en seis veces los límites permitidos, lo que motiva la democratización de datos en tiempo real.
 
 ---
 
