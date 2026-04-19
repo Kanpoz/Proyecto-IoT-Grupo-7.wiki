@@ -179,6 +179,137 @@ La Sabana de Bogotá registra una presión promedio de 751,9 hPa con variación 
 ### C. Arquitectura propuesta y desarrollo teórico modular
 
 
+El sistema de monitoreo de calidad del aire se estructura en cuatro módulos funcionales
+claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación**,
+el **Módulo de Actuadores** y el **Módulo de Dispositivos Finales**. Esta arquitectura
+concurrente se ilustra en el diagrama de bloques detallado (Sección 2.5). Cada módulo
+cumple un rol específico en un flujo de datos diseñado para operar en tiempo real
+mediante multitarea, yendo desde la captura de señales ambientales hasta la
+visualización en un tablero de control web local.
+
+---
+
+### 1. Módulo de Percepción (Sensores)
+
+Este módulo es la interfaz física entre el entorno y el sistema. Está compuesto por
+cuatro sensores que operan de forma simultánea y continua, cada uno especializado en
+una dimensión distinta de la calidad del aire y la meteorología:
+
+- **PMS5003 (Material Particulado):** Encargado de medir la concentración de PM2.5 y
+  PM10 en µg/m³ mediante conteo láser de partículas. Se comunica con el
+  microcontrolador a través del protocolo **UART** (*Universal Asynchronous
+  Receiver-Transmitter*) a 9600 baudios.
+
+- **BMP280 (Presión y Temperatura):** Sensor meteorológico de alta precisión que mide
+  temperatura (°C) y presión barométrica (hPa). Se comunica mediante el protocolo
+  **I2C** (*Inter-Integrated Circuit*). Sus lecturas son fundamentales para el cálculo
+  de la corrección Barkjohn.
+
+- **DHT11 y MQ-135 (Humedad y Gases):** Estos sensores entregan señales al sistema a
+  través de interfaces analógicas y digitales dedicadas (ADC y Digital), capturadas por
+  los pines GPIO del microcontrolador. El DHT11 provee la humedad relativa (%), dato
+  crítico para corregir el efecto higroscópico en el PMS5003. El MQ-135 detecta gases
+  tóxicos (NH₃, Alcohol, CO₂).
+
+---
+
+### 2. Módulo de Computación (ESP32 y Arquitectura de Hilos)
+
+El núcleo del sistema es el microcontrolador **ESP32**, el cual gestiona la complejidad
+de los sensores, algoritmos y conectividad mediante un sistema operativo en tiempo real
+(**FreeRTOS**). Para garantizar que las tareas críticas de medición no se vean
+interrumpidas por la latencia de la red Wi-Fi o las peticiones web, la lógica interna
+se divide en dos hilos de ejecución concurrentes y asíncronos:
+
+#### A. Hilo 1 — Medición y Control Local
+
+Este hilo opera de forma cíclica (cada 2 segundos) y tiene la **prioridad más alta**,
+ya que gestiona directamente el hardware y la seguridad local. Ejecuta tres capas
+lógicas secuenciales:
+
+**Lógica de Sensores — Adquisición y Drivers**
+
+Gestiona la comunicación física con cada sensor, coordinando los protocolos UART, I2C
+y ADC. Captura las señales crudas en cada ciclo de ejecución.
+
+**Lógica de Procesamiento — Fusión y Compensación**
+
+Aplica técnicas de fusión de datos multimodal. Utiliza las lecturas del DHT11 y BMP280
+para corregir los errores físicos del PMS5003 mediante la ecuación de Barkjohn et al.
+(2021), validada por la EPA. Además, implementa un **promedio móvil** sobre las últimas
+10 lecturas para suavizar el ruido de los sensores.
+
+**Lógica de Decisión — Decisión y Salida Local**
+
+Evalúa los datos corregidos frente a los umbrales definidos (por ejemplo, 35,5 µg/m³
+para PM2.5 según el IBOCA). Si se supera un umbral, este hilo toma control directo e
+inmediato del **Módulo de Actuadores** (LCD, LED, Buzzer) para generar la alerta
+física, sin depender de la red.
+
+#### B. Hilo 2 — Comunicación y Servidor Web
+
+Este hilo opera de forma **asíncrona** al hilo de medición y gestiona toda la
+interacción con la red Wi-Fi. Ejecuta la **Lógica de Comunicación**, que incluye
+mantener la conexión a la WLAN y correr un servidor web embebido. Su función principal
+es atender las peticiones HTTP entrantes y servir el tablero de control (*Dashboard*)
+web con los datos actualizados a los dispositivos finales conectados.
+
+#### C. Sincronización de Hilos mediante Mutex
+
+Debido a que el Hilo 1 genera datos actualizados y el Hilo 2 necesita leer esos mismos
+datos para mostrarlos en la web, existe un riesgo de **condición de carrera** (*race
+condition*): leer un dato mientras está siendo escrito puede resultar en valores
+corruptos.
+
+Para solucionar esto, el sistema implementa un mecanismo de sincronización basado en un
+**Mutex** (*Mutual Exclusion object*). El flujo es el siguiente:
+
+1. Cuando el Hilo 1 termina de procesar los datos, **toma** el Mutex, escribe los
+   nuevos valores en las variables compartidas y **suelta** el Mutex de inmediato.
+2. Cuando el Hilo 2 necesita responder a una petición web, espera a que el Mutex esté
+   libre, lo **toma** para leer los datos de forma segura y lo **suelta**
+   inmediatamente.
+
+Este patrón de *snapshot* garantiza la integridad de la información en todo momento,
+sin que ninguno de los dos hilos bloquee al otro durante más de microsegundos.
+
+---
+
+### 3. Módulo de Actuadores
+
+Este módulo materializa la respuesta física inmediata del sistema en el lugar de la
+medición. Está compuesto por tres elementos de salida controlados directamente por la
+**Lógica de Decisión del Hilo 1**:
+
+- **LCD 16x2:** Interfaz de visualización local conectada vía I2C. Presenta vistas
+  alternadas de datos climáticos y contaminantes. En estado de alerta, muestra el
+  mensaje de advertencia y los valores que la activaron.
+
+- **LED y Buzzer:** Actuadores de alerta visual y sonora, controlados mediante señales
+  digitales (pines GPIO). Se activan de forma intermitente durante los ciclos de alarma
+  para garantizar la notificación incluso cuando el operador no tiene línea de visión
+  directa con el LCD.
+
+---
+
+### 4. Módulo de Dispositivos Finales (Visualización Remota en LAN)
+
+Este módulo representa la interfaz de usuario extendida y permite el monitoreo remoto
+dentro del área de cobertura de la red local.
+
+- **Conectividad Wi-Fi:** El ESP32 utiliza su pila Wi-Fi integrada para actuar como
+  estación (**STA**) conectada a la WLAN de la zona. Esto le asigna una dirección IP
+  dentro de la red local y habilita la comunicación TCP/IP con los demás dispositivos
+  conectados.
+
+- **Teléfonos y Computadores — Dashboard Web:** Cualquier dispositivo final
+  (smartphone, tablet, laptop) conectado a la misma red local (LAN) que el ESP32 puede
+  acceder al sistema. Al ingresar la dirección IP del ESP32 en un navegador web, el
+  **Hilo 2** sirve una página HTML dinámica que funciona como tablero de control. Este
+  tablero muestra en tiempo real los datos procesados, el estado de la alarma y los
+  indicadores de calidad del aire, permitiendo a las autoridades monitorear la situación
+  sin necesidad de estar físicamente frente al dispositivo de medición.
+
 ### 1) Arquitectura Servidor Embebido
 
 
@@ -187,13 +318,15 @@ La Sabana de Bogotá registra una presión promedio de 751,9 hPa con variación 
 ### D. Criterios de diseño establecidos
 
 #### 1) Criterio Técnico
+<img width="1231" height="823" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
 
 
 ---
 
 ### E. Diagramas
 
-#### 1) Diagrama del Modulo de Software Desarrollado
+#### 1) Diagrama del bloques
+
 
 ---
 
