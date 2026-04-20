@@ -524,6 +524,12 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 ## III. Configuración experimental, resultados y análisis
  
 ### A. Validaciones
+
+En el desarrollo del proyecto se realizaron diferentes procesos de validación con el fin de garantizar el correcto funcionamiento del sistema IoT tanto a nivel de hardware como de software. En primer lugar, se validó la adquisición de datos provenientes de los sensores, verificando la consistencia y estabilidad de las mediciones en diferentes condiciones ambientales, esto con el propósito de comprobar la captura variables físicas del entorno y transmitirlas correctamente, descartando errores de codificación o transformación.
+
+Adicionalmente, se realizaron pruebas de conectividad del módulo WiFi del ESP32, asegurando la transmisión continua de datos hacia la plataforma de monitoreo. De la misma forma, se validó la lógica de activación de alarmas, verificando que los umbrales definidos generen respuestas correctas en tiempo real, esto permitiendo confirmar que el sistema cumple con su objetivo principal de monitoreo y alerta "in situ".
+
+Finalmente, se realizaron pruebas integrales del sistema, validando la correcta interacción entre todos los componentes: sensores, microcontrolador, comunicación y visualización de datos enviados.
  
 ---
  
@@ -534,18 +540,28 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 ---
  
 ## V. Conclusiones 
- 
- 
- 
+
+
+
 ---
  
 ## VI. Retos presentados durante el desarrollo
- 
- 
+
+Un reto importante fue la estabilidad en la lectura de los sensores, ya que en algunos casos los valores obtenidos presentaban variaciones o inconsistencias. Esto obligó a realizar varias validaciones para asegurar que los datos estuvieran siendo leídos correctamente y fueran viables en el análisis.
+
+También se presentaron inconvenientes con la conectividad WiFi del ESP32, como pérdidas de conexión o dificultades para mantener una comunicación constante, impactando el envío continuo de datos.
+
+Finalmente, se enfrentaron dificultades relacionadas con el tiempo de desarrollo y pruebas, ya que la integración de todos los elementos del sistema IoT requiere procesos y pruebas constantes para lograr un funcionamiento ideal.
+
 ---
  
 ## VII. Trabajo futuro
  
+Como trabajo futuro se plantean varias mejoras que permitirían optimizar el sistema desarrollado como lo son:
+
+* Se podría fortalecer la seguridad de la conexión WiFi, es decir, diseñar e implementar de manera mas especifica procesos de credenciales de la web mas concisos y fuertes.
+
+* Se plantea trabajar en la optimización del consumo energético del dispositivo, dada la naturaleza del dispositivo y como este va a ser manejado con sus usuarios finales y escenarios pensados.
  
 ---
  
