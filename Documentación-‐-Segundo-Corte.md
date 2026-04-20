@@ -629,18 +629,18 @@ __Brayan Presiga:__
 * Comprobación del prototipo mediante pruebas.
 * investigación sobre el servidor web y conectividad.
 * Líder del equipo.
+
 __Juan José Campos:__
- 
 * Encargado de conseguir los materiales de la pila.
 * Guion del video.
 * Diagrama de UML.
 * Documentación en general y su estructura.
-__Julián Aguirre:__
- 
+
+
+__Julián Aguirre:__ 
 * Realización de la primera versión del Código.
 * Edición del video.
 * Investigación sobre los umbrales faltantes.
 * Investigación sobre el tratamiento de datos del MQ135.
 * Diagrama de bloques.
-* Diagrama de UML.
 * Documentación en general.
