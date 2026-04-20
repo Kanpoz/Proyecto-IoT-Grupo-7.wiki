@@ -632,7 +632,7 @@ Como trabajo futuro se plantean varias mejoras que permitirían optimizar el sis
  
 ## IX. Apartado AI
  
-En esta sección están los enlaces a las conversaciones de ... que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
+En esta sección están los enlaces a las conversaciones de perplexity y noteboolm que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
  
  
  
