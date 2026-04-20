@@ -555,17 +555,15 @@ Un reto importante fue la estabilidad en la lectura de los sensores, ya que en a
 
 También se presentaron inconvenientes con la conectividad WiFi del ESP32, como pérdidas de conexión o dificultades para mantener una comunicación constante, impactando el envío continuo de datos.
 
-Finalmente, se enfrentaron dificultades relacionadas con el tiempo de desarrollo y pruebas, ya que la integración de todos los elementos del sistema IoT requiere procesos y pruebas constantes para lograr un funcionamiento ideal.
+Para finalizar, se enfrentaron dificultades relacionadas con el tiempo de desarrollo y pruebas, ya que la integración de todos los elementos del sistema IoT requiere procesos y pruebas constantes para lograr un funcionamiento ideal.
 
 ---
  
 ## VII. Trabajo futuro
  
-Como trabajo futuro se plantean varias mejoras que permitirían optimizar el sistema desarrollado como lo son:
+* Como línea de mejora futura, se propone optimizar el manejo de credenciales dentro del sistema, ya que actualmente estas suelen estar definidas directamente en el código del dispositivo.
 
-* Se podría fortalecer la seguridad de la conexión WiFi, es decir, diseñar e implementar de manera mas especifica procesos de credenciales de la web mas concisos y fuertes.
-
-* Se plantea trabajar en la optimización del consumo energético del dispositivo, dada la naturaleza del dispositivo y como este va a ser manejado con sus usuarios finales y escenarios pensados.
+* Se plantea mejorar el sistema o forma de alimentación energética del dispositivo.
  
 ---
  
@@ -634,8 +632,12 @@ Como trabajo futuro se plantean varias mejoras que permitirían optimizar el sis
  
 En esta sección están los enlaces a las conversaciones de perplexity y noteboolm que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
  
- 
- 
+1. https://notebooklm.google.com/notebook/d792eed5-6d3b-4be2-a1e2-7123e6365313  
+   * información sobre los sensores, los datos se comprobaron con los datasheets. 
+
+2. https://www.perplexity.ai/search/investiga-acerca-de-servidores-PtvYJUYgSxGBNIsiG2vDmw  
+   * investigación manejo de servidores embebidos y conceptos involucrados, se comprobó mediante documentación oficial de Espressif Systems.
+
 ---
  
 ## X. Rol, actividades y contribuciones de cada uno de los miembros del equipo
