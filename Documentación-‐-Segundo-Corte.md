@@ -535,8 +535,16 @@ Finalmente, se realizaron pruebas integrales del sistema, validando la correcta 
  
 ## IV. Protocolo de Autoevaluación
 
- 
- 
+Para el correcto funcionamiento del proyecto se debe de tener en cuenta la siguiente información:
+
+* El dispositivo IoT ya viene totalmente conectado y con el código implementado para el funcionamiento de los sensores y actuadores; no debería de tocar o cambiar nada de su programación ni en la organización de los sensores allí proporcionados.
+* El sistema tiene una alimentación por medio de batería, debe de verificar que las especificaciones de esta, se recomienda el uso de una batería B18650, esta es la utilizada en las pruebas e implementación del dispositivo.
+* EL mismo dispositivo regula las cargas de alimentación tanto a los sensores como los actuadores, no se cambie las conexiones pues quede generar errores o incluso un falla total en el equipo.
+* Para verificar la conexión y funcionamiento del dispositivo mire la pantalla del LCD, este le mostrara un mensaje de cargando muestras (con un total de 10), una vez acabo este proceso le mostrara los datos ya analizados y finales.
+* El servidor para monitorio ya se encuentra activo una vez el dispositivo este prendido.
+* Para la conexión con el servidor debe conectarse a la red a la cual esta conectado el dispositivo, ingresar a la pagina por medio de la dirección ip del dispositivo por medio del navegador por el puerto 80, se ingresa el correo y contraseña que se te haya suministrado, una vez la visualización de datos es posible ya se encuentra funcionando.
+
+Como autoevaluación sobre este protocolo y proceso del dispositivo, se logro demostrar que este no necesita intervención inmediata una vez conectado a la batería esto hará que el dispositivo sea accesible a diferentes ambientes, la personas no van a interactuar directamente con hardware implementado. Una de las grandes desventajas es el almacenamiento de credenciales autorizadas para el monitoreo, es necesario el análisis complejo y contextual mas arduo para determinar cual seria la mejor forma de proceder con este aspecto.
 ---
  
 ## V. Conclusiones 
