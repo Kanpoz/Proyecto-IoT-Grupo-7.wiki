@@ -312,16 +312,16 @@ En el modelo **asíncrono** de ESPAsyncWebServer, las conexiones entrantes son g
  
 A partir del enunciado del reto y de las restricciones de diseño identificadas, se definieron los siguientes requerimientos mínimos para el módulo del servidor web:
  
-| # | Requerimiento | Fuente |
-|---|---|---|
-| R1 | Servir un tablero de control (*dashboard*) accesible desde un navegador web en PC o celular | Enunciado — Sección 3, Restricción 3 |
-| R2 | Mostrar el valor actual de todas las variables ambientales monitoreadas | Enunciado — Sección 1 |
-| R3 | Mostrar un histórico reciente de las variables físicas de interés | Enunciado — Sección 1 |
-| R4 | Emitir notificaciones visuales ante cualquier eventualidad o alerta activa | Enunciado — Sección 1 |
-| R5 | Permitir desactivar la alarma física desde el tablero | Enunciado — Sección 1 |
-| R6 | Restringir el acceso al tablero exclusivamente a dispositivos autorizados | Enunciado — Sección 3, Restricción 3 |
-| R7 | Operar dentro de la WLAN ofrecida por la alcaldía (modo estación Wi-Fi) | Enunciado — Sección 1 |
-| R8 | No utilizar MQTT ni servicios externos de mensajería | Enunciado — Sección 3, Restricción 3 |
+| # | Requerimiento |
+|---|---|
+| R1 | Servir un tablero de control (*dashboard*) accesible desde un navegador web en PC o celular |
+| R2 | Mostrar el valor actual de todas las variables ambientales monitoreadas |
+| R3 | Mostrar un histórico reciente de las variables físicas de interés |
+| R4 | Emitir notificaciones visuales ante cualquier eventualidad o alerta activa |
+| R5 | Permitir desactivar la alarma física desde el tablero |
+| R6 | Restringir el acceso al tablero exclusivamente a dispositivos autorizados |
+| R7 | Operar dentro de la WLAN ofrecida por la alcaldía (modo estación Wi-Fi) |
+| R8 | No utilizar MQTT ni servicios externos de mensajería |
  
 #### Endpoints del servidor y su correspondencia con los requerimientos
  
@@ -645,7 +645,7 @@ Para finalizar, se enfrentaron dificultades relacionadas con el tiempo de desarr
  
 ## IX. Apartado AI
  
-En esta sección están los enlaces a las conversaciones de perplexity y noteboolm que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
+En esta sección están los enlaces a las conversaciones de perplexity y notebooklm que usamos para el desarrollo del proyecto con sus explicaciones de cómo validamos la información:
  
 1. https://notebooklm.google.com/notebook/d792eed5-6d3b-4be2-a1e2-7123e6365313  
    * información sobre los sensores, los datos se comprobaron con los datasheets. 
