@@ -561,7 +561,9 @@ Para finalizar, se enfrentaron dificultades relacionadas con el tiempo de desarr
  
 ## VII. Trabajo futuro
  
-* Como línea de mejora futura, se propone optimizar el manejo de credenciales dentro del sistema, ya que actualmente estas suelen estar definidas directamente en el código del dispositivo.
+* Se propone optimizar el manejo de credenciales del sistema.
+
+* Se plantea fortalecer la seguridad general del sistema IoT, especialmente en lo relacionado con la transmisión de datos.
 
 * Se plantea mejorar el sistema o forma de alimentación energética del dispositivo.
  
