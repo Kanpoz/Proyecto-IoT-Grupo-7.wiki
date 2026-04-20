@@ -318,6 +318,12 @@ dentro del área de cobertura de la red local.
 ### D. Criterios de diseño establecidos
 
 #### 1) Criterio Técnico
+
+---
+
+### E. Diagramas
+
+#### 1) Diagrama del bloques
 <img width="1231" height="823" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
 
 **Figura X.** Diagrama de bloques del sistema de monitoreo de calidad del aire.
@@ -337,12 +343,6 @@ tiempo real a través del Dashboard web.
 Para una descripción detallada de cada módulo, sus protocolos de comunicación, la
 lógica de sincronización entre hilos y los criterios de diseño aplicados, consultar la
 **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
-
----
-
-### E. Diagramas
-
-#### 1) Diagrama del bloques
 
 
 ---
