@@ -27,7 +27,7 @@ El desarrollo del proyecto abarca las etapas de diseño, implementación, valida
 
 Ante los estudios que demuestran el impacto que ha estado teniendo la calidad del aire en la salud de los habitantes en Colombia, en especial en la región de Sabana Centro-Bogotá se busca diseñar un dispositivo/sistema IoT que tenga un efecto positivo o contribuya a solucionar esta problemática presente en nuestra comunidad, haciendo uso de los conocimientos y saberes adquiridos referentes al internet de las cosas.
 
-La necesidad de este proyecto de IoT surge de la crisis ambiental que enfrenta Colombia, un fenómeno que ha empezado a convertirse en una emergencia de salud pública, estas amenazas invisibles pero de todas formas letales hacen que en recientes investigaciones en la Sabana de Bogotá hallan detectado concentraciones de metales pesados como arsénico, cobalto y cromo hexavalente, los cuales superan los umbrales de riesgo para la población (Revista Cambio, 2025). 
+La necesidad de este proyecto de IoT surge de la crisis ambiental que enfrenta Colombia, un fenómeno que ha empezado a convertirse en una emergencia de salud pública, estas amenazas invisibles pero de todas formas letales hacen que en recientes investigaciones en la Sabana de Bogotá hallan detectado concentraciones de metales pesados como arsénico, cobalto y cromo hexavalente, los cuales superan los umbrales de riesgo para la población [11]. 
 
 Dado todo lo anterior la implementación de un sistema IoT de monitoreo se vuelve necesario para visibilizar estos contaminantes en tiempo real con un sistema de visualización en tiempo real e histórico, donde el acceso de información restringido ayudara a las autoridades competentes en la respuesta inmediata y una toma de decisiones que mejore la vida de los ciudadanos frente a esta problemática que sigue creciendo constantemente.
 
@@ -478,14 +478,29 @@ En esta sección están los enlaces a las conversaciones de ... que usamos para 
 
 __Brayan Presiga:__
 
-- Realización de las actas de reunión.
+* Realización de las actas de reunión.
+* Encargado de cablear el modulo de la pila.
+* Diagrama de esquemático.
+* Documentación en general.
+* Comprobación del prototipo mediante pruebas.
+* investigación sobre el servidor web y conectividad.
+* Líder del equipo.
+
 
 
 __Juan José Campos:__
 
-- Encargado de conseguir los materiales básicos del prototipo.
-- Encargado de realizar Wiki
+* Encargado de conseguir los materiales de la pila.
+* Guion del video.
+* Diagrama de UML.
+* Documentación en general y su estructura.
 
 __Julián Aguirre:__
 
-- Actualización del Código.
+* Realización de la primera versión del Código.
+* Edición del video.
+* Investigación sobre los umbrales faltantes.
+* Investigación sobre el tratamiento de datos del MQ135.
+* Diagrama de bloques.
+* Diagrama de UML.
+* Documentación en general.
