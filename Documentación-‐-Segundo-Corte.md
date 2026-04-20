@@ -191,7 +191,7 @@ una dimensión distinta de la calidad del aire y la meteorología:
   PM10 en µg/m³ mediante conteo láser de partículas. Se comunica con el
   microcontrolador a través del protocolo **UART** (*Universal Asynchronous
   Receiver-Transmitter*) a 9600 baudios.
-- **BMP280 (Presión y Temperatura):** Sensor meteorológico de alta precisión que mide
+- **BME280 (Presión y Temperatura):** Sensor meteorológico de alta precisión que mide
   temperatura (°C) y presión barométrica (hPa). Se comunica mediante el protocolo
   **I2C** (*Inter-Integrated Circuit*). Sus lecturas son fundamentales para el cálculo
   de la corrección Barkjohn.
