@@ -7,7 +7,7 @@
 **Keywords - Accesos, Servidor embebido, información histórica, tiempo real y Manejo de Alarmas**
 
 ---
-## I. Resumen general, motivación, justificación y estructura del documento.
+## I. Resumen general, motivación, justificación y estructura del documento
 
 **Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 o PM  10 o similar), gases contaminantes (NO₂ o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales críticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas "in situ" y en un "tablero de control" local a las autoridades locales de manera efectiva? 
 
@@ -348,6 +348,39 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 ---
 
 #### 2) Diagramas UML de la solución
+<img width="2572" height="1472" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/48a7c389-611e-4af1-b916-3e7471f74613" />
+
+El diagrama representa el flujo completo del sistema distribuido en siete carriles
+(*swimlanes*): **Sensor de Gas**, **Sensor Meteorológico**, **Sensor PM**, **Hilo Cero**
+(núcleo 0), **Sistema de Alertas**, **Hilo Uno** (núcleo 1) y **Dispositivo Final**.
+
+El flujo inicia en el **Hilo Cero** con la secuencia de inicialización: sistema,
+sensores, LCD, conexión Wi-Fi e inicialización del LED/Buzzer. Tras esto, se lanzan
+en paralelo la **tarea de funcionamiento in situ** (Hilo Cero) y la **tarea del
+servidor web** (Hilo Uno).
+
+En el ciclo de medición, el **Hilo Cero** solicita lecturas simultáneas a los tres
+carriles de sensores: el **Sensor de Gas** (MQ-135) mide y envía su valor; el **Sensor
+Meteorológico** (BMP280/DHT11) mide temperatura, humedad y presión y envía sus datos;
+y el **Sensor PM** (PMS5003) mide PM2.5 y PM10 y envía su trama. Una vez recibidas
+todas las lecturas, el Hilo Cero las valida, aplica la lógica de procesamiento
+(corrección Barkjohn y promedio móvil) y evalúa la condición **¿Nivel peligroso?**
+
+- Si la respuesta es **SÍ**, se activa el **Sistema de Alertas**: se encienden el LED
+  y el Buzzer, se muestra el mensaje de alerta en el LCD y el sistema espera a que los
+  niveles bajen antes de reiniciar el ciclo.
+- Si la respuesta es **NO**, el Hilo Cero muestra los datos normales en el LCD y
+  regresa al inicio del ciclo de medición.
+
+De forma completamente asíncrona, el **Hilo Uno** escucha peticiones HTTP entrantes.
+Cuando un **Dispositivo Final** (smartphone o PC conectado a la WLAN) ingresa la IP
+del ESP32 y envía una petición HTTP, el Hilo Uno ejecuta un `MutexRead` para leer
+los datos compartidos de forma segura, genera la respuesta HTML del Dashboard y la
+envía al cliente, que muestra el estado actual (alerta o normal) y puede reenviar
+nuevas peticiones.
+
+Para una descripción detallada de cada componente y la lógica de sincronización entre
+hilos, consultar la **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
 
 ---
 
