@@ -401,8 +401,8 @@ Adicionalmente, el indicador de conectividad del dashboard —un círculo verde 
  
 #### 1) Diagrama del bloques
 <img width="1231" height="600" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
-**Figura X.** Diagrama de bloques del sistema de monitoreo de calidad del aire.
- 
+<strong>Fig. 1.</strong> Diagrama de bloques del sistema de monitoreo de calidad del aire, compuesto por cuatro módulos: Percepción (PMS5003, BMP280, DHT11, MQ-135), Computación (ESP32 con FreeRTOS), Actuadores (LCD 16x2, LED, Buzzer) y Dispositivos Finales (Dashboard web vía WLAN).<br><br>
+
 El sistema se organiza en cuatro módulos interconectados. El **Módulo de Percepción**
 captura señales ambientales mediante cuatro sensores (PMS5003 vía UART, BMP280 vía I2C,
 DHT11 y MQ-135 vía ADC). Estas señales son procesadas por el **Módulo de Computación**
@@ -424,7 +424,8 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
  
 #### 2) Diagramas UML de la solución
 <img width="1231" height="800" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/0a825256-57d6-4a9d-9706-45679ecd1ed7" />
-**Nota: abrir en otra pestaña o descargar si no se puede visualizar bien.**
+<strong>Fig. 2.</strong> Diagrama de actividades UML del sistema distribuido en siete carriles: Sensor de Gas, Sensor Meteorológico, Sensor PM, Hilo Cero (núcleo 0), Sistema de Alertas, Hilo Uno (núcleo 1) y Dispositivo Final.
+<br><br><strong>Nota: abrir en otra pestaña o descargar si no se puede visualizar bien.</strong><br><br>
  
 El diagrama representa el flujo completo del sistema distribuido en siete carriles
 (*swimlanes*): **Sensor de Gas**, **Sensor Meteorológico**, **Sensor PM**, **Hilo Cero**
@@ -462,7 +463,7 @@ hilos, consultar la **Sección C — Arquitectura Propuesta y Desarrollo Teóric
 #### 3) Esquemáticos de hardware diseñados
  
 ![Esquematico](https://github.com/user-attachments/assets/472c76cc-60fb-4a9d-bab9-92deca192489)
-
+<br>**Fig. 3.** Esquemático de hardware del sistema IoT. Se muestran las conexiones del ESP32 DevKit con el LCD 16x2 (I2C), PMS5003 (UART), BMP280 (I2C), DHT11 (GPIO), MQ-135 (ADC) y buzzer, incluyendo resistencias de pull-up de 10 kΩ y limitadoras de 220 Ω.
 
 
 ---
