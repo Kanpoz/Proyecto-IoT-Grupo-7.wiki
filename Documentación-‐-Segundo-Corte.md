@@ -545,6 +545,7 @@ Para el correcto funcionamiento del proyecto se debe de tener en cuenta la sigui
 * Para la conexión con el servidor debe conectarse a la red a la cual esta conectado el dispositivo, ingresar a la pagina por medio de la dirección ip del dispositivo por medio del navegador por el puerto 80, se ingresa el correo y contraseña que se te haya suministrado, una vez la visualización de datos es posible ya se encuentra funcionando.
 
 Como autoevaluación sobre este protocolo y proceso del dispositivo, se logro demostrar que este no necesita intervención inmediata una vez conectado a la batería esto hará que el dispositivo sea accesible a diferentes ambientes, la personas no van a interactuar directamente con hardware implementado. Una de las grandes desventajas es el almacenamiento de credenciales autorizadas para el monitoreo, es necesario el análisis complejo y contextual mas arduo para determinar cual seria la mejor forma de proceder con este aspecto.
+
 ---
  
 ## V. Conclusiones 
