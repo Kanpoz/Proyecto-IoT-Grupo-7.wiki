@@ -541,7 +541,11 @@ Finalmente, se realizaron pruebas integrales del sistema, validando la correcta 
  
 ## V. Conclusiones 
 
+Se evidenció el correcto uso de la conectividad WiFi del ESP32, lo que permite que el sistema pueda llegar a problemas o situaciones mas completas y reales como lo es monitoreo remoto.
 
+Durante el desarrollo se identificó que la precisión del sensor PMS5003 puede variar dependiendo del entorno, de la misma manera, se pudo observar que por medio del sensor de gases, es importante la revisión de las variables y constantes de manejos de datos para el análisis de umbrales y presentación de los datos, lo que resalta la vital importancia de validar, calibrar y ajustar en aplicaciones reales.
+
+Finalmente, el proyecto permitió integrar de manera exitosa los componentes principales de un sistema IoT: sensores, procesamiento en el microcontrolador y generación de acciones (alertas), demostrando un funcionamiento completo a nivel de prototipo.
 
 ---
  
