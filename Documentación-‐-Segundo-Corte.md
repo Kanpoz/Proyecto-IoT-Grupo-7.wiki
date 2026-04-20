@@ -348,7 +348,7 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 ---
 
 #### 2) Diagramas UML de la solución
-<img width="2572" height="1200" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/0a825256-57d6-4a9d-9706-45679ecd1ed7" />
+<img width="1000" height="900" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/0a825256-57d6-4a9d-9706-45679ecd1ed7" />
 
 El diagrama representa el flujo completo del sistema distribuido en siete carriles
 (*swimlanes*): **Sensor de Gas**, **Sensor Meteorológico**, **Sensor PM**, **Hilo Cero**
