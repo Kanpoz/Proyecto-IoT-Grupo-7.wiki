@@ -324,7 +324,7 @@ dentro del área de cobertura de la red local.
 ### E. Diagramas
 
 #### 1) Diagrama del bloques
-<img width="1231" height="823" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
+<img width="1231" height="600" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
 
 **Figura X.** Diagrama de bloques del sistema de monitoreo de calidad del aire.
 
@@ -348,7 +348,7 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 ---
 
 #### 2) Diagramas UML de la solución
-<img width="2572" height="1472" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/48a7c389-611e-4af1-b916-3e7471f74613" />
+<img width="2572" height="900" alt="UML - corte 2 drawio" src="https://github.com/user-attachments/assets/0a825256-57d6-4a9d-9706-45679ecd1ed7" />
 
 El diagrama representa el flujo completo del sistema distribuido en siete carriles
 (*swimlanes*): **Sensor de Gas**, **Sensor Meteorológico**, **Sensor PM**, **Hilo Cero**
