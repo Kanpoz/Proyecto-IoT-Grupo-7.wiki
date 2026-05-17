@@ -564,46 +564,73 @@ Finalmente, se realizaron pruebas integrales del sistema, validando la correcta 
  
 ## IV. Protocolo de Autoevaluación
 
-Para el correcto funcionamiento del proyecto se debe de tener en cuenta la siguiente información:
+El protocolo de autoevaluación describe el procedimiento paso a paso para verificar el correcto funcionamiento del sistema completo, desde los sensores hasta la visualización remota. Se organiza en etapas secuenciales; si una etapa falla, no tiene sentido continuar con la siguiente
 
-* El dispositivo IoT ya viene totalmente conectado y con el código implementado para el funcionamiento de los sensores y actuadores; no debería de tocar o cambiar nada de su programación ni en la organización de los sensores allí proporcionados.
-* El sistema tiene una alimentación por medio de batería, debe de verificar que las especificaciones de esta, se recomienda el uso de una batería B18650, esta es la utilizada en las pruebas e implementación del dispositivo.
-* EL mismo dispositivo regula las cargas de alimentación tanto a los sensores como los actuadores, no se cambie las conexiones pues quede generar errores o incluso un falla total en el equipo.
-* Para verificar la conexión y funcionamiento del dispositivo mire la pantalla del LCD, este le mostrara un mensaje de cargando muestras (con un total de 10), una vez acabo este proceso le mostrara los datos ya analizados y finales.
-* El servidor para monitorio ya se encuentra activo una vez el dispositivo este prendido.
-* Para la conexión con el servidor debe conectarse a la red a la cual esta conectado el dispositivo, ingresar a la pagina por medio de la dirección ip del dispositivo por medio del navegador por el puerto 80, se ingresa el correo y contraseña que se te haya suministrado, una vez la visualización de datos es posible ya se encuentra funcionando.
+### Etapa 1 - Verificación de Hardware y Encendido
 
-Como autoevaluación sobre este protocolo y proceso del dispositivo, se logro demostrar que este no necesita intervención inmediata una vez conectado a la batería esto hará que el dispositivo sea accesible a diferentes ambientes, la personas no van a interactuar directamente con hardware implementado. Una de las grandes desventajas es el almacenamiento de credenciales autorizadas para el monitoreo, es necesario el análisis complejo y contextual mas arduo para determinar cual seria la mejor forma de proceder con este aspecto.
+1. Confirmar que todos los sensores están correctamente conectados al ESP32 según lo implementado en la sección de esquemático de hardware: PMS5003 (UART), BMP280 (I2C), DHT11 (GPIO) y MQ-135 (ADC).
+2. Verificar que el LCD 16x2, el LED y el buzzer están conectados a sus pines correspondientes.
+3. Conectar la batería o fuente de alimentación utilizada en al ESP32.
+
+**Resultado esperado:** El LCD muestra el mensaje de carga mientras se toman las primeras 10 muestras, después de ello se mostrara las medidas calculadas en tiempo real. Si permanece en blanco o muestra caracteres incorrectos, revisar la conexión I2C del LCD y la dirección del módulo.
+
+### Etapa 2 - Verificación de los Sensores
+
+Una vez el LCD muestra los datos, comprobar cada sensor individualmente:
+
+1. PMS5003 (PM2.5/PM10): Los valores de PM2.5 deben estar en un rango coherente con el ambiente interior. Si se decía, forzar o comprobar una lectura elevada debe de acercarlo a una fuente de polvo o humo y verificar que el valor sube correspondientemente.
+2. BMP280 (presión y temperatura): La presión debe estar entre 748 y 756 hPa (Sabana de Bogotá). La temperatura debe ser coherente con el estado del ambiente.
+3. DHT11 (humedad): La humedad relativa debe estar entre 30 % y 70 % en condiciones normales.
+4. MQ-135 (gas): En aire limpio el valor en ppm debe estar por debajo de 200 ppm, tener cuidado con el sobrecalentamiento y/o temperatura del mismo, este utilizada este para poder calibrarse y tener un funcionamiento completo. Para comprobar funcionamiento acercar un gas (alcohol, encendedor sin llama) y verificar que el valor suba.
+
+**Resultado esperado:** Todos los valores aparecen en el LCD alternando entre variables ambientales y meteorológicas sin congelarse ni mostrar ceros fijos.
+
+### Etapa 3 - Verificación Actuadores y Alertas
+
+1. Para probar el buzzer y el LED deberá de simular condiciones de materiales elevados y que sobrepasen los umbrales previstos, puede utilizar alcohol, talco el polvo, encendedor sin el fuego proporcionado o entre otros.
+2. Verificar que, una ves adentro del tablero web el botón de desactivar alarma silencia el buzzer y apaga el LED correctamente.
+
+**Resultado esperado:** Los tres actuadores responden a la condición de alerta y la desactivación remota funciona desde el dashboard.
+
+### Etapa 4 - Verificación Servidor Web
+
+1. Conectar un dispositivo la misma WLAN que el ESP32.
+2. Ingresar la dirección IP del ESP32 en un navegador web.
+3. Verificar que aparece la pantalla de login. Ingresar credenciales válidas y confirmar que se accede al dashboard.
+4. Confirmar que los valores del dashboard coinciden con los que muestra el LCD en ese momento.
+5. Esperar al menos 10 segundos y verificar que los datos se actualizan automáticamente sin recargar la página (polling cada 2 segundos).
+6. Intentar acceder con credenciales incorrectas # veces seguidas y verificar que la cuenta se bloquea temporalmente.
+
+**Resultado esperado:** El dashboard es accesible, muestra datos en tiempo real coherentes con el LCD y el sistema de autenticación funciona correctamente.
+
+### Etapa 5 — Verificación del Gateway (Raspberry Pi) y MQTT
+
+**Resultado esperado:** El broker recibe mensajes del ESP32 y la base de datos SQLite registra cada medición correctamente.
+
+### Etapa 6 — Verificación de la plataforma global 
+
+**Resultado esperado:** Los datos son visibles desde fuera de la red local, actualizándose en cada ciclo de transmisión de la Raspberry Pi.
+
+### Etapa 7 — Módulo de IA 
+
+**Resultado esperado:** La IA, atreves de la API responde de manera rápida y efectiva a los comentarios presentados.
 
 ---
  
 ## V. Conclusiones 
 
-Se evidenció el correcto uso de la conectividad WiFi del ESP32, lo que permite que el sistema pueda llegar a problemas o situaciones mas completas y reales como lo es monitoreo remoto.
-
-Durante el desarrollo se identificó que la precisión del sensor PMS5003 puede variar dependiendo del entorno, de la misma manera, se pudo observar que por medio del sensor de gases, es importante la revisión de las variables y constantes de manejos de datos para el análisis de umbrales y presentación de los datos, lo que resalta la vital importancia de validar, calibrar y ajustar en aplicaciones reales.
-
-Finalmente, el proyecto permitió integrar de manera exitosa los componentes principales de un sistema IoT: sensores, procesamiento en el microcontrolador y generación de acciones (alertas), demostrando un funcionamiento completo a nivel de prototipo.
 
 ---
  
 ## VI. Retos presentados durante el desarrollo
 
-Un reto importante fue la estabilidad en la lectura de los sensores, ya que en algunos casos los valores obtenidos presentaban variaciones o inconsistencias. Esto obligó a realizar varias validaciones para asegurar que los datos estuvieran siendo leídos correctamente y fueran viables en el análisis.
 
-También se presentaron inconvenientes con la conectividad WiFi del ESP32, como pérdidas de conexión o dificultades para mantener una comunicación constante, impactando el envío continuo de datos.
-
-Para finalizar, se enfrentaron dificultades relacionadas con el tiempo de desarrollo y pruebas, ya que la integración de todos los elementos del sistema IoT requiere procesos y pruebas constantes para lograr un funcionamiento ideal.
 
 ---
  
 ## VII. Trabajo futuro
  
-* Se propone optimizar el manejo de credenciales del sistema.
 
-* Se plantea fortalecer la seguridad general del sistema IoT, especialmente en lo relacionado con la transmisión de datos.
-
-* Se plantea mejorar el sistema o forma de alimentación energética del dispositivo.
  
 ---
  
@@ -685,11 +712,10 @@ En esta sección están los enlaces a las conversaciones de perplexity y noteboo
 __Brayan Presiga:__
  
 * Realización de las actas de reunión.
-* Encargado de cablear el modulo de la pila.
+* Encargado de implantación de Hardware y revisión.
 * Diagrama de esquemático.
 * Documentación en general.
 * Comprobación del prototipo mediante pruebas.
-* investigación sobre el servidor web y conectividad.
 * Líder del equipo.
 
 __Juan José Campos:__
@@ -700,9 +726,8 @@ __Juan José Campos:__
 
 
 __Julián Aguirre:__ 
-* Realización de la primera versión del Código.
+* Realización de actualizaciones de Código.
 * Edición del video.
-* Investigación sobre los umbrales faltantes.
 * Investigación sobre el tratamiento de datos del MQ135.
 * Diagrama de bloques.
 * Documentación en general.
