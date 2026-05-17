@@ -2,14 +2,14 @@
  
 ---
  
-**Abstract - **
+**Abstract -**
  
 **Keywords - Accesos, Servidor embebido, información histórica, tiempo real y Manejo de Alarmas**
  
 ---
 ## I. Resumen general, motivación, justificación y estructura del documento
  
-**Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 o PM  10 o similar), gases contaminantes (NO₂ o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales críticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas "in situ" y en un "tablero de control" local a las autoridades locales de manera efectiva? 
+**Pregunta Guía:** ¿Cómo diseñar un sistema IoT que mida y analice en tiempo real la concentración de material particulado (PM 2.5 0 PM 10 o similar), gases contaminantes (NO2 o similar) y variables meteorológicas (temperatura, humedad y presión) en la región Sabana Centro (Cundinamarca), que combine múltiples señales ambientales criticas mediante lógica de fusión para generar alertas válidas y emita alertas tempranas "in situ" y en un "tablero de control" local y global a las autoridades locales de manera efectiva?
  
 ---
  
@@ -17,7 +17,7 @@
  
 El presente proyecto tiene como objetivo el diseño e implementación de un sistema IoT de bajo costo para el monitoreo en tiempo real de la calidad del aire en la región de Sabana Centro (Cundinamarca). Esta iniciativa surge como respuesta a la problemática de contaminación atmosférica en Colombia, la cual representa un riesgo significativo para la salud pública debido a la exposición a material particulado (PM2.5 y PM10) y gases contaminantes como NO₂ y O₃, asociados a enfermedades respiratorias y cardiovasculares.
  
-La solución propuesta consiste en un prototipo funcional basado en un microcontrolador ESP32, capaz de adquirir, procesar y analizar variables ambientales críticas, incluyendo diferentes agentes contaminantes. El prototipo incorpora dos mecanismos de notificación: (1) una alerta "in situ" mediante dispositivos físicos (alarma y visualización en tiempo real), y (2) un tablero de control accesible desde dispositivos conectados a una red WLAN local, alojado en un servidor web embebido en el microcontrolador. Este tablero permite la visualización de datos actuales e históricos, así como la gestión de alertas por parte de las autoridades locales.
+La solución propuesta consiste en un prototipo funcional basado en un microcontrolador ESP32 e implementacion , capaz de adquirir, procesar y analizar variables ambientales críticas, incluyendo diferentes agentes contaminantes. El prototipo incorpora dos mecanismos de notificación: (1) una alerta "in situ" mediante dispositivos físicos (alarma y visualización en tiempo real), y (2) un tablero de control accesible desde dispositivos conectados a una red WLAN local, alojado en un servidor web embebido en el microcontrolador. Este tablero permite la visualización de datos actuales e históricos, así como la gestión de alertas por parte de las autoridades locales.
  
 El desarrollo del proyecto abarca las etapas de diseño, implementación, validación y análisis de resultados, considerando restricciones técnicas, económicas y de conectividad. Asimismo, se evalúa el desempeño del sistema mediante pruebas experimentales, con el fin de garantizar su funcionalidad y confiabilidad. Así, en conclusión, este proyecto busca contribuir a la vigilancia ambiental comunitaria mediante una solución tecnológica accesible, escalable y orientada a la prevención, facilitando la toma de decisiones informadas para la protección de la salud pública.
  
