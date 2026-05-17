@@ -558,6 +558,8 @@ En el desarrollo del proyecto se realizaron diferentes procesos de validación c
 
 Adicionalmente, se realizaron pruebas de conectividad del módulo WiFi del ESP32, asegurando la transmisión continua de datos hacia la plataforma de monitoreo. De la misma forma, se validó la lógica de activación de alarmas, verificando que los umbrales definidos generen respuestas correctas en tiempo real, esto permitiendo confirmar que el sistema cumple con su objetivo principal de monitoreo y alerta "in situ".
 
+De la misma forma, (...) .
+
 Finalmente, se realizaron pruebas integrales del sistema, validando la correcta interacción entre todos los componentes: sensores, microcontrolador, comunicación y visualización de datos enviados.
  
 ---
@@ -598,8 +600,8 @@ Una vez el LCD muestra los datos, comprobar cada sensor individualmente:
 2. Ingresar la dirección IP del ESP32 en un navegador web.
 3. Verificar que aparece la pantalla de login. Ingresar credenciales válidas y confirmar que se accede al dashboard.
 4. Confirmar que los valores del dashboard coinciden con los que muestra el LCD en ese momento.
-5. Esperar al menos 10 segundos y verificar que los datos se actualizan automáticamente sin recargar la página (polling cada 2 segundos).
-6. Intentar acceder con credenciales incorrectas # veces seguidas y verificar que la cuenta se bloquea temporalmente.
+5. Esperar al menos 10 segundos y verificar que los datos se actualizan automáticamente sin recargar la página.
+6. Intentar acceder con credenciales incorrectas 5 veces seguidas y verificar que la cuenta se bloquea por 5 minutos.
 
 **Resultado esperado:** El dashboard es accesible, muestra datos en tiempo real coherentes con el LCD y el sistema de autenticación funciona correctamente.
 
