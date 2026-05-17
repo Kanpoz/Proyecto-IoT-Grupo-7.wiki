@@ -2,7 +2,7 @@
  
 ---
  
-**Abstract - This project presents the design and implementation of a low-cost IoT system for real-time air quality monitoring in the Sabana Centro region (Cundinamarca). The proposed solution uses an ESP32 microcontroller to measure and analyze environmental variables, including particulate matter and pollutant gases. The system provides both on-site alerts through physical devices and a local web-based dashboard accessible via WLAN, enabling real-time data visualization and alert management. The development includes design, implementation, and experimental validation stages, ensuring system reliability. This solution aims to support community environmental monitoring and improve decision-making for public health protection.**
+**Abstract - **
  
 **Keywords - Accesos, Servidor embebido, información histórica, tiempo real y Manejo de Alarmas**
  
