@@ -15,11 +15,11 @@
  
 ### A. Resumen
  
-El presente proyecto tiene como objetivo el diseño e implementación de un sistema IoT de bajo costo para el monitoreo en tiempo real de la calidad del aire en la región de Sabana Centro (Cundinamarca). Esta iniciativa surge como respuesta a la problemática de contaminación atmosférica en Colombia, la cual representa un riesgo significativo para la salud pública debido a la exposición a material particulado (PM2.5 y PM10) y gases contaminantes como NO₂ y O₃, asociados a enfermedades respiratorias y cardiovasculares.
- 
-La solución propuesta consiste en un prototipo funcional basado en un microcontrolador ESP32 e implementacion , capaz de adquirir, procesar y analizar variables ambientales críticas, incluyendo diferentes agentes contaminantes. El prototipo incorpora dos mecanismos de notificación: (1) una alerta "in situ" mediante dispositivos físicos (alarma y visualización en tiempo real), y (2) un tablero de control accesible desde dispositivos conectados a una red WLAN local, alojado en un servidor web embebido en el microcontrolador. Este tablero permite la visualización de datos actuales e históricos, así como la gestión de alertas por parte de las autoridades locales.
- 
-El desarrollo del proyecto abarca las etapas de diseño, implementación, validación y análisis de resultados, considerando restricciones técnicas, económicas y de conectividad. Asimismo, se evalúa el desempeño del sistema mediante pruebas experimentales, con el fin de garantizar su funcionalidad y confiabilidad. Así, en conclusión, este proyecto busca contribuir a la vigilancia ambiental comunitaria mediante una solución tecnológica accesible, escalable y orientada a la prevención, facilitando la toma de decisiones informadas para la protección de la salud pública.
+El presente proyecto tiene como objetivo el diseño e implementación de un sistema IoT de bajo costo para el monitoreo en tiempo real de la calidad del aire en la región de Sabana Centro (Cundinamarca), como respuesta a la problemática de contaminación atmosférica que representa un riesgo significativo para la salud pública en Colombia, asociada a material particulado (PM2.5 y PM10) y gases contaminantes como NO₂, con vínculos documentados a enfermedades respiratorias y cardiovasculares.
+
+La solución propuesta consiste en un prototipo funcional de arquitectura distribuida compuesta por tres capas. La capa de percepción y actuación está basada en un microcontrolador ESP32 que adquiere variables ambientales mediante los sensores PMS5003 (PM2.5/PM10), BMP280 (presión y temperatura), DHT11 (humedad) y MQ-135 (gases), se genera alertas físicas "in situ" mediante LCD 16x2, LED y buzzer. La capa de Gateway está implementada sobre una Raspberry Pi que actúa como broker MQTT local (Mosquitto), almacena los datos recibidos en una base de datos (SQLite) y los retransmite hacia la plataforma IoT en la nube mediante el mismo protocolo. La capa de visualización y control incluye un servidor web embebido en el ESP32 para acceso local en WLAN, y una plataforma (Ubidots) para acceso global desde cualquier punto de Colombia, ambos con acceso restringido a usuarios autorizados. Adicionalmente, el sistema integra un módulo de Inteligencia Artificial mediante la API de (Gemini/ChatGPT u Otro), que genera funciones de predicción y recomendación para apoyar la toma de decisiones de las autoridades locales.
+
+El desarrollo abarca las etapas de diseño, implementación, validación y análisis, considerando restricciones técnicas, económicas, temporales y de conectividad, con el fin de ofrecer una solución accesible, escalable y orientada a la prevención de riesgos ambientales.
  
 ---
  
@@ -50,35 +50,47 @@ En la presente documentación se presentará tanta información como sea posible
 ### A. Restricciones de diseño
  
 **¿Cuáles son la condiciones para su implementación?**
- 
+
+ - Cobertura: El sistema debe operar tanto en red local (WLAN de la zona supervisada) como en acceso remoto desde cualquier punto de Colombia.
  - Lugar: El servicio para la visualización de los datos debe de estar en tiempo real en el dispositivo.
- - Autorización: Los dispositivos que puedan ver los datos estar previamente seleccionados, es decir, no se puede tener directamente expuesto al publico para su visualización, deben de haber dispositivos preseleccionados o con credenciales que se lo permita.
+ - Autorización: El acceso al tablero de control, tanto local como global, debe estar restringido a usuarios autorizados mediante credenciales.
+ - Latencia: La medición y transmisión de datos deben ejecutarse desde hilos o rutinas ISR independientes del hilo principal, garantizando que la red no afecte el ciclo de medición.
  - Tiempo: Debido a que su uso esta enfocado en las autoridades y población de comunidades locales el tiempo que deberá estar en funcionamiento antes de necesitar una recarga debe ser de por lo menos 27 horas en adición al tiempo que se necesita para levantar una alerta naranja.
+
 **¿Qué se plantea para lograrlo?**
  
-Un dispositivo IoT que utilice sensores para monitorear uno de los diferentes tipo de material particulado, un gas contaminante y variables meteorológicas (temperatura ambiente, humedad relativa y presión atmosférica) para medir la calidad del aire en tiempo real (una vez por hora, por temas de autonomía) buscando detectar niveles altos de toxicidad (nivel naranja o superior) y si este nivel se mantiene durante el tiempo mínimo (27 horas) para realizar una alerta valida in situ (por medio de un buzzer y un LCD 16x2 que muestre la información pertinente a la alerta), al mismo tiempo, con el acceso autorizado de información en tiempo real (Con el uso de un Dashboard) e información histórica, donde, de la misma forma podrán manipular de manera pertinente diferentes medidas y acciones.
+Un sistema distribuido en tres capas: (1) un dispositivo IoT basado en ESP32 que mide variables ambientales mediante sensores especializados, aplica lógica de fusión y genera alertas físicas in situ; (2) un Gateway IoT en Raspberry Pi que recibe los datos por MQTT, los almacena y los reenvía a la nube; y (3) un tablero de control accesible localmente a través del servidor web del ESP32 y globalmente, complementado con un módulo de IA para predicción y recomendación.
  
 **¿Cómo lo puedo hacer?**
  
-Para la medición del material particulado se utilizara un sensor PMS5003, para el gas contaminante el MQ-135, para las variables meteorológicas el BMP280 y el DHT11. El encargado del procesamiento computacional será el microcontrolador esp32, el cual de forma periódica estará comprobando las lecturas de los sensores indicando por medio de un lcd el nivel de toxicidad actual, si alguna de los anteriores factores superó los umbrales de contaminación estipulados y durante cuanto tiempo se han mantenido por encima. Adicionalmente se cumplirá las condiciones "in situ" para alertar a las autoridades locales por medio de un buzzer y generando un pequeño resumen del por qué se ha activado la alarma. De la misma manera, se implementara un "tablero de control" que permitirá realizar acciones y una visualización de los datos presentado "in situ" e históricamente.
+Para la medición de las variables ambientales se utilizara: PMS5003, MQ-135, BMP280 y DHT11, su procesamiento computacional será por medio de microcontrolador ESP32 con FreeRTOS en dos hilos sincronizados por Mutex, el cual de forma periódica estará comprobando las lecturas de los sensores. La comunicación entre ESP32 y RaspBerry PI usa MQTT, con Mosquito como broker. La alerta "in situ" serán por medio de un buzzer, LCD como visualización además de un LED. Además, se implementara un "tablero de control" que permitirá realizar acciones y una visualización de los datos presentado "in situ" e históricamente. Como ultimo, el modulo IA sera un servicio utilizado mediante el uso de API de (Gemini/ChatGPT ...). 
  
  
 #### 1) Restricciones técnicas:
  
- - No se puede utilizar RaperryPI.
- - La medición se debe de ejecutar desde una rutina de servicio de interrupción (ISR) o hilo diferente al principal de ejecución.
- - La "notificación de control" local se debe alojar en tiempo real al dispositivo IoT.
- - La conexión de la notificación de control es restringido a dispositivos autorizados y conectados a la WLAN.
- - No esta disponible el uso de MQTT.
+- Se emplea un ESP32 como microcontrolador embebido y una Raspberry Pi como Gateway IoT.
+- La medición y transmisión deben ejecutarse desde rutinas ISR o hilos distintos al hilo principal.
+- Los datos deben almacenarse en una base de datos local antes de su transmisión a la plataforma IoT.
+- La comunicación entre ESP32 y Raspberry Pi, y entre este y la nube, debe usar el protocolo MQTT.
+- El tablero de control local se aloja en el servidor web embebido del ESP32, accesible desde la WLAN de la zona.
+- El tablero de control global debe ser accesible desde cualquier parte de Colombia.
+- Ambos tableros deben tener acceso restringido a usuarios autorizados.
+- El sistema debe integrarse con un módulo de IA para generar predicciones o recomendaciones.
+
 #### 2) Restricciones Económicas
  
- - La compra de dispositivos, actualizaciones y procesos no puede superar los 170.000 pesos colombianos.
+ - La compra de dispositivos, actualizaciones y procesos no puede superar los 200.000 pesos colombianos.
+
 #### 3) Restricciones Temporales
-* El prototipo debe ser completamente funcional para el 20 de abril.
+
+* El prototipo debe ser completamente funcional para el 25 de mayo.
 * El prototipo debe utilizar componentes que se encuentran en el mercado local o los tiempos de entrega sean menores a una semana.
+
 #### 4) Restricciones de Espacio 
-* El dispositivo debe tener un diseño que permita un fácil manejo e instalación
+* La utilización del Raspberry PI será utilizado únicamente en el campus universitario en espacios establecido.
+* El dispositivo debe tener un diseño que permita un fácil manejo e instalación.
 * El dispositivo debe de proteger las fuentes, los sensores y los sistemas embebidos.
+
 ---
  
 ### B. Arquitectura del Sistema
@@ -525,6 +537,18 @@ Debido a la naturaleza fluctuante de las mediciones ambientales, el sistema inco
 Las mediciones de material particulado presentan variaciones temporales significativas causadas por turbulencias del aire y ruido electrónico. Para reducir estos efectos, se implementa un **filtrado temporal mediante promedio móvil de 20 segundos**, técnica comúnmente utilizada en sistemas de adquisición de datos ambientales. Este procedimiento suaviza las fluctuaciones instantáneas y disminuye la probabilidad de generar falsas alarmas.
  
 Asimismo, el procesamiento continuo en tiempo real permite evaluar constantemente las condiciones ambientales y reaccionar de forma inmediata ante niveles potencialmente peligrosos, alineándose con prácticas estándar en sistemas de monitoreo ambiental automatizado.
+
+---
+
+### G. Modelo de Negocio
+
+<img width="1279" height="946" alt="Plan de Negocio IoT" src="https://github.com/user-attachments/assets/b61e2fe4-f0a5-432b-898a-08024e339d32" />
+
+El modelo de negocio se estructura bajo el marco Canvas, pensado para llevar el sistema de un prototipo académico a un producto comercialmente viable.
+
+Podemos decir que, el sistema está dirigido principalmente a alcaldías municipales, complejos industriales y centros con poblaciones vulnerables como colegios y hospitales, su propuesta de valor se centra en ofrecer monitoreo continuo de calidad del aire con autonomía energética, visualización en tiempo real e histórica, y análisis periódicos de la evolución ambiental en la zona.
+
+Los ingresos se querrán generar por tres vías: un pago único por el dispositivo, una suscripción a la plataforma global y extensión de garantía y soporte, todo mediante pago digital. Los costos principales corresponden a producción, logística y mantenimiento de los servicios web, apoyados en socios clave como proveedores de componentes, ensambladores y una entidad certificadora.
  
 ## III. Configuración experimental, resultados y análisis
  
