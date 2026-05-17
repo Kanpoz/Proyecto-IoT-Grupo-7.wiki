@@ -8,7 +8,7 @@
 
 **Additionally, the system integrates an Artificial Intelligence module through an API service (Gemini, ChatGPT, or similar), providing prediction and recommendation functions to support decision-making processes by local authorities. The project development includes the stages of design, implementation, validation, and analysis, considering technical, economic, temporal, and connectivity constraints in order to provide an accessible, scalable, and preventive solution for environmental risk management.**
  
-**Keywords - Accesos, Servidor embebido, información histórica, tiempo real, Manejo de Alarmas, IoT, MQTT, ESP32, Raspberry PI, IA y Monitoreo en tiempo real**
+**Keywords - Accesos, Servidor embebido, información histórica, tiempo real, Manejo de Alarmas, IoT, MQTT, ESP32, Raspberry PI, IA y Monitoreo en tiempo real.**
  
 ---
 ## I. Resumen general, motivación, justificación y estructura del documento
@@ -67,7 +67,7 @@ Un sistema distribuido en tres capas: (1) un dispositivo IoT basado en ESP32 que
  
 **¿Cómo lo puedo hacer?**
  
-Para la medición de las variables ambientales se utilizara: PMS5003, MQ-135, BMP280 y DHT11, su procesamiento computacional será por medio de microcontrolador ESP32 con FreeRTOS en dos hilos sincronizados por Mutex, el cual de forma periódica estará comprobando las lecturas de los sensores. La comunicación entre ESP32 y RaspBerry PI usa MQTT, con Mosquito como broker. La alerta "in situ" serán por medio de un buzzer, LCD como visualización además de un LED. Además, se implementara un "tablero de control" que permitirá realizar acciones y una visualización de los datos presentado "in situ" e históricamente. Como ultimo, el modulo IA sera un servicio utilizado mediante el uso de API de (Gemini/ChatGPT ...). 
+Para la medición de las variables ambientales se utilizara: PMS5003, MQ-135, BMP280 y DHT11, su procesamiento computacional será por medio de microcontrolador ESP32 con FreeRTOS en dos hilos sincronizados por Mutex, el cual de forma periódica estará comprobando las lecturas de los sensores. La comunicación entre ESP32 y RaspBerry PI usa MQTT, con Mosquito como broker. La alerta "in situ" serán por medio de un buzzer, LCD como visualización además de un LED. Además, se implementara un "tablero de control" que permitirá realizar acciones y una visualización de los datos presentado "in situ" e históricamente. Como ultimo, el modulo IA sera un servicio utilizado mediante el uso de API de (Gemini/ChatGPT/Claude). 
  
  
 #### 1) Restricciones técnicas:
