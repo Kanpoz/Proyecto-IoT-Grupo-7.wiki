@@ -2,9 +2,13 @@
  
 ---
  
-**Abstract -**
+**Abstract - This project aims to design and implement a low-cost IoT system for real-time air quality monitoring in the Sabana Centro region (Cundinamarca), addressing the issue of air pollution, which represents a significant public health risk in Colombia. The problem is mainly associated with particulate matter (PM2.5 and PM10) and pollutant gases such as NO₂, which have been linked to respiratory and cardiovascular diseases.**
+
+**The proposed solution consists of a functional distributed-architecture prototype composed of three layers. The perception and actuation layer is based on an ESP32 microcontroller that acquires environmental variables through PMS5003 (PM2.5/PM10), BMP280 (pressure and temperature), DHT11 (humidity), and MQ-135 (gas detection) sensors, while also generating on-site physical alerts using an LCD 16x2 display, LEDs, and a buzzer. The gateway layer is implemented on a Raspberry Pi, which operates as a local MQTT broker (Mosquitto), stores the collected data in an SQLite database, and retransmits the information to a cloud IoT platform through the same protocol. The visualization and control layer includes an embedded web server hosted on the ESP32 for local WLAN access and the Ubidots platform for global access from any location in Colombia, both restricted to authorized users only.**
+
+**Additionally, the system integrates an Artificial Intelligence module through an API service (Gemini, ChatGPT, or similar), providing prediction and recommendation functions to support decision-making processes by local authorities. The project development includes the stages of design, implementation, validation, and analysis, considering technical, economic, temporal, and connectivity constraints in order to provide an accessible, scalable, and preventive solution for environmental risk management.**
  
-**Keywords - Accesos, Servidor embebido, información histórica, tiempo real y Manejo de Alarmas**
+**Keywords - Accesos, Servidor embebido, información histórica, tiempo real, Manejo de Alarmas, IoT, MQTT, ESP32, Raspberry PI, IA y Monitoreo en tiempo real**
  
 ---
 ## I. Resumen general, motivación, justificación y estructura del documento
