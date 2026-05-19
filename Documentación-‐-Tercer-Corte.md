@@ -609,15 +609,15 @@ Una vez el LCD muestra los datos, comprobar cada sensor individualmente:
 
 **Resultado esperado:** El dashboard es accesible, muestra datos en tiempo real coherentes con el LCD y el sistema de autenticación funciona correctamente.
 
-### Etapa 5 — Verificación del Gateway (Raspberry Pi) y MQTT
+### Etapa 5 - Verificación del Gateway (Raspberry Pi) y MQTT
 
 **Resultado esperado:** El broker recibe mensajes del ESP32 y la base de datos SQLite registra cada medición correctamente.
 
-### Etapa 6 — Verificación de la plataforma global 
+### Etapa 6 - Verificación de la plataforma global 
 
 **Resultado esperado:** Los datos son visibles desde fuera de la red local, actualizándose en cada ciclo de transmisión de la Raspberry Pi.
 
-### Etapa 7 — Módulo de IA 
+### Etapa 7 - Módulo de IA 
 
 **Resultado esperado:** La IA, atreves de la API responde de manera rápida y efectiva a los comentarios presentados.
 
