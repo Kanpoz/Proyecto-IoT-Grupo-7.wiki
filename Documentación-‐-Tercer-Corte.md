@@ -604,18 +604,31 @@ Una vez el LCD muestra los datos, comprobar cada sensor individualmente:
  
 ## V. Conclusiones 
 
+El proyecto cumplió satisfactoriamente con los requerimientos planteados para el sistema IoT de monitoreo de calidad del aire, integrando de manera funcional sensores, procesamiento distribuido, almacenamiento local y visualización remota.
+
+Se evidenció el correcto funcionamiento de la comunicación mediante el protocolo MQTT entre el ESP32, la Raspberry Pi y la plataforma IoT, permitiendo una transmisión estable de los datos ambientales y una arquitectura desacoplada para el sistema. Asimismo, se logró la visualización adecuada de los datos tanto en el dashboard web local como en la plataforma Ubidots, facilitando el monitoreo remoto en tiempo real.
+
+Finalmente, se validó el funcionamiento del sistema de recomendaciones basado en inteligencia artificial mediante consultas a la API de Gemini, demostrando la viabilidad de incorporar análisis inteligente dentro de arquitecturas IoT de monitoreo ambiental.
 
 ---
  
 ## VI. Retos presentados durante el desarrollo
 
+Uno de los principales retos fue implementar la comunicación bidireccional entre Ubidots y el ESP32, específicamente para permitir el apagado remoto de la alarma desde la plataforma global hacia el dispositivo físico.
 
+También se presentaron dificultades en la implementación y configuración del entorno Docker sobre la Raspberry Pi, especialmente en la integración de los servicios MQTT, base de datos SQLite y procesamiento asociado.
+
+Adicionalmente, el tiempo requerido para la integración, implementación y realización de pruebas del sistema representó un desafío importante, debido a la necesidad de validar continuamente la estabilidad de los diferentes módulos IoT.
 
 ---
  
 ## VII. Trabajo futuro
  
+* Se propone integrar nuevos dispositivos y sensores IoT para ampliar las capacidades de monitoreo del sistema.
 
+* Se plantea realizar pruebas prolongadas de funcionamiento para evaluar la estabilidad y confiabilidad del sistema en escenarios reales.
+
+* Se busca fortalecer la seguridad en la transmisión de datos y en las comunicaciones MQTT entre los diferentes módulos del sistema.
  
 ---
  
