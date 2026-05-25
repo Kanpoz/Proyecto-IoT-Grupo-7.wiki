@@ -107,25 +107,17 @@ Los umbrales de alerta implementados en el sistema se fundamentan en dos instrum
  
 La Resolución 2254 de 2017 [1] del Ministerio de Ambiente y Desarrollo Sostenible establece la norma nacional de calidad del aire, definiendo los niveles máximos permisibles de contaminantes criterio para todo el territorio colombiano. La Resolución 02840 de 2023 [2] de la Secretaría Distrital de Ambiente y la Secretaría Distrital de Salud de Bogotá adopta el Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA), un indicador adimensional multipropósito que comunica de forma simultánea el riesgo ambiental, el estado de la calidad del aire y las afectaciones en salud para la población bogotana.
  
-De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link: https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación#1-marco-normativo-de-referencia
+De esta forma se nos presenta una tabla cuantitativa de los riegos de la contaminación, de esta misma forma los datos cuantitativos; Esta tabla puede ser vista de manera mas especifica, con sus datos concisos, color de la alerta y demás rangos de material contaminantes en la primera Documentación realizada en esta wiki. Si quiere ver mas sobre esto vaya a el apartado o entre al link: [Documentación - Primer Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación#1-marco-normativo-de-referencia)
  
-### Corte 2 — Normativa extendida para variables meteorológicas y gas (nuevo)
- 
-Para este corte se incorporaron al sistema tres variables adicionales con umbrales cuantitativos documentados: temperatura, humedad relativa y presión atmosférica. Dado que estas variables no constituyen contaminantes criterio en el sentido estricto del IBOCA ni de la Resolución 2254, sus rangos de referencia provienen de normativa técnica laboral internacional y de datos climatológicos locales, que se describen a continuación.
- 
-**Temperatura y Humedad Relativa — RD 486/1997 y NTP 501 (España)**
- 
-Los rangos de temperatura (17–27 °C) y humedad relativa (30–70 %) se basan en el Real Decreto 486/1997 [3] de España, que establece disposiciones mínimas de seguridad y salud en lugares de trabajo. Este decreto, analizado en detalle en la Nota Técnica de Prevención NTP 501 [3] del Instituto Nacional de Seguridad y Salud en el Trabajo (INSST), define en su Anexo III las condiciones ambientales aceptables para trabajo sedentario. Estos mismos estándares son referenciados por el Ministerio de Trabajo y Seguridad Social de Uruguay en su tabla de referencia de temperatura y humedad relativa [4], lo que confirma su uso como referencia técnica de aplicación latinoamericana.
- 
-Es importante aclarar que estas normas son de origen español y no tienen aplicación vinculante en Colombia. Se usan en este proyecto como referencia técnica internacional consolidada, en ausencia de una norma colombiana que fije umbrales numéricos equivalentes para ambientes exteriores de monitoreo.
- 
-**Presión Atmosférica — Datos climatológicos UNAL/IDEAM (Bogotá)**
- 
-El rango de presión (748–756 hPa) se deriva de los registros históricos de la Sabana de Bogotá documentados por la Oficina de Gestión Ambiental de la Universidad Nacional de Colombia (OGA-UNAL) [5], que reporta un promedio de 751,9 hPa en el campus Bogotá, con un rango histórico mensual entre 751,1 hPa (diciembre) y 752,1 hPa (agosto) según datos del IDEAM. Los límites 748–756 hPa añaden un margen de seguridad de aproximadamente ±3–4 hPa sobre ese rango, suficiente para detectar eventos atmosféricos extremos o fallos de calibración del BMP280, sin generar falsas alarmas por variaciones normales.
- 
-**Gas — NIOSH Pocket Guide to Chemical Hazards (CDC, EE.UU.)**
- 
-El umbral de 200 ppm para el gas detectado por el MQ-135 se basa en el NIOSH Pocket Guide to Chemical Hazards [6] del Centro para el Control y Prevención de Enfermedades (CDC) de los Estados Unidos, que establece para el n-Propanol (1-Propanol, CAS 71-23-8) un Límite de Exposición Recomendado (REL) de TWA: 200 ppm durante una jornada de 10 horas, con un STEL de 250 ppm y un valor IDLH de 800 ppm. El n-Propanol es el compuesto de referencia de la curva "Alcohol" del datasheet del MQ-135, lo que hace este umbral técnicamente coherente con la calibración del sensor.
+### Corte 2 — Normativa extendida para variables meteorológicas y gas
+
+En este corte se incorporaron tres variables adicionales con umbrales documentados: temperatura, humedad relativa y presión atmosférica. Al no ser contaminantes criterio del IBOCA ni de la Resolución 2254, sus rangos provienen de normativa técnica internacional y datos climatológicos locales.
+
+- **Temperatura (17–27 °C) y Humedad relativa (30–70 %):** basados en el Real Decreto 486/1997 de España (NTP 501), usado como referencia técnica internacional ante la ausencia de norma colombiana equivalente para ambientes exteriores.
+- **Presión atmosférica (748–756 hPa):** derivada de registros históricos de la OGA-UNAL e IDEAM para la Sabana de Bogotá (promedio 751,9 hPa), con un margen de ±3–4 hPa para detectar eventos extremos o fallos del BMP280.
+- **Gas MQ-135 (200 ppm):** basado en el NIOSH REL TWA para n-Propanol (CAS 71-23-8), compuesto de referencia de la curva "Alcohol" del datasheet del sensor.
+
+Para ver la normativa completa con sus fuentes, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
@@ -439,13 +431,13 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 ---
  
 #### 2) Diagramas UML de la solución
-<img width="3371" height="1471" alt="UML_Corte3" src="https://github.com/user-attachments/assets/6cf78edd-6c1d-4512-9f43-dfbbd84ea3b7" />
+**Nota: abrir en otra pestaña para visualizar de manera efectiva.**
+
+<img width="3370" height="1500" alt="UML_Corte3" src="https://github.com/user-attachments/assets/71d8757a-58f3-43eb-b54b-1585c4d7e54a" />
 
 **Fig. 2.** Diagrama de actividades UML del sistema distribuido en nueve carriles: Sensor de Gas, Sensor Meteorológico, Sensor PM, Hilo Cero (núcleo 0), Sistema de Alertas, Hilo Uno (núcleo 1), Dispositivo Final, Gateway (Raspberry Pi) y SQLite/Ubidots.
 
-**Nota: abrir en otra pestaña o descargar si no se puede visualizar bien.**
-
-El diagrama representa el flujo completo del sistema en nueve carriles (*swimlanes*). Los tres últimos —Gateway (RPi), SQLite y Ubidots— son nuevos respecto al corte anterior y se identifican visualmente con colores distintos.
+El diagrama representa el flujo completo del sistema en nueve carriles. Los tres últimos siendo estos: Gateway (RPi), SQLite y Ubidots son nuevos respecto a la documentación anterior y se identifican visualmente.
 
 El flujo inicia en el **Hilo Cero** con la secuencia de inicialización, que ahora incluye la inicialización del cliente MQTT antes de lanzar las tareas paralelas. En el ciclo de medición, el Hilo Cero solicita lecturas a los tres sensores, valida los datos, aplica la lógica de procesamiento y evalúa si el nivel es peligroso. Si es **SÍ**, activa el **Sistema de Alertas** (LED, buzzer y LCD). Si es **NO**, publica los datos por MQTT hacia el Gateway antes de mostrarlos en el LCD y reiniciar el ciclo.
 
@@ -453,7 +445,7 @@ En el **Gateway (Raspberry Pi)**, los datos recibidos se almacenan en SQLite y s
 
 De forma asíncrona, el **Hilo Uno** sigue atendiendo peticiones HTTP del **Dispositivo Final** mediante el mismo flujo del corte anterior: MutexRead, generación de HTML y respuesta al cliente.
 
-Para una descripción detallada de cada componente, consultar la **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
+Para una descripción detallada de cada componente, consultar en el link: https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
  
 ---
  
