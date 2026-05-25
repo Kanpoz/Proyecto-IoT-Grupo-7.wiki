@@ -408,20 +408,32 @@ Adicionalmente, el indicador de conectividad del dashboard —un círculo verde 
 ### E. Diagramas
  
 #### 1) Diagrama del bloques
-<img width="1231" height="600" alt="Diagrama de bloques - corte 2 drawio" src="https://github.com/user-attachments/assets/2065ce2a-9202-468d-8ee0-3193c60b6094" />
-<strong>Fig. 1.</strong> Diagrama de bloques del sistema de monitoreo de calidad del aire, compuesto por cuatro módulos: Percepción (PMS5003, BMP280, DHT11, MQ-135), Computación (ESP32 con FreeRTOS), Actuadores (LCD 16x2, LED, Buzzer) y Dispositivos Finales (Dashboard web vía WLAN).<br><br>
 
-El sistema se organiza en cuatro módulos interconectados. El **Módulo de Percepción**
+<img width="1231" height="823" alt="Diagrama de bloques drawio (2)" src="https://github.com/user-attachments/assets/ee85e7bd-4fd7-4fef-838b-c7aa7130e2af" />
+
+<strong>Fig. 1.</strong> Diagrama de bloques del sistema de monitoreo de calidad del aire, compuesto por cinco módulos: Percepción (PMS5003, BMP280, DHT11, MQ-135), Computación (ESP32 con FreeRTOS), Gateway Local (Raspberry Pi con broker MQTT, SQLite y Gemini API), Actuadores (LCD 16x2, LED, Buzzer) y Dispositivos Finales (Dashboard web local y plataforma Ubidots vía internet).<br><br>
+
+El sistema se organiza en cinco módulos interconectados. El **Módulo de Percepción**
 captura señales ambientales mediante cuatro sensores (PMS5003 vía UART, BMP280 vía I2C,
 DHT11 y MQ-135 vía ADC). Estas señales son procesadas por el **Módulo de Computación**
 (ESP32 con FreeRTOS), que ejecuta dos hilos concurrentes: el **Hilo 1** gestiona la
-adquisición, la corrección Barkjohn, el promedio móvil y la lógica de alerta; el
-**Hilo 2** corre el servidor web embebido para el tablero de control local. Ambos hilos
-comparten datos de forma segura mediante un **Mutex**. Ante una alerta, el **Módulo de
-Actuadores** (LCD 16x2, LED y Buzzer) responde de forma inmediata y autónoma, sin
-depender de la red. Paralelamente, el **Módulo de Dispositivos Finales** permite a
-cualquier dispositivo conectado a la WLAN local visualizar el estado del sistema en
-tiempo real a través del Dashboard web.
+adquisición, la corrección Barkjohn, el promedio móvil y la lógica de alerta; mientras
+que el **Hilo 2** administra la comunicación Wi-Fi, mantiene la conexión con el broker
+MQTT local, publica y recibe datos MQTT, y además ejecuta el servidor web embebido para
+el tablero de control local. Ambos hilos comparten datos de forma segura mediante un
+**Mutex**.
+
+El sistema incorpora además un **Módulo de Gateway Local** implementado sobre una
+Raspberry Pi, encargado de actuar como broker MQTT local, almacenar las mediciones en
+una base de datos SQLite y realizar consultas a la API de Gemini para generar
+recomendaciones inteligentes relacionadas con la calidad del aire. Este módulo también
+puede sincronizar información con plataformas IoT en la nube como Ubidots.
+
+Ante una alerta, el **Módulo de Actuadores** (LCD 16x2, LED y Buzzer) responde de forma
+inmediata y autónoma, sin depender de la red. Paralelamente, el **Módulo de
+Dispositivos Finales** permite a los usuarios visualizar el estado del sistema tanto
+desde la red local mediante el Dashboard web del ESP32, como remotamente a través del
+dashboard global de Ubidots si cuentan con acceso a internet.
  
 Para una descripción detallada de cada módulo, sus protocolos de comunicación, la
 lógica de sincronización entre hilos y los criterios de diseño aplicados, consultar la
