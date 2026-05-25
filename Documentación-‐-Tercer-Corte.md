@@ -267,7 +267,7 @@ medición. Está compuesto por tres elementos de salida controlados directamente
   directa con el LCD.
 ---
  
-### 4. Módulo de Dispositivos Finales (Visualización Remota en LAN)
+### 4. Módulo de Dispositivos Finales
  
 Este módulo representa la interfaz de usuario extendida y permite el monitoreo remoto
 dentro del área de cobertura de la red local.
@@ -284,7 +284,6 @@ dentro del área de cobertura de la red local.
   indicadores de calidad del aire, permitiendo a las autoridades monitorear la situación
   sin necesidad de estar físicamente frente al dispositivo de medición.
 
--**Dashboard Global:** info.
 ---
  
 ### 1) Arquitectura del Servidor Web Embebido
@@ -389,7 +388,7 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 #### 2) Diagramas UML de la solución
 **Nota: abrir en otra pestaña para visualizar de manera efectiva o descargarlo.**
 
-![UML_Corte3.drawio](https://github.com/user-attachments/files/28202017/UML_Corte3.drawio)
+<img width="3371" height="1471" alt="UML_Corte3" src="https://github.com/user-attachments/assets/7a8dbfb7-f454-4f26-a0b2-dd6f66485009" />
 
 **Fig. 2.** Diagrama de actividades UML del sistema distribuido en nueve carriles: Sensor de Gas, Sensor Meteorológico, Sensor PM, Hilo Cero (núcleo 0), Sistema de Alertas, Hilo Uno (núcleo 1), Dispositivo Final, Gateway (Raspberry Pi) y SQLite/Ubidots.
 
