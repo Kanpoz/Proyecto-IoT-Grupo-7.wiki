@@ -590,15 +590,104 @@ Una vez el LCD muestra los datos, comprobar cada sensor individualmente:
 
 ### Etapa 5 - Verificación del Gateway (Raspberry Pi) y MQTT
 
-**Resultado esperado:** El broker recibe mensajes del ESP32 y la base de datos SQLite registra cada medición correctamente.
+1. Conectarse a la Raspberry Pi por SSH y navegar al directorio del proyecto:
+```bash
+cd Proyecto-IoT-Grupo-7/gateway-iot
+```
+2. Verificar que los cuatro contenedores están corriendo:
+```bash
+docker compose ps
+```
+Confirmar que `mosquitto`, `data-logger`, `gateway-ubidots` e `ia-analisis` aparecen con estado `Up`.
 
-### Etapa 6 - Verificación de la plataforma global 
+3. Revisar los logs del broker para confirmar que está recibiendo mensajes del ESP32:
+```bash
+docker compose logs --tail=20 mosquitto
+```
+4. Revisar los logs del `data-logger` para confirmar que está persistiendo lecturas en SQLite:
+```bash
+docker compose logs --tail=20 data-logger
+```
+5. Consultar directamente la base de datos para confirmar que los registros están llegando:
+```bash
+docker exec -it data-logger \
+  python -c "import sqlite3; c=sqlite3.connect('/data/sensores.db'); \
+  [print(r) for r in c.execute('SELECT * FROM lecturas ORDER BY id DESC LIMIT 5')]"
+```
+6. Para verificar el flujo sin el ESP32, publicar un mensaje de prueba manualmente:
+```bash
+docker exec -it mosquitto mosquitto_pub \
+  -h localhost \
+  -t "dispositivos/esp32_01/datos" \
+  -m '{"pm25":12.3,"pm10":18.0,"gas":95.5,"temp":22.1,"hum":55.0,"pres":748.2}' \
+  -u admin -P tu_contraseña
+```
+Luego confirmar que el registro aparece en la consulta del paso anterior.
 
-**Resultado esperado:** Los datos son visibles desde fuera de la red local, actualizándose en cada ciclo de transmisión de la Raspberry Pi.
+7. Verificar el puente de comandos publicando un `alarm_off` simulado hacia el ESP32:
+```bash
+docker exec -it mosquitto mosquitto_pub \
+  -h localhost \
+  -t "dispositivos/esp32_01/comandos" \
+  -m '{"cmd":"alarm_off"}' \
+  -u admin -P tu_contraseña
+```
+Confirmar en el monitor serial del ESP32 que aparece el mensaje `MQTT CMD: Alarma silenciada remotamente desde Ubidots.`
 
-### Etapa 7 - Módulo de IA 
+**Resultado esperado:** Los cuatro contenedores están activos, el broker recibe mensajes del ESP32, la base de datos SQLite registra cada medición correctamente y el puente de comandos entrega el `alarm_off` al ESP32.
 
-**Resultado esperado:** La IA, atreves de la API responde de manera rápida y efectiva a los comentarios presentados.
+---
+
+### Etapa 6 - Verificación de la Plataforma Global (Ubidots)
+
+1. Revisar los logs del `gateway-ubidots` para confirmar que está conectado a Ubidots y enviando datos:
+```bash
+docker compose logs --tail=30 gateway-ubidots
+```
+Deben aparecer líneas como `✓ ID X → /v1.6/devices/esp32_01` por cada registro enviado.
+
+2. Ingresar al dashboard de Ubidots desde un dispositivo fuera de la red local (por ejemplo, usando datos móviles) y confirmar que las variables `pm25`, `pm10`, `gas`, `temp`, `hum`, `pres` y `alarma` están recibiendo valores recientes.
+
+3. Verificar que el timestamp de la última actualización de cada variable en Ubidots coincide aproximadamente con el ciclo de transmisión de 2 segundos del gateway.
+
+4. Confirmar que el widget de control de alarma está visible en el dashboard. Activarlo y verificar en los logs del gateway que el comando fue recibido y reenviado:
+```bash
+docker compose logs --tail=20 gateway-ubidots
+```
+Deben aparecer las líneas `Comando recibido desde Ubidots` y `Comando reenviado al ESP32`.
+
+5. Confirmar que el ESP32 ejecuta la acción: el buzzer se apaga y en el monitor serial aparece `MQTT CMD: Alarma silenciada remotamente desde Ubidots.`
+
+**Resultado esperado:** Las variables son visibles y se actualizan en Ubidots desde fuera de la red local en cada ciclo de transmisión, y el control remoto de alarma funciona de extremo a extremo desde el dashboard global.
+
+---
+
+### Etapa 7 - Verificación del Módulo de IA
+
+1. Revisar los logs del contenedor `ia-analisis` para confirmar que está conectado a Ubidots y suscrito al topic de solicitudes:
+```bash
+docker compose logs --tail=20 ia-analisis
+```
+Deben aparecer las líneas `Conectado a Ubidots MQTT` y `Suscrito a solicitud-ia/lv`.
+
+2. Confirmar que hay al menos 20 registros en SQLite antes de hacer la solicitud, de lo contrario el módulo no tendrá datos suficientes para construir el prompt:
+```bash
+docker exec -it data-logger \
+  python -c "import sqlite3; c=sqlite3.connect('/data/sensores.db'); \
+  print(c.execute('SELECT COUNT(*) FROM lecturas').fetchone())"
+```
+
+3. Desde el dashboard de Ubidots, activar el widget de botón `solicitud-ia`. Esto publica un `1.0` en el topic `solicitud-ia/lv` que dispara el análisis.
+
+4. Verificar en los logs de `ia-analisis` que el módulo recibió la solicitud, consultó la base de datos y obtuvo respuesta de Gemini:
+```bash
+docker compose logs --tail=20 ia-analisis
+```
+Deben aparecer las líneas `Solicitud de IA recibida`, `Procesando tendencia` y `✓ Análisis enviado a Ubidots`.
+
+5. En el dashboard de Ubidots, confirmar que la variable `recomendacion-ia` se actualizó con el texto de análisis generado por Gemini.
+
+**Resultado esperado:** Al activar el botón en Ubidots, el módulo consulta los últimos 20 registros de SQLite, obtiene una recomendación coherente de Gemini sobre el estado de la calidad del aire en la Sabana Centro, y la publica correctamente en el dashboard global en menos de 15 segundos.
 
 ---
  
