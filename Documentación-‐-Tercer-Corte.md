@@ -527,6 +527,8 @@ Asimismo, el procesamiento continuo en tiempo real permite evaluar constantement
 
 <img width="1279" height="946" alt="Plan de Negocio IoT" src="https://github.com/user-attachments/assets/b61e2fe4-f0a5-432b-898a-08024e339d32" />
 
+**Fig. 4.** Lienzo del modelo de negocio (Business Model Canvas) para el sistema de monitoreo de calidad del aire y soporte energético. Se detallan los nueve módulos estratégicos que estructuran la viabilidad del proyecto, incluyendo los segmentos de clientes enfocados en el sector industrial y gubernamental, la propuesta de valor basada en autonomía energética y analítica de datos en tiempo real, y los canales de distribución digital y física. Desarrollado por J. Aguirre, B. Presiga y J. Campos.
+
 El modelo de negocio se estructura bajo el marco Canvas, pensado para llevar el sistema de un prototipo académico a un producto comercialmente viable.
 
 Podemos decir que, el sistema está dirigido principalmente a alcaldías municipales, complejos industriales y centros con poblaciones vulnerables como colegios y hospitales, su propuesta de valor se centra en ofrecer monitoreo continuo de calidad del aire con autonomía energética, visualización en tiempo real e histórica, y análisis periódicos de la evolución ambiental en la zona.
