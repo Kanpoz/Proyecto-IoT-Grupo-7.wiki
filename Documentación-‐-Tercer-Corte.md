@@ -543,7 +543,7 @@ En el desarrollo del proyecto se realizaron diferentes procesos de validación c
 
 Adicionalmente, se realizaron pruebas de conectividad del módulo WiFi del ESP32, asegurando la transmisión continua de datos hacia la plataforma de monitoreo. De la misma forma, se validó la lógica de activación de alarmas, verificando que los umbrales definidos generen respuestas correctas en tiempo real, esto permitiendo confirmar que el sistema cumple con su objetivo principal de monitoreo y alerta "in situ".
 
-De la misma forma, (...) .
+De la misma forma, se realizaron pruebas en la parte de gateway como lo son, pruebas de conexión y envíos de datos, implementación de protocolos y nuevas herramientas seleccionadas con el propósito de cumplir de forma total requerimientos y restricciones de esta.
 
 Finalmente, se realizaron pruebas integrales del sistema, validando la correcta interacción entre todos los componentes: sensores, microcontrolador, comunicación y visualización de datos enviados.
  
