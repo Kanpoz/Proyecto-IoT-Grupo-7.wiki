@@ -111,7 +111,7 @@ De esta forma se nos presenta una tabla cuantitativa de los riegos de la contami
  
 ### Corte 2 — Normativa extendida para variables meteorológicas y gas
 
-En este corte se incorporaron tres variables adicionales con umbrales documentados: temperatura, humedad relativa y presión atmosférica. Al no ser contaminantes criterio del IBOCA ni de la Resolución 2254, sus rangos provienen de normativa técnica internacional y datos climatológicos locales.
+En este corte se incorporaron tres variables adicionales con umbrales documentados: temperatura, humedad relativa y presión atmosférica, en estos sus rangos provienen de normativa técnica internacional y datos climatológicos locales como lo son de la siguiente manera:
 
 - **Temperatura (17–27 °C) y Humedad relativa (30–70 %):** basados en el Real Decreto 486/1997 de España (NTP 501), usado como referencia técnica internacional ante la ausencia de norma colombiana equivalente para ambientes exteriores.
 - **Presión atmosférica (748–756 hPa):** derivada de registros históricos de la OGA-UNAL e IDEAM para la Sabana de Bogotá (promedio 751,9 hPa), con un margen de ±3–4 hPa para detectar eventos extremos o fallos del BMP280.
@@ -142,7 +142,7 @@ Aunque el PMS5003 reporta PM10, no se usa como variable de alerta. Kaur & Kelly 
  
 ### Corte 2 — Umbrales extendidos y gas en ppm
 
-Se incorporaron tres nuevas variables importantes para la lógica de alerta y se actualizó la medición del gas de voltaje a concentración real en ppm. La tabla resume todos los umbrales activos del sistema:
+Se incorporaron tres nuevas variables importantes para la lógica de alerta y se actualizó la medición del gas de voltaje a concentración real en ppm. La tabla sobre todos estas implementaciones de umbrales activos del sistema es:
 
 | Variable | Umbral | Fuente |
 |---|---|---|
@@ -288,11 +288,11 @@ dentro del área de cobertura de la red local.
  
 ### 1) Arquitectura del Servidor Web Embebido
 
-El servidor web embebido constituye el núcleo de la interfaz de usuario remota del sistema. A diferencia de las arquitecturas web convencionales, este servidor opera íntegramente dentro del microcontrolador ESP32, compartiendo sus 520 KB de SRAM y su procesador de doble núcleo con las tareas de medición, control de actuadores y conectividad Wi-Fi.
+El servidor web embebido constituye el núcleo de la interfaz de usuario remota del sistema, donde a diferencia de las arquitecturas web convencionales este servidor opera dentro del microcontrolador ESP32, compartiendo sus 520 KB de SRAM y su procesador de doble núcleo con las tareas de medición, control de actuadores y conectividad Wi-Fi.
 
-#### Modelo de operación: servidor asíncrono no bloqueante
+#### Modelo de operación: servidor asíncrono
 
-La librería seleccionada es **ESPAsyncWebServer** junto con **AsyncTCP** como capa de transporte. Este modelo de E/S orientado a eventos es fundamental para el sistema: en un servidor síncrono, el hilo quedaría bloqueado esperando cada request, prolongando los ciclos de medición y comprometiendo la respuesta de la alarma. Con el modelo asíncrono, las conexiones son gestionadas por la tarea interna `async_tcp` mediante callbacks, permitiendo atender múltiples clientes simultáneos sin degradar el ciclo de medición de 2 segundos.
+La librería seleccionada es **ESPAsyncWebServer** junto con **AsyncTCP** como capa de transporte donde, este modelo orientado a eventos es fundamental para el sistema dado que en un servidor síncrono, el hilo quedaría bloqueado esperando cada request, lo que nos prolongaría los ciclos de medición lo que compromete la respuesta de la alarma. En cambio, con el modelo asíncrono las conexiones son gestionadas por la tarea interna `async_tcp` mediante callbacks, permitiendo atender instancias simultaneas sin degradar el ciclo de medición de 2 segundos.
 
 #### Endpoints y actualización en tiempo real
 
@@ -307,18 +307,16 @@ El servidor define siete rutas HTTP trazables a los requerimientos del sistema:
 | `POST` | `/alarm/off` | Silencia la alarma física |
 | `POST` | `/alarm/enable` | Re-habilita la vigilancia de alarma |
 
-La actualización en tiempo real se implementa mediante **polling periódico**: el navegador ejecuta `fetch('/data')` cada 2 segundos, alineado con el ciclo de medición. Se descartó Server-Sent Events por una condición de carrera en `AsyncEventSource` que corrompía el heap y activaba el Task Watchdog Timer, reiniciando el sistema.
-
-El HTML del dashboard (~8 KB) se almacena en **PROGMEM** y se transmite con `request->send_P()`, evitando copias al heap y la consecuente fragmentación de memoria dinámica.
+La actualización en tiempo real se implementa mediante **polling periódico** donde el navegador ejecuta `fetch('/data')` cada 2 segundos, alineado con el ciclo de medición. Se descartó Server-Sent Events por una condición de carrera en `AsyncEventSource` que corrompía el heap y activaba el Task Watchdog Timer, reiniciando el sistema.
 
 #### Sistema de autenticación
 
-El acceso al tablero se protege con un sistema propio sobre HTTP (HTTPS es inviable por el consumo de ~50 KB adicionales de RAM que requiere mbedTLS). Las decisiones de seguridad implementadas son:
+El acceso al tablero se protege con un sistema propio sobre HTTP (HTTPS es inviable por el consumo de ~50 KB adicionales de RAM), donde las decisiones de seguridad implementadas fueron:
 
-- **Tokens con TRNG hardware:** al autenticarse, se genera un token de 16 caracteres hexadecimales con `esp_random()`, obteniendo entropía del ruido térmico interno del ESP32.
+- **Tokens con TRNG hardware:** al autenticarse, se genera un token de 16 caracteres hexadecimales.
 - **Comparación en tiempo constante:** la función `safeCompare()` previene timing attacks iterando siempre hasta el final del string, independientemente de dónde se detecte la diferencia.
-- **Protección contra fuerza bruta:** bloqueo de cuenta durante 5 minutos tras 5 intentos fallidos, con mensaje de error idéntico para usuario inexistente y contraseña incorrecta.
-- **Cookie HttpOnly:** el token es inaccesible desde JavaScript, protegiéndolo de ataques XSS, con expiración a los 30 minutos de inactividad.
+- **Protección contra fuerza bruta:** bloqueo de cuenta durante 5 minutos tras 5 intentos fallidos, con mensaje de error idéntico para usuario no encontrado y contraseña incorrecta.
+- **Cookie HttpOnly:** el token es inaccesible desde JavaScript, protegiéndolo de ataques.
 
 Para ver los criterios de diseño completos y el análisis de cada decisión arquitectural, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
