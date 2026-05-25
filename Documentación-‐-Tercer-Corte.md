@@ -387,9 +387,9 @@ lógica de sincronización entre hilos y los criterios de diseño aplicados, con
 ---
  
 #### 2) Diagramas UML de la solución
-**Nota: abrir en otra pestaña para visualizar de manera efectiva.**
+**Nota: abrir en otra pestaña para visualizar de manera efectiva o descargarlo.**
 
-<img width="3370" height="1500" alt="UML_Corte3" src="https://github.com/user-attachments/assets/71d8757a-58f3-43eb-b54b-1585c4d7e54a" />
+![UML_Corte3.drawio](https://github.com/user-attachments/files/28202017/UML_Corte3.drawio)
 
 **Fig. 2.** Diagrama de actividades UML del sistema distribuido en nueve carriles: Sensor de Gas, Sensor Meteorológico, Sensor PM, Hilo Cero (núcleo 0), Sistema de Alertas, Hilo Uno (núcleo 1), Dispositivo Final, Gateway (Raspberry Pi) y SQLite/Ubidots.
 
