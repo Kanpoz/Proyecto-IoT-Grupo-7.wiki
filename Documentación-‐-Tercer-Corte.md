@@ -117,7 +117,7 @@ En este corte se incorporaron tres variables adicionales con umbrales documentad
 - **Presión atmosférica (748–756 hPa):** derivada de registros históricos de la OGA-UNAL e IDEAM para la Sabana de Bogotá (promedio 751,9 hPa), con un margen de ±3–4 hPa para detectar eventos extremos o fallos del BMP280.
 - **Gas MQ-135 (200 ppm):** basado en el NIOSH REL TWA para n-Propanol (CAS 71-23-8), compuesto de referencia de la curva "Alcohol" del datasheet del sensor.
 
-Para ver la normativa completa con sus fuentes, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
+Para ver la normativa completa con sus fuentes, visita: [Documentación - Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
@@ -153,7 +153,7 @@ Se incorporaron tres nuevas variables importantes para la lógica de alerta y se
 | Presión atmosférica | < 748 hPa o > 756 hPa | OGA-UNAL / IDEAM |
 | PM10 | Solo informativo | Kaur & Kelly (2023) |
 
-Para ver el detalle completo de cada umbral y su justificación normativa, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) para que sea presente.
+Para ver el detalle completo de cada umbral y su justificación normativa, visita: [Documentación - Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) para que sea presente.
  
 ---
  
@@ -365,7 +365,7 @@ El acceso al tablero se protege con un sistema propio sobre HTTP (HTTPS es invia
 - **Protección contra fuerza bruta:** bloqueo de cuenta durante 5 minutos tras 5 intentos fallidos, con mensaje de error idéntico para usuario no encontrado y contraseña incorrecta.
 - **Cookie HttpOnly:** el token es inaccesible desde JavaScript, protegiéndolo de ataques.
 
-Para ver los criterios de diseño completos y el análisis de cada decisión arquitectural, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
+Para ver los criterios de diseño completos y el análisis de cada decisión arquitectural, visita: [Documentación - Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
@@ -457,7 +457,7 @@ En el **Gateway (Raspberry Pi)**, los datos recibidos se almacenan en SQLite y s
 
 De forma asíncrona, el **Hilo Uno** sigue atendiendo peticiones HTTP del **Dispositivo Final** mediante el mismo flujo del corte anterior: MutexRead, generación de HTML y respuesta al cliente.
 
-Para una descripción detallada de cada componente, consultar en el link: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) en **Sección C - Arquitectura Propuesta y Desarrollo Teórico Modular**.
+Para una descripción detallada de cada componente, consultar en el link:[Documentación - Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) en **Sección C - Arquitectura Propuesta y Desarrollo Teórico Modular**.
  
 ---
  
@@ -509,7 +509,7 @@ En ausencia de TLS (inviable por los ~50 KB adicionales de RAM que requiere mbed
 - **Comparación en tiempo constante** (WSTG-CRYPST-04): `safeCompare()` previene timing attacks en la verificación de contraseñas.
 - **Sin enumeración de usuarios** (WSTG-IDNT-04): mensaje de error idéntico para usuario inexistente y contraseña incorrecta.
 
-Para ver los estándares de ingeniería de datos y el análisis completo, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
+Para ver los estándares de ingeniería de datos y el análisis completo, visita: [Documentación - Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
