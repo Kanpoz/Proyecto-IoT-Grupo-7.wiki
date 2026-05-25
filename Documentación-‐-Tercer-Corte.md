@@ -159,14 +159,14 @@ Para ver el detalle completo de cada umbral y su justificación normativa, visit
  
 ### C. Arquitectura propuesta y desarrollo teórico modular
  
- 
-El sistema de monitoreo de calidad del aire se estructura en cuatro módulos funcionales
+El sistema de monitoreo de calidad del aire se estructura en cinco módulos funcionales
 claramente diferenciados: el **Módulo de Percepción**, el **Módulo de Computación**,
-el **Módulo de Actuadores** y el **Módulo de Dispositivos Finales**. Esta arquitectura
-concurrente se ilustra en el diagrama de bloques detallado (Sección 2.5). Cada módulo
-cumple un rol específico en un flujo de datos diseñado para operar en tiempo real
-mediante multitarea, yendo desde la captura de señales ambientales hasta la
-visualización en un tablero de control web local.
+el **Módulo de Gateway Local**, el **Módulo de Actuadores** y el **Módulo de
+Dispositivos Finales**. Esta arquitectura concurrente se ilustra en el diagrama de
+bloques detallado (Sección 2.5). Cada módulo cumple un rol específico en un flujo de
+datos diseñado para operar en tiempo real mediante multitarea, yendo desde la captura
+de señales ambientales hasta la visualización y análisis inteligente de los datos tanto
+en un tablero de control local como en la nube.
  
 ---
  
@@ -189,6 +189,7 @@ una dimensión distinta de la calidad del aire y la meteorología:
   los pines GPIO del microcontrolador. El DHT11 provee la humedad relativa (%), dato
   crítico para corregir el efecto higroscópico en el PMS5003. El MQ-135 detecta gases
   tóxicos (NH₃, Alcohol, CO₂).
+ 
 ---
  
 ### 2. Módulo de Computación (ESP32 y Arquitectura de Hilos)
@@ -196,8 +197,8 @@ una dimensión distinta de la calidad del aire y la meteorología:
 El núcleo del sistema es el microcontrolador **ESP32**, el cual gestiona la complejidad
 de los sensores, algoritmos y conectividad mediante un sistema operativo en tiempo real
 (**FreeRTOS**). Para garantizar que las tareas críticas de medición no se vean
-interrumpidas por la latencia de la red Wi-Fi o las peticiones web, la lógica interna
-se divide en dos hilos de ejecución concurrentes y asíncronos:
+interrumpidas por la latencia de la red Wi-Fi, las peticiones web o la comunicación
+MQTT, la lógica interna se divide en dos hilos de ejecución concurrentes y asíncronos:
  
 #### A. Hilo 1 — Medición y Control Local
  
@@ -224,35 +225,75 @@ para PM2.5 según el IBOCA). Si se supera un umbral, este hilo toma control dire
 inmediato del **Módulo de Actuadores** (LCD, LED, Buzzer) para generar la alerta
 física, sin depender de la red.
  
-#### B. Hilo 2 — Comunicación y Servidor Web
+#### B. Hilo 2 — Comunicación, MQTT y Servidor Web
  
 Este hilo opera de forma **asíncrona** al hilo de medición y gestiona toda la
-interacción con la red Wi-Fi. Ejecuta la **Lógica de Comunicación**, que incluye
-mantener la conexión a la WLAN y correr un servidor web embebido. Su función principal
-es atender las peticiones HTTP entrantes y servir el tablero de control (*Dashboard*)
-web con los datos actualizados a los dispositivos finales conectados.
+interacción con la red Wi-Fi y el sistema de mensajería MQTT. Ejecuta la
+**Lógica de Comunicación**, la cual incluye:
+ 
+- Mantener la conexión a la WLAN.
+- Mantener la conexión persistente con el broker MQTT local.
+- Publicar los datos procesados hacia el broker MQTT.
+- Recibir mensajes o configuraciones provenientes del broker local.
+- Ejecutar el servidor web embebido del ESP32.
+ 
+Su función principal es actuar como puente de comunicación entre el ESP32 y el
+**Módulo de Gateway Local**, permitiendo tanto el envío de telemetría como la
+visualización en tiempo real mediante el tablero de control web (*Dashboard*).
  
 #### C. Sincronización de Hilos mediante Mutex
  
 Debido a que el Hilo 1 genera datos actualizados y el Hilo 2 necesita leer esos mismos
-datos para mostrarlos en la web, existe un riesgo de **condición de carrera** (*race
-condition*): leer un dato mientras está siendo escrito puede resultar en valores
-corruptos.
+datos para transmitirlos y mostrarlos en la web, existe un riesgo de
+**condición de carrera** (*race condition*): leer un dato mientras está siendo escrito
+puede resultar en valores corruptos.
  
 Para solucionar esto, el sistema implementa un mecanismo de sincronización basado en un
 **Mutex** (*Mutual Exclusion object*). El flujo es el siguiente:
  
 1. Cuando el Hilo 1 termina de procesar los datos, **toma** el Mutex, escribe los
    nuevos valores en las variables compartidas y **suelta** el Mutex de inmediato.
-2. Cuando el Hilo 2 necesita responder a una petición web, espera a que el Mutex esté
-   libre, lo **toma** para leer los datos de forma segura y lo **suelta**
-   inmediatamente.
+2. Cuando el Hilo 2 necesita publicar datos al broker MQTT o responder a una petición
+   web, espera a que el Mutex esté libre, lo **toma** para leer los datos de forma
+   segura y lo **suelta** inmediatamente.
+ 
 Este patrón de *snapshot* garantiza la integridad de la información en todo momento,
 sin que ninguno de los dos hilos bloquee al otro durante más de microsegundos.
  
 ---
  
-### 3. Módulo de Actuadores
+### 3. Módulo de Gateway Local (Raspberry Pi)
+ 
+Este módulo actúa como una capa intermedia de procesamiento, almacenamiento y conexión
+inteligente entre el ESP32 y los servicios externos en la nube. Está implementado sobre
+una **Raspberry Pi**, la cual opera como gateway local del sistema IoT.
+ 
+Sus funciones principales son:
+ 
+- **Broker MQTT Local:** Ejecuta un broker MQTT (por ejemplo, Mosquitto) que recibe los
+  datos publicados por el ESP32 y administra la comunicación desacoplada entre los
+  dispositivos del sistema.
+ 
+- **Almacenamiento en SQLite:** Guarda de manera persistente las mediciones ambientales
+  en una base de datos SQLite local. Esto permite mantener históricos de datos incluso
+  cuando no existe conexión a internet.
+ 
+- **Procesamiento y Recomendaciones Inteligentes:** Realiza consultas a la API de
+  Gemini utilizando los datos recolectados, con el objetivo de generar recomendaciones,
+  alertas interpretativas o análisis relacionados con la calidad del aire y las
+  condiciones ambientales.
+ 
+- **Integración con Servicios Externos:** Puede reenviar información hacia plataformas
+  IoT en la nube, como Ubidots, permitiendo sincronización remota y acceso global a los
+  datos.
+ 
+Este enfoque desacopla las tareas pesadas del ESP32, permitiendo que el microcontrolador
+se concentre en la adquisición en tiempo real mientras la Raspberry Pi asume funciones
+de persistencia, inteligencia y conectividad avanzada.
+ 
+---
+ 
+### 4. Módulo de Actuadores
  
 Este módulo materializa la respuesta física inmediata del sistema en el lugar de la
 medición. Está compuesto por tres elementos de salida controlados directamente por la
@@ -265,27 +306,33 @@ medición. Está compuesto por tres elementos de salida controlados directamente
   digitales (pines GPIO). Se activan de forma intermitente durante los ciclos de alarma
   para garantizar la notificación incluso cuando el operador no tiene línea de visión
   directa con el LCD.
+ 
 ---
  
-### 4. Módulo de Dispositivos Finales
+### 5. Módulo de Dispositivos Finales
  
-Este módulo representa la interfaz de usuario extendida y permite el monitoreo remoto
-dentro del área de cobertura de la red local.
+Este módulo representa la interfaz de usuario extendida y permite el monitoreo tanto en
+la red local como de forma remota a través de internet.
  
 - **Conectividad Wi-Fi:** El ESP32 utiliza su pila Wi-Fi integrada para actuar como
   estación (**STA**) conectada a la WLAN de la zona. Esto le asigna una dirección IP
   dentro de la red local y habilita la comunicación TCP/IP con los demás dispositivos
   conectados.
-- **Teléfonos y Computadores — Dashboard Web:** Cualquier dispositivo final
-  (smartphone, tablet, laptop) conectado a la misma red local (LAN) que el ESP32 puede
-  acceder al sistema. Al ingresar la dirección IP del ESP32 en un navegador web, el
-  **Hilo 2** sirve una página HTML dinámica que funciona como tablero de control. Este
-  tablero muestra en tiempo real los datos procesados, el estado de la alarma y los
-  indicadores de calidad del aire, permitiendo a las autoridades monitorear la situación
-  sin necesidad de estar físicamente frente al dispositivo de medición.
-
----
  
+- **Teléfonos y Computadores — Dashboard Web y Plataforma Cloud:** Los dispositivos
+  finales (smartphones, tablets y laptops) pueden acceder al sistema de dos formas:
+  
+  1. **Dashboard Web Local:** Si están conectados a la misma red local (LAN), pueden
+     ingresar la dirección IP del ESP32 desde un navegador web para visualizar el
+     tablero de control servido por el **Hilo 2**, mostrando datos en tiempo real,
+     estado de alarmas e indicadores de calidad del aire.
+  
+  2. **Dashboard Global en Ubidots:** Si cuentan con acceso a internet, también pueden
+     acceder de forma remota al tablero global alojado en Ubidots, permitiendo el
+     monitoreo desde cualquier ubicación geográfica y facilitando la supervisión remota
+     por parte de autoridades o usuarios autorizados.
+ 
+--- 
 ### 1) Arquitectura del Servidor Web Embebido
 
 El servidor web embebido constituye el núcleo de la interfaz de usuario remota del sistema, donde a diferencia de las arquitecturas web convencionales este servidor opera dentro del microcontrolador ESP32, compartiendo sus 520 KB de SRAM y su procesador de doble núcleo con las tareas de medición, control de actuadores y conectividad Wi-Fi.
