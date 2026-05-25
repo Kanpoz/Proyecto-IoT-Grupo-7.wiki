@@ -711,8 +711,8 @@ __Juan José Campos:__
 
 
 __Julián Aguirre:__ 
-* Realización de actualizaciones de Código.
+* implementación de la conexión con Ubidots y la generación de recomendaciones mediante una API de IA.
 * Edición del video.
-* Investigación sobre el tratamiento de datos del MQ135.
+* Investigación sobre la API de Gemini.
 * Diagrama de bloques.
 * Documentación en general.
