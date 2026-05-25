@@ -140,39 +140,20 @@ En la primera entrega, el sensor MQ-135 operaba como indicador cualitativo de pr
  
 Aunque el PMS5003 reporta PM10, no se usa como variable de alerta. Kaur & Kelly (2023) [8] evaluaron el desempeño del sensor en entorno vial real y encontraron baja linealidad y sesgo significativo (R² = 0,630) frente a instrumentos de referencia. Esto se debe al diseño óptico del sensor, que no controla adecuadamente el paso de partículas gruesas por el rayo láser. Por ello, PM10 se reporta únicamente como dato informativo en la pantalla LCD y en el tablero de control web.
  
-**Corte 2 — Umbrales extendidos y gas en ppm (nuevo)**
- 
-En esta entrega se incorporaron tres nuevas variables a la lógica de alerta y se actualizó la medición del gas de voltaje a concentración real en ppm. La tabla a continuación resume todos los umbrales activos del sistema:
- 
-Variable | Umbral | Fuente
--- | -- | --
-PM2.5 corregido | $> 35,5$ µg/m³ | IBOCA — Res. 02840/2023 [2]
-Gas (n-Propanol) | $> 200$ ppm | NIOSH REL TWA — CDC [6]
-Temperatura | $< 17$ °C o $> 27$ °C | RD 486/1997 / NTP 501 [3]
-Humedad relativa | $< 30$ % o $> 70$ % | RD 486/1997 / NTP 501 [3]
-Presión atmosférica | $< 748$ hPa o $> 756$ hPa | OGA-UNAL / IDEAM [5]
-PM10 | Solo informativo | Kaur & Kelly (2023) [8]
- 
-**Gas (MQ-135) — Corte 2: umbral en ppm de n-Propanol (200 ppm)**
- 
-La principal mejora respecto al corte 1 es la conversión de la señal analógica del MQ-135 a una concentración real en ppm de n-Propanol (CAS 71-23-8), usando la curva de sensibilidad del datasheet mediante regresión potencial [9]:
- 
-`Rs  = RL × (Vcc − Vout) / Vout
-ppm = 102,2 × (Rs_corr / Ro)^(−2,473)`
- 
-Donde Rs_corr es la resistencia corregida por temperatura y humedad según Akhtar et al. (2018) [10], y Ro es la resistencia en aire limpio obtenida por calibración. El umbral de 200 ppm corresponde al NIOSH REL TWA para n-Propanol [6]: el límite de exposición recomendado para una jornada de 10 horas, a partir del cual se documentan efectos sobre el sistema respiratorio, ocular y nervioso central.
- 
-**Temperatura — Umbral: 17–27 °C**
- 
-Basado en el RD 486/1997 [3], Anexo III, que establece que la temperatura en locales de trabajo sedentario debe estar entre 17 °C y 27 °C. Este rango es coherente con las condiciones habituales de la Sabana de Bogotá (7–19 °C promedio), donde temperaturas por encima de 25–27 °C son inusuales y pueden correlacionarse con condiciones de inversión térmica que agravan la dispersión de contaminantes. Se usa como referencia técnica internacional dado que no existe norma colombiana equivalente con valores numéricos específicos para ambientes exteriores de monitoreo.
- 
-**Humedad Relativa — Umbral: 30–70 %**
- 
-También derivado del RD 486/1997 [3] vía NTP 501. Por debajo del 30 %, el aire seco favorece la acumulación de cargas electrostáticas que pueden dañar los componentes del sistema (riesgo ESD) y resecar las mucosas. Por encima del 70 %, se potencia el efecto higroscópico del PMS5003 (error de hasta 20 % en PM2.5 sin corrección), aumenta el riesgo de corrosión en la electrónica y favorece el crecimiento de moho en el entorno.
- 
-Presión Atmosférica — Umbral: 748–756 hPa
- 
-La Sabana de Bogotá registra una presión promedio de 751,9 hPa con variación anual entre 751,1 hPa (diciembre) y 752,1 hPa (agosto), según datos de la OGA-UNAL [5]. El rango 748–756 hPa añade un margen de ±3 a ±4 hPa sobre ese rango histórico. Valores fuera de este intervalo en periodos cortos sugieren eventos atmosféricos extremos (tormentas, frentes fríos) o fallos de calibración del BMP280, en cuyo caso el dato de presión podría contaminar el cálculo de otras variables contextuales.
+### Corte 2 — Umbrales extendidos y gas en ppm
+
+Se incorporaron tres nuevas variables importantes para la lógica de alerta y se actualizó la medición del gas de voltaje a concentración real en ppm. La tabla resume todos los umbrales activos del sistema:
+
+| Variable | Umbral | Fuente |
+|---|---|---|
+| PM2.5 corregido | > 35,5 µg/m³ | IBOCA — Res. 02840/2023 |
+| Gas (n-Propanol) | > 200 ppm | NIOSH REL TWA — CDC |
+| Temperatura | < 17 °C o > 27 °C | RD 486/1997 / NTP 501 |
+| Humedad relativa | < 30 % o > 70 % | RD 486/1997 / NTP 501 |
+| Presión atmosférica | < 748 hPa o > 756 hPa | OGA-UNAL / IDEAM |
+| PM10 | Solo informativo | Kaur & Kelly (2023) |
+
+Para ver el detalle completo de cada umbral y su justificación normativa, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) para que sea presente.
  
 ---
  
@@ -302,70 +283,45 @@ dentro del área de cobertura de la red local.
   tablero muestra en tiempo real los datos procesados, el estado de la alarma y los
   indicadores de calidad del aire, permitiendo a las autoridades monitorear la situación
   sin necesidad de estar físicamente frente al dispositivo de medición.
+
+-**Dashboard Global:** info.
 ---
  
 ### 1) Arquitectura del Servidor Web Embebido
- 
-El servidor web embebido constituye el núcleo de la interfaz de usuario remota del sistema. A diferencia de las arquitecturas web convencionales —donde el servidor y el cliente son máquinas separadas con recursos ilimitados— este servidor opera íntegramente dentro del microcontrolador ESP32, compartiendo sus 520 KB de SRAM y su procesador de doble núcleo con las tareas de medición de sensores, control de actuadores y conectividad Wi-Fi. Esta restricción de recursos define las decisiones de diseño más importantes del módulo.
- 
+
+El servidor web embebido constituye el núcleo de la interfaz de usuario remota del sistema. A diferencia de las arquitecturas web convencionales, este servidor opera íntegramente dentro del microcontrolador ESP32, compartiendo sus 520 KB de SRAM y su procesador de doble núcleo con las tareas de medición, control de actuadores y conectividad Wi-Fi.
+
 #### Modelo de operación: servidor asíncrono no bloqueante
- 
-La librería seleccionada para implementar el servidor es **ESPAsyncWebServer** junto con **AsyncTCP** como capa de transporte TCP. Este par de librerías implementa un modelo de E/S orientado a eventos, en contraposición al modelo síncrono de `WebServer.h` estándar de Arduino. La diferencia es fundamental para este sistema:
- 
-En un servidor **síncrono**, el hilo de ejecución queda bloqueado esperando a que cada request se complete antes de atender el siguiente. Dado que el ESP32 también debe leer sensores cada 2 segundos y controlar actuadores físicos, un bloqueo de red prolongaría los ciclos de medición, comprometiendo la respuesta de la alarma in situ.
- 
-En el modelo **asíncrono** de ESPAsyncWebServer, las conexiones entrantes son gestionadas por la tarea interna `async_tcp`, anclada al núcleo 1 de la CPU. Esta tarea opera completamente mediante callbacks: cuando llega un request HTTP, se invoca el handler correspondiente y retorna de inmediato, sin esperar a que la respuesta se transmita. La transmisión de datos ocurre en segundo plano, gestionada por la pila TCP/IP de lwIP. Esto permite que el ESP32 atienda múltiples clientes simultáneos —por ejemplo, dos navegadores conectados al mismo tiempo— sin degradar ni la respuesta de red ni el ciclo de medición.
- 
-#### Requerimientos funcionales del servidor
- 
-A partir del enunciado del reto y de las restricciones de diseño identificadas, se definieron los siguientes requerimientos mínimos para el módulo del servidor web:
- 
-| # | Requerimiento |
-|---|---|
-| R1 | Servir un tablero de control (*dashboard*) accesible desde un navegador web en PC o celular |
-| R2 | Mostrar el valor actual de todas las variables ambientales monitoreadas |
-| R3 | Mostrar un histórico reciente de las variables físicas de interés |
-| R4 | Emitir notificaciones visuales ante cualquier eventualidad o alerta activa |
-| R5 | Permitir desactivar la alarma física desde el tablero |
-| R6 | Restringir el acceso al tablero exclusivamente a dispositivos autorizados |
-| R7 | Operar dentro de la WLAN ofrecida por la alcaldía (modo estación Wi-Fi) |
-| R8 | No utilizar MQTT ni servicios externos de mensajería |
- 
-#### Endpoints del servidor y su correspondencia con los requerimientos
- 
-El servidor define siete rutas HTTP, cada una con un propósito específico y trazable a los requerimientos anteriores:
- 
-| Método | Ruta | Handler | Requerimiento |
-|--------|------|---------|---------------|
-| `GET` | `/` | `handleDashboard` | R1, R2, R4 — Sirve el dashboard HTML o redirige al login |
-| `GET` | `/login` | `handleLoginPage` | R6 — Formulario de autenticación |
-| `POST` | `/login` | `handleLoginPost` | R6 — Validación de credenciales y creación de sesión |
-| `GET` | `/data` | `handleData` | R2 — JSON con la lectura más reciente (polling cada 2 s) |
-| `GET` | `/history` | `handleHistory` | R3 — JSON con las últimas 50 lecturas históricas |
-| `POST` | `/alarm/off` | `handleAlarmOff` | R5 — Silencia la alarma física sin reactivación automática |
-| `POST` | `/alarm/enable` | `handleAlarmEnable` | R5 — Re-habilita la vigilancia de alarma |
- 
-#### Actualización de datos en tiempo real: polling HTTP
- 
-Para satisfacer el requerimiento R2 de visualización en tiempo real, el dashboard implementa una estrategia de **polling periódico**: el JavaScript del navegador ejecuta `fetch('/data')` cada 2 segundos mediante `setInterval`, parsea el JSON de respuesta y actualiza el DOM de la página sin recarga. El intervalo de 2 segundos se alinea deliberadamente con el ciclo de medición de `measurementTask`, de modo que cada poll coincide con una nueva lectura disponible.
- 
-Este enfoque fue seleccionado sobre la alternativa de **Server-Sent Events (SSE)**, que inicialmente fue implementada pero descartada tras análisis de estabilidad. El problema con SSE en este contexto es que `AsyncEventSource::send()` itera sobre la lista interna de clientes conectados y escribe en cada socket, mientras que la tarea `async_tcp` modifica simultáneamente esa misma lista al gestionar nuevas conexiones o desconexiones. Esta condición de carrera no está protegida por un mutex en la librería, lo que producía corrupción de heap y activaba el Task Watchdog Timer (WDT), reiniciando el sistema. El polling HTTP, al ser stateless por naturaleza, elimina completamente este problema: cada request es una transacción independiente y cerrada, sin estado compartido entre la tarea de medición y la capa TCP.
- 
-#### Almacenamiento del HTML: PROGMEM
- 
-Las páginas HTML del login y el dashboard se almacenan como literales de cadena en la sección **PROGMEM** (memoria Flash) del ESP32, declaradas con el calificador `const char HTML[] PROGMEM`. Esta decisión responde a una restricción de recursos crítica: el ESP32 dispone de 4 MB de Flash pero solo ~300 KB de SRAM libre para el usuario. Un HTML de dashboard con gráficas (Chart.js), estilos y lógica JavaScript ocupa aproximadamente 8 KB; almacenarlo en RAM estática consumiría casi el 3% de la memoria disponible, que en un sistema con múltiples tareas activas es significativo. La transmisión desde PROGMEM se realiza con `request->send_P()`, que lee directamente desde Flash sin copiar al heap, evitando la fragmentación de memoria dinámica.
- 
-#### Sistema de autenticación: formulario HTML con tokens de sesión
- 
-El acceso al tablero se protege mediante un sistema de autenticación propio, diseñado para operar sobre HTTP sin requerir TLS. Esta decisión está justificada por la inviabilidad técnica de HTTPS en este contexto: la pila TLS (mbedTLS) requiere aproximadamente 50 KB de RAM adicional para buffers de handshake y certificados, un consumo incompatible con el presupuesto de memoria del sistema. Se documentan las siguientes decisiones de diseño de seguridad:
- 
-**Generación de tokens con TRNG hardware.** Al autenticarse correctamente, el servidor genera un token de sesión de 16 caracteres hexadecimales mediante `esp_random()`, que accede al True Random Number Generator (TRNG) hardware del ESP32. Este generador obtiene entropía del ruido térmico del circuito analógico interno cuando el radio Wi-Fi está activo, produciendo valores genuinamente impredecibles a diferencia de los PRNG determinísticos de software.
- 
-**Comparación en tiempo constante.** La verificación de contraseñas utiliza `safeCompare()`, una función que compara los strings sin cortocircuito: aunque detecte una diferencia en el primer carácter, continúa iterando hasta el final. Esto previene los *timing attacks*, en los que un atacante podría inferir cuántos caracteres son correctos midiendo el tiempo de respuesta.
- 
-**Protección contra fuerza bruta.** Cada cuenta mantiene un contador de intentos fallidos independiente. Tras 5 intentos fallidos, la cuenta se bloquea durante 5 minutos. El mensaje de error es idéntico para usuario inexistente y contraseña incorrecta, evitando la enumeración de usuarios válidos.
- 
-**Cookie HttpOnly.** El token de sesión se envía al navegador como cookie con el atributo `HttpOnly`, que lo hace inaccesible desde JavaScript, protegiéndolo de ataques XSS. La cookie expira a los 30 minutos de inactividad.
+
+La librería seleccionada es **ESPAsyncWebServer** junto con **AsyncTCP** como capa de transporte. Este modelo de E/S orientado a eventos es fundamental para el sistema: en un servidor síncrono, el hilo quedaría bloqueado esperando cada request, prolongando los ciclos de medición y comprometiendo la respuesta de la alarma. Con el modelo asíncrono, las conexiones son gestionadas por la tarea interna `async_tcp` mediante callbacks, permitiendo atender múltiples clientes simultáneos sin degradar el ciclo de medición de 2 segundos.
+
+#### Endpoints y actualización en tiempo real
+
+El servidor define siete rutas HTTP trazables a los requerimientos del sistema:
+
+| Método | Ruta | Función |
+|---|---|---|
+| `GET` | `/` | Dashboard HTML o redirección al login |
+| `GET/POST` | `/login` | Formulario y validación de credenciales |
+| `GET` | `/data` | JSON con la lectura más reciente |
+| `GET` | `/history` | JSON con las últimas 50 lecturas históricas |
+| `POST` | `/alarm/off` | Silencia la alarma física |
+| `POST` | `/alarm/enable` | Re-habilita la vigilancia de alarma |
+
+La actualización en tiempo real se implementa mediante **polling periódico**: el navegador ejecuta `fetch('/data')` cada 2 segundos, alineado con el ciclo de medición. Se descartó Server-Sent Events por una condición de carrera en `AsyncEventSource` que corrompía el heap y activaba el Task Watchdog Timer, reiniciando el sistema.
+
+El HTML del dashboard (~8 KB) se almacena en **PROGMEM** y se transmite con `request->send_P()`, evitando copias al heap y la consecuente fragmentación de memoria dinámica.
+
+#### Sistema de autenticación
+
+El acceso al tablero se protege con un sistema propio sobre HTTP (HTTPS es inviable por el consumo de ~50 KB adicionales de RAM que requiere mbedTLS). Las decisiones de seguridad implementadas son:
+
+- **Tokens con TRNG hardware:** al autenticarse, se genera un token de 16 caracteres hexadecimales con `esp_random()`, obteniendo entropía del ruido térmico interno del ESP32.
+- **Comparación en tiempo constante:** la función `safeCompare()` previene timing attacks iterando siempre hasta el final del string, independientemente de dónde se detecte la diferencia.
+- **Protección contra fuerza bruta:** bloqueo de cuenta durante 5 minutos tras 5 intentos fallidos, con mensaje de error idéntico para usuario inexistente y contraseña incorrecta.
+- **Cookie HttpOnly:** el token es inaccesible desde JavaScript, protegiéndolo de ataques XSS, con expiración a los 30 minutos de inactividad.
+
+Para ver los criterios de diseño completos y el análisis de cada decisión arquitectural, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
@@ -467,43 +423,37 @@ El sistema IoT desarrollado integra estándares internacionales, normativas naci
 ---
  
 #### 1) Estándares de Arquitectura y Comunicación IoT
- 
+
 ##### a) HTTP/1.1 — RFC 7230–7235 (IETF)
- 
-El servidor implementa el protocolo **HTTP/1.1** definido en las RFC 7230 a 7235 del Internet Engineering Task Force (IETF). Esta versión del protocolo incluye conexiones persistentes (*keep-alive*), que permiten reutilizar el socket TCP para múltiples requests consecutivos del mismo cliente, reduciendo la latencia de conexión en el polling periódico del dashboard. Los métodos HTTP utilizados siguen la semántica REST definida en RFC 7231: `GET` para recuperación de recursos sin efectos secundarios (`/data`, `/history`, `/login`), y `POST` para operaciones que modifican estado en el servidor (`/login`, `/alarm/off`, `/alarm/enable`). Esta distinción es relevante porque los navegadores tratan de forma diferente los métodos GET y POST en términos de caché y reenvío automático.
- 
+
+El servidor implementa **HTTP/1.1** con conexiones persistentes (*keep-alive*) que reducen la latencia en el polling del dashboard. Los métodos siguen la semántica REST: `GET` para recuperación de recursos (`/data`, `/history`, `/login`) y `POST` para operaciones que modifican estado (`/login`, `/alarm/off`, `/alarm/enable`).
+
 ##### b) Modelo cliente-servidor sobre TCP/IP en LAN
- 
-La arquitectura de red sigue el **modelo cliente-servidor** clásico, donde el ESP32 actúa como servidor HTTP y los dispositivos finales (PC, celular) actúan como clientes. La comunicación ocurre íntegramente dentro de la red de área local (LAN) de la alcaldía, sin atravesar Internet, lo que cumple el requerimiento de operación en WLAN local del enunciado.
- 
-El ESP32 opera en **modo estación (STA)** de Wi-Fi: se conecta a un punto de acceso existente (la WLAN de la alcaldía) y obtiene una dirección IP mediante DHCP. No actúa como punto de acceso (AP) ni en modo AP+STA, simplificando la gestión de la red y aprovechando la infraestructura existente de la alcaldía.
- 
-La pila TCP/IP utilizada es **lwIP** (*Lightweight IP*), la implementación de código abierto diseñada específicamente para sistemas embebidos con memoria limitada. lwIP gestiona el fragmentado y reensamblado de paquetes, el control de flujo TCP y el mantenimiento del estado de las conexiones, desacoplando completamente estos detalles de bajo nivel del código de la aplicación.
- 
-##### c) Arquitectura orientada a eventos (Event-Driven Architecture)
- 
-El servidor web embebido sigue el patrón de **arquitectura orientada a eventos**, en el que el flujo de ejecución está determinado por eventos externos (requests HTTP entrantes) en lugar de un bucle de polling activo. Este patrón es estándar en sistemas de alta concurrencia con recursos limitados y está documentado como buena práctica en el contexto IoT por la IETF en su RFC 8428 (*Sensor Measurement Lists*) y por la referencia de diseño de sistemas embebidos de Espressif para ESP-IDF.
- 
-La implementación concreta es la siguiente: ESPAsyncWebServer registra, en tiempo de inicialización, un handler (función callback) por cada ruta HTTP definida. Cuando `async_tcp` recibe y parsea un request, invoca el callback correspondiente con un puntero al objeto `AsyncWebServerRequest`. El handler construye la respuesta y llama a `request->send()`, que encola los datos para transmisión y retorna de inmediato. La transmisión real ocurre de forma asíncrona en el contexto de `async_tcp`, sin bloquear el handler.
- 
+
+El ESP32 opera en **modo estación (STA)**, conectándose a la WLAN de la alcaldía y obteniendo IP por DHCP. La comunicación ocurre íntegramente dentro de la LAN local sin atravesar Internet. La pila TCP/IP utilizada es **lwIP**, diseñada para sistemas embebidos con memoria limitada, que gestiona fragmentación, control de flujo y estado de conexiones de forma transparente al código de la aplicación.
+
+##### c) Arquitectura orientada a eventos
+
+El servidor sigue el patrón **Event-Driven Architecture**: ESPAsyncWebServer registra un handler por cada ruta en tiempo de inicialización. Cuando `async_tcp` recibe un request, invoca el callback correspondiente, construye la respuesta y retorna de inmediato, dejando la transmisión real en segundo plano. Este patrón es buena práctica documentada por la IETF (RFC 8428) y por Espressif para ESP-IDF.
+
 ##### d) Separación entre lógica de negocio y presentación (Patrón MVC adaptado)
- 
-Aunque un servidor embebido no puede implementar un framework MVC completo, el diseño del módulo aplica una separación análoga de responsabilidades:
- 
-- **Modelo**: la estructura `DatosAmbientales` y el buffer `historyBuf[]` son el modelo de datos, protegidos por el mutex y actualizados exclusivamente por `measurementTask`.
-- **Vista**: los strings HTML en PROGMEM (`LOGIN_HTML`, `DASHBOARD_HTML`) definen la presentación. El JavaScript del dashboard actualiza el DOM de forma dinámica con los datos recibidos vía polling, sin recargar la página.
-- **Controlador**: los handlers HTTP (`handleData`, `handleHistory`, `handleAlarmOff`, etc.) actúan como controladores: reciben las peticiones, consultan el modelo mediante snapshot bajo mutex, y delegan la presentación al HTML/JS del cliente.
-Esta separación facilita la evolución independiente de cada componente: modificar el diseño visual del dashboard no requiere cambios en los handlers C++, y agregar un nuevo sensor al modelo solo requiere actualizar `buildSensorJSON()` y el JavaScript del cliente.
- 
+
+El diseño aplica una separación análoga a MVC adaptada al contexto embebido:
+
+- **Modelo:** la estructura `DatosAmbientales` y el buffer `historyBuf[]`, protegidos por mutex y actualizados exclusivamente por `measurementTask`.
+- **Vista:** los strings HTML en PROGMEM (`LOGIN_HTML`, `DASHBOARD_HTML`), con JavaScript que actualiza el DOM dinámicamente vía polling sin recargar la página.
+- **Controlador:** los handlers HTTP que reciben peticiones, consultan el modelo mediante snapshot bajo mutex y delegan la presentación al HTML/JS del cliente.
+
 ##### e) Seguridad en capa de aplicación: OWASP para sistemas embebidos
- 
-En ausencia de TLS (inviable por restricciones de RAM), el sistema implementa las mitigaciones de seguridad aplicables en capa de aplicación documentadas por el Open Web Application Security Project (OWASP) para APIs web:
- 
-- **Autenticación basada en tokens** (OWASP API Security — API2:2023): cada sesión se identifica por un token de 64 bits generado con el TRNG hardware, transmitido como cookie `HttpOnly`.
-- **Protección contra fuerza bruta** (OWASP API Security — API4:2023): bloqueo temporal de cuenta tras 5 intentos fallidos consecutivos.
-- **Comparación en tiempo constante** (OWASP Testing Guide — WSTG-CRYPST-04): la función `safeCompare()` previene timing attacks sobre la verificación de contraseñas.
-- **Sin enumeración de usuarios** (OWASP Testing Guide — WSTG-IDNT-04): el mensaje de error es idéntico para usuario inexistente y contraseña incorrecta.
-Se documenta como limitación conocida del prototipo que la ausencia de HTTPS expone los tokens de sesión a interceptación por sniffing de red. En un despliegue de producción, la mitigación correcta sería implementar TLS con certificado autofirmado, previa optimización del consumo de RAM del sistema para liberar los ~50 KB que requiere la pila mbedTLS.
+
+En ausencia de TLS (inviable por los ~50 KB adicionales de RAM que requiere mbedTLS), el sistema implementa las siguientes mitigaciones documentadas por OWASP:
+
+- **Autenticación basada en tokens** (API2:2023): token de 64 bits por sesión generado con TRNG hardware, transmitido como cookie `HttpOnly`.
+- **Protección contra fuerza bruta** (API4:2023): bloqueo temporal tras 5 intentos fallidos consecutivos.
+- **Comparación en tiempo constante** (WSTG-CRYPST-04): `safeCompare()` previene timing attacks en la verificación de contraseñas.
+- **Sin enumeración de usuarios** (WSTG-IDNT-04): mensaje de error idéntico para usuario inexistente y contraseña incorrecta.
+
+Para ver los estándares de ingeniería de datos y el análisis completo, visita: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte)
  
 ---
  
