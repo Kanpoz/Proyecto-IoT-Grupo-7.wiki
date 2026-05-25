@@ -457,7 +457,7 @@ En el **Gateway (Raspberry Pi)**, los datos recibidos se almacenan en SQLite y s
 
 De forma asíncrona, el **Hilo Uno** sigue atendiendo peticiones HTTP del **Dispositivo Final** mediante el mismo flujo del corte anterior: MutexRead, generación de HTML y respuesta al cliente.
 
-Para una descripción detallada de cada componente, consultar en el link: https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
+Para una descripción detallada de cada componente, consultar en el link: [Documentación — Segundo Corte](https://github.com/Kanpoz/Proyecto-IoT-Grupo-7/wiki/Documentación-‐-Segundo-Corte) en **Sección C — Arquitectura Propuesta y Desarrollo Teórico Modular**.
  
 ---
  
